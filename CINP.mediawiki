@@ -1,17 +1,22 @@
-{{DISPLAYTITLE:_CINP}}
+
 The [[_CINP]] function returns keyboard key press codes from a [[$CONSOLE]] window. Windows-only.
 
 
-{{PageSyntax}}
-:{{Parameter|keycode&}} = [[_CINP]]
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''keycode&'' = [[_CINP]]
 
 
-{{PageDescription}}
+== Description ==
 * Return values are the same as the ones for [[INP]] when used to read keyboard input. See table below.
 :* '''Negative''' [[LONG]] values returned indicate that a key was released or a lock function key has been turned off.
 * [[Keywords_currently_not_supported_by_QB64#Keywords_Not_Supported_in_Linux_or_MAC_OSX_versions|Not available in Linux or macOS]].
 
-{{WhiteStart}}'                            '''Extended Keyboard Press Scancodes'''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">'                            '''Extended Keyboard Press Scancodes'''
 '
 ''''  Esc  F1 F2 F3 F4 F5 F6 F7 F8 F9 F10  F11 F12   SysReq ScrL Pause'''                  
 '   1   59 60 61 62 63 64 65 66 67 68   87  88     0     70    29
@@ -24,36 +29,47 @@ The [[_CINP]] function returns keyboard key press codes from a [[$CONSOLE]] wind
 '  '''Shift  Z  X  C  V  B  N  M  ,< .> /?    Shift         ▲           1/End  2/▼  3/PD  t'''
 '   42    44 45 46 47 48 49 50 51 52 53     54           72           79    80    81   '''e'''
 '  '''Ctrl Win Alt    Spacebar    Alt Win Menu Ctrl     ◄-  ▼   -►      0/Insert    ./Del r'''
-'   29  {{text|91|purple}}  56        57       56  {{text|92   93|purple}}  29       75  80  77       82          83   28 
+'   29  <span style="color:purple;">91</span>  56        57       56  <span style="color:purple;">92   93</span>  29       75  80  77       82          83   28 
 '
-{{WhiteEnd}}
+</pre>
+|}
 
 
-{{PageExamples}}
+== Examples ==
 ''Example 1:'' Reading individual key strokes from a console window (Windows).
-{{CodeStart}} '' ''
-{{Cl|$CONSOLE}}:ONLY
-{{Cl|_DEST}} {{Cl|_CONSOLE}}: {{Cl|_SOURCE}} {{Cl|_CONSOLE}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+$CONSOLE:ONLY
+_DEST _CONSOLE: _SOURCE _CONSOLE
 
-{{Cl|PRINT}} "Press any key, and I'll give you the scan code for it.  <ESC> quits the demo."
-{{Cl|PRINT}}
-{{Cl|PRINT}}
-{{Cl|DO}}
-    x = {{Cl|_CONSOLEINPUT}}
-    {{Cl|IF}} x = 1 {{Cl|THEN}} 'read only keyboard input ( = 1)
-        c = {{Cl|_CINP}}
-        {{Cl|PRINT}} c;
-    {{Cl|END IF}}
-{{Cl|LOOP}} {{Cl|UNTIL}} c = 1
-{{Cl|END}}
-{{CodeEnd}}
+PRINT "Press any key, and I'll give you the scan code for it.  <ESC> quits the demo."
+PRINT
+PRINT
+DO
+    x = _CONSOLEINPUT
+    IF x = 1 THEN 'read only keyboard input ( = 1)
+        c = _CINP
+        PRINT c;
+    END IF
+LOOP UNTIL c = 1
+END
+</pre>
+|}
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[$CONSOLE]], [[_CONSOLE]]
 * [[_CONSOLEINPUT]]
 * [[_MOUSEX]], [[_MOUSEY]], [[_MOUSEBUTTON]], [[_MOUSEWHEEL]]
 
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

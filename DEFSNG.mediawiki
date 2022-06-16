@@ -1,0 +1,54 @@
+The [[DEFSNG]] statement defines all variables with names starting with the specified letter (or letter range) AS [[SINGLE]] variables.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[DEFSNG]] ''letter''[-''range''], ''letter2''[-''range2''], [...]
+
+
+=== Legacy support ===
+* '''DEF''' statements ([[DEFDBL]], [[DEFSNG]], [[DEFLNG]], [[DEFINT]], [[DEFSTR]]) were used when storage space was a concern in older computers, as their usage could save up typing. Instead of <span style="border: 2px solid #87cefa; border-radius: 4px; padding: 4px; font-family: Courier New, monospace, Courier; font-size: 16px; white-space: nowrap; background: #082080; color: #c8c8c8;">DIM a AS SINGLE, a2 AS SINGLE, a3 AS SINGLE</span>, simply having <span style="border: 2px solid #87cefa; border-radius: 4px; padding: 4px; font-family: Courier New, monospace, Courier; font-size: 16px; white-space: nowrap; background: #082080; color: #c8c8c8;">DEFSNG A</span> in the code before using variables starting with letter '''A''' would do the same job.
+* For clarity, it is recommended to declare variables with meaningful names.
+
+
+== Description ==
+* Undeclared variables with no type suffix are of type [[SINGLE]] by default.
+* ''letter'' (or ''range'') can be from A-Z or any other range, like '''G-M'''.
+* You can also use commas for specific undefined variable first letters.
+* Variables [[DIM]]ensioned as another variable type or that use type suffixes are not affected by [[DEFSNG]].
+* [[DEFSNG]] sets the [[type]] of all variable names with the starting letter(s) or letter ranges when encountered in the progression of the program (even in conditional statement blocks not executed and subsequent [[SUB]] procedures).
+* '''Warning: QBasic keyword names cannot be used as numerical variable names with or without the type suffix.'''
+
+
+==QBasic/QuickBASIC==
+* QBasic's IDE would add DEF statements before any [[SUB]] or [[FUNCTION]]. QB64 (like QBasic) will change all variable types in subsequent sub-procedures to that default variable type without giving a [[ERROR Codes|"Parameter Type Mismatch"]] warning or adding DEF statement to subsequent procedures. If you do not want that to occur, either remove that DEF statement or add the proper DEF type statements to subsequent procedures. May also affect [[$INCLUDE]] procedures.
+
+
+== Examples ==
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+DEFSNG A, F-H, M
+
+'With the above, all variables with names starting with A, F, G, H and M
+'will be of type SINGLE, unless they have a type suffix
+'indicating another type or they are DIM differently
+</pre>
+|}
+
+
+== See also == 
+* [[DEFDBL]], [[DEFLNG]], [[DEFINT]], [[DEFSTR]]
+* [[_DEFINE]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

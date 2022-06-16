@@ -14,26 +14,35 @@ The '''comma''' is used to [[TAB]] the cursor after a [[PRINT]] statement's text
 
 
 ''Example 1:'' Comparing [[TAB]] to [[comma]] tab spacing.
-{{CodeStart}} '' ''
-{{Cl|PRINT}} {{Cl|TAB}}(15); "T"
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+PRINT TAB(15); "T"
 
-{{Cl|PRINT}} , "T" '' ''
-{{CodeEnd}}
+PRINT , "T" '' ''
+</pre>
+|}
 
 
 ''Example 2:'' Comparing PRINT and WRITE statement displays.
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 value1 = 23567: value2 = 45678: value3 = 354126
-{{Cl|COLOR}} 14: {{Cl|LOCATE}} 2, 1: {{Cl|PRINT}} value1, value2, value3
-{{Cl|COLOR}} 12: {{Cl|LOCATE}} 4, 1: {{Cl|WRITE}} value1, value2, value3
+COLOR 14: LOCATE 2, 1: PRINT value1, value2, value3
+COLOR 12: LOCATE 4, 1: WRITE value1, value2, value3
 '' ''
-{{CodeEnd}}
+</pre>
+|}
 
-{{OutputStart}}
-{{text|23567        45678      354126|yellow}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
+<span style="color:yellow;">23567        45678      354126</span>
 
-{{text|23567,45678,354126|red}}
-{{OutputEnd}}
+<span style="color:red;">23567,45678,354126</span>
+</pre>
+|}
 :''Note:'' [[WRITE]] does not space any values. The commas separate the numerical values without the normal PRINT spacing.
 
 
@@ -45,4 +54,11 @@ value1 = 23567: value2 = 45678: value3 = 354126
 * [[WRITE]], [[INPUT]], [[LINE INPUT]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

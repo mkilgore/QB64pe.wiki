@@ -1,0 +1,54 @@
+
+The [[_PRINTMODE]] statement sets the text or [[_FONT]] printing mode on a background image when using [[PRINT]] or [[_PRINTSTRING]].
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[_PRINTMODE]] {''_KEEPBACKGROUND''|''_ONLYBACKGROUND''|''_FILLBACKGROUND''}[, ''imageHandle&'']
+
+
+== Parameters ==
+* One of 3 mode keywords is mandatory when using this statement to deal with the text background.
+**''_KEEPBACKGROUND'' (mode 1): Text background transparent. Only the text is displayed over anything behind it.
+**''_ONLYBACKGROUND'' (mode 2): Text background only is displayed. Text is transparent to anything behind it.
+**''_FILLBACKGROUND'' (mode 3): Text and background block anything behind them like a normal [[PRINT]]. '''Default setting.'''
+* If the optional ''imageHandle&'' is omitted or = 0) it will use the current [[_DEST|destination]] image background.
+
+
+== Description ==
+* Use the [[_PRINTMODE (function)]] to find the current [[_PRINTMODE]] setting mode number.
+* '''The _PRINTMODE statement and function can only be used in graphic screen modes, not SCREEN 0'''
+
+
+== Examples ==
+''Example:'' Using _PRINTMODE with [[PRINT]] in a graphic screen mode. The background used is CHR$(219) = █
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SCREEN (statement) 12
+COLOR 8: LOCATE 10, 10: PRINT STRING$(3, 219) 'background 
+_PRINTMODE _KEEPBACKGROUND
+COLOR 15: LOCATE 10, 10: PRINT _PRINTMODE 
+END '' ''
+</pre>
+|}
+
+
+== See also ==
+* [[_PRINTMODE (function)]]
+* [[_PRINTSTRING]]
+* [[_LOADFONT]]
+* [[_NEWIMAGE]]
+* [[PRINT]], [[_PRINT USING]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

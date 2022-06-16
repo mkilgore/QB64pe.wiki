@@ -1,0 +1,33 @@
+
+The [[_FONTWIDTH]] function returns the font width of a MONOSPACE font handle created by [[_LOADFONT]].
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''pixelWidth%'' = [[_FONTWIDTH]][(''fontHandle&'')]
+
+
+* Returns the character width of the last font used if a handle is not specified.
+* '''Variable width fonts always return ''pixelWidth%'' = 0.''' Even fixed width fonts return 0 unless the [[LOADFONT|"MONOSPACE"]] style option is used.
+* QB64 '''version 1.000 and up''' can load a variable width font as monospaced with the [[LOADFONT|"MONOSPACE"]] style parameter.
+* The font width is generally 3/4 of the [[_FONTHEIGHT]] specified when loading the font.
+* In '''graphics''' [[SCREEN (statement)|screen]] modes, [[_PRINTWIDTH]] can return the total '''pixel width''' of a literal or variable [[STRING|string]] of text.
+
+
+== See also ==
+*[[_FONTHEIGHT]]
+*[[_FONT]]
+* [[_LOADFONT]]
+* [[_PRINTWIDTH]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

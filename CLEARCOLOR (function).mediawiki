@@ -1,14 +1,17 @@
-{{DISPLAYTITLE:_CLEARCOLOR (function)}}
+
 The [[_CLEARCOLOR (function)|_CLEARCOLOR]] function returns the current transparent color of an image or page.
 
 
-{{PageSyntax}}
-:''result&'' = [[_CLEARCOLOR (function)|_CLEARCOLOR]] [{{Parameter|Source_Handle&}}]
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''result&'' = [[_CLEARCOLOR (function)|_CLEARCOLOR]] [''Source_Handle&'']
 
 
-{{PageDescription}}
-* If {{Parameter|Source_Handle&}} is omitted, it is assumed to be the current [[_DEST|destination]] write page.
-* If {{Parameter|Source_Handle&}} is an invalid handle value(-1), then an [[ERROR Codes|invalid handle value]] is returned.
+== Description ==
+* If ''Source_Handle&'' is omitted, it is assumed to be the current [[_DEST|destination]] write page.
+* If ''Source_Handle&'' is an invalid handle value(-1), then an [[ERROR Codes|invalid handle value]] is returned.
 * In color modes using a palette, the index of the current transparent color value is returned, or -1 if no transparent color is set.
 * In 32-bit color modes, zero is returned.
 * Returns the color that currently is transparent, or if no color is transparent -1 without error.
@@ -16,10 +19,17 @@ The [[_CLEARCOLOR (function)|_CLEARCOLOR]] function returns the current transpar
 * '''NOTE: Default 32 bit backgrounds are clear black or [[_RGBA]](0, 0, 0, 0). Use [[CLS]] to make the black opaque.'''
 
 
-{{PageSeeAlso}}
-* [[_CLEARCOLOR]] {{text|(sets a clear color)}}
-* [[_SETALPHA]] {{text|(sets color transparency)}}
+== See also ==
+* [[_CLEARCOLOR]] <span style="color:#888888;">(sets a clear color)</span>
+* [[_SETALPHA]] <span style="color:#888888;">(sets color transparency)</span>
 * [[Images]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

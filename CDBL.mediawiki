@@ -2,33 +2,49 @@
 
 
 
-{{PageSyntax}}
-: {{Parameter|doubleValue#}} = [[CDBL]]({{Parameter|expression}})
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''doubleValue#'' = [[CDBL]](''expression'')
 
 
-{{Parameters}}
-* {{Parameter|expression}} is any [[TYPE]] of literal or variable numerical value or mathematical calculation.
+== Parameters ==
+* ''expression'' is any [[TYPE]] of literal or variable numerical value or mathematical calculation.
 
 
-{{PageDescription}}
+== Description ==
 * Rounds to the closest [[DOUBLE]] floating decimal point value.
 * Also can be used to define a value as [[DOUBLE]]-precision up to 15 decimals.
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' Prints a double-precision version of the single-precision value stored in the variable named A.
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
  A = 454.67
- {{Cl|PRINT}} A; {{Cl|CDBL}}(A)
-{{CodeEnd}}
-{{OutputStart}} 454.67 454.6700134277344
-{{OutputEnd}}
+ PRINT A; CDBL(A)
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0"> 454.67 454.6700134277344
+</pre>
+|}
 : The last 11 numbers in the double-precision number change the value in this example, since A was previously defined to only two-decimal place accuracy.
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[CINT]], [[CLNG]] 
 * [[CSNG]], [[_ROUND]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

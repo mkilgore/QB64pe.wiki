@@ -10,59 +10,70 @@
 * It should be noted that '''QB64's''' [[_LOADIMAGE]] function can load bitmaps and other type of images directly into a program and be placed simply by using [[_PUTIMAGE]]. [[_NEWIMAGE]] can create 256 or 32 bit [[SCREEN (statement)|SCREEN]] modes to display those images.
 
 ==Bitmap Header==
-{{TextStart}} '' ''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext"> '' ''
 'Bitmap.BI can be included at start of program
 
-{{Cb|TYPE}} BMPEntry              '''' Description                          Bytes    QB64 Function''' 
-   ID AS {{Cb|STRING}} * 2        ' File ID("BM" text or 19778 AS Integer) 2      {{Cb|CVI}}("BM")
-   Size AS {{Cb|LONG}}            ' Total Size of the file                 4      {{Cb|LOF}}
-   Res1 AS {{Cb|INTEGER}}         ' Reserved 1 always 0                    2 
-   Res2 AS {{Cb|INTEGER}}         ' Reserved 2 always 0                    2 
-   Offset AS {{Cb|LONG}}          ' Start offset of image pixel data       4      (add one for {{Cb|GET}})
-{{Cb|END TYPE}}                   '                                 Total 14
+[[TYPE|<span style="color:blue;">TYPE</span>]] BMPEntry              '''' Description                          Bytes    QB64 Function''' 
+   ID AS [[STRING|<span style="color:blue;">STRING</span>]] * 2        ' File ID("BM" text or 19778 AS Integer) 2      [[CVI|<span style="color:blue;">CVI</span>]]("BM")
+   Size AS [[LONG|<span style="color:blue;">LONG</span>]]            ' Total Size of the file                 4      [[LOF|<span style="color:blue;">LOF</span>]]
+   Res1 AS [[INTEGER|<span style="color:blue;">INTEGER</span>]]         ' Reserved 1 always 0                    2 
+   Res2 AS [[INTEGER|<span style="color:blue;">INTEGER</span>]]         ' Reserved 2 always 0                    2 
+   Offset AS [[LONG|<span style="color:blue;">LONG</span>]]          ' Start offset of image pixel data       4      (add one for [[GET|<span style="color:blue;">GET</span>]])
+[[END TYPE|<span style="color:blue;">END TYPE</span>]]                   '                                 Total 14
 
-{{Cb|TYPE}} BMPHeader          'BMP header also used in Icon and Cursor files(.ICO and .CUR)
-   Hsize AS {{Cb|LONG}}           ' Info header size (always 40)           4 
-   PWidth AS {{Cb|LONG}}          ' Image width                            4      {{Cb|_WIDTH (function)|_WIDTH}}(handle&)
-   PDepth AS {{Cb|LONG}}          ' Image height (doubled in icons)        4      {{Cb|_HEIGHT}}(handle&)
-   Planes AS {{Cb|INTEGER}}       ' Number of planes (normally 1)          2 
-   BPP AS {{Cb|INTEGER}}          ' Bits per pixel(palette 1, 4, 8, 24)    2      {{Cb|_PIXELSIZE}}(handle&)
-   Compression AS {{Cb|LONG}}     ' Compression type(normally 0)           4
-   ImageBytes AS {{Cb|LONG}}      ' (Width + padder) * Height              4
-   Xres AS {{Cb|LONG}}            ' Width in PELS per metre(normally 0)    4
-   Yres AS {{Cb|LONG}}            ' Depth in PELS per metre(normally 0)    4
-   NumColors AS {{Cb|LONG}}       ' Number of Colors(normally 0)           4       2 ^ BPP 
-   SigColors AS {{Cb|LONG}}       ' Significant Colors(normally 0)         4
-{{Cb|END TYPE}}                   '                 Total Header bytes =  40 '' ''
-{{TextEnd}}
-{{CodeStart}} '' ''
-'{{Cl|$INCLUDE}}: 'Bitmap.BI'  'use only when including a BI file 
+[[TYPE|<span style="color:blue;">TYPE</span>]] BMPHeader          'BMP header also used in Icon and Cursor files(.ICO and .CUR)
+   Hsize AS [[LONG|<span style="color:blue;">LONG</span>]]           ' Info header size (always 40)           4 
+   PWidth AS [[LONG|<span style="color:blue;">LONG</span>]]          ' Image width                            4      [[_WIDTH (function)|<span style="color:blue;">_WIDTH</span>]](handle&)
+   PDepth AS [[LONG|<span style="color:blue;">LONG</span>]]          ' Image height (doubled in icons)        4      [[_HEIGHT|<span style="color:blue;">_HEIGHT</span>]](handle&)
+   Planes AS [[INTEGER|<span style="color:blue;">INTEGER</span>]]       ' Number of planes (normally 1)          2 
+   BPP AS [[INTEGER|<span style="color:blue;">INTEGER</span>]]          ' Bits per pixel(palette 1, 4, 8, 24)    2      [[_PIXELSIZE|<span style="color:blue;">_PIXELSIZE</span>]](handle&)
+   Compression AS [[LONG|<span style="color:blue;">LONG</span>]]     ' Compression type(normally 0)           4
+   ImageBytes AS [[LONG|<span style="color:blue;">LONG</span>]]      ' (Width + padder) * Height              4
+   Xres AS [[LONG|<span style="color:blue;">LONG</span>]]            ' Width in PELS per metre(normally 0)    4
+   Yres AS [[LONG|<span style="color:blue;">LONG</span>]]            ' Depth in PELS per metre(normally 0)    4
+   NumColors AS [[LONG|<span style="color:blue;">LONG</span>]]       ' Number of Colors(normally 0)           4       2 ^ BPP 
+   SigColors AS [[LONG|<span style="color:blue;">LONG</span>]]       ' Significant Colors(normally 0)         4
+[[END TYPE|<span style="color:blue;">END TYPE</span>]]                   '                 Total Header bytes =  40 '' ''
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+'$INCLUDE: 'Bitmap.BI'  'use only when including a BI file 
  
-{{Cl|DIM}} {{Cl|SHARED}} ENT AS BMPEntry
-{{Cl|DIM}} {{Cl|SHARED}} BMP AS BMPHeader 
-{{Cl|LINE INPUT}} "Enter a bitmap file name: ", file$ '<<<< enter a bitmap file name
+DIM SHARED ENT AS BMPEntry
+DIM SHARED BMP AS BMPHeader 
+LINE INPUT "Enter a bitmap file name: ", file$ '<<<< enter a bitmap file name
 
-{{Cl|OPEN}} file$ FOR {{Cl|BINARY}} AS #1
-{{Cl|GET|GET #}}1, 1, ENT   'get entry header(1 is first file byte in QB64 and Qbasic)
-{{Cl|GET|GET #}}1, , BMP    'get bitmap header information 
+OPEN file$ FOR BINARY AS #1
+GET1, 1, ENT   'get entry header(1 is first file byte in QB64 and Qbasic)
+GET1, , BMP    'get bitmap header information 
 
 PRINT "Size:"; ENT.Size; "bytes, Offset:"; ENT.Offset
 PRINT BMP.PWidth; "X"; BMP.PDepth
 PRINT "BPP ="; BMP.BPP 
-{{Cl|CLOSE}} #1 '' ''
-{{CodeEnd}}
+CLOSE #1 '' ''
+</pre>
+|}
 :''Explanation:'' Use two [[GET]]s to read all of the header information from the start of the bitmap file opened FOR [[BINARY]]. It reads all 54 bytes as [[STRING]], [[INTEGER]] and [[LONG]] type DOT variable values. [[TYPE]] DOT variables do not require type suffixes!
 
 
 ''Snippet:'' Use the DOT variable name values like this [[GET (graphics statement)]] after you load the bitmap image to the screen:
-{{TextStart}} '' ''
-{{Cb|GET (graphics statement)|GET}} (0, 0)-(BMP.PWidth - 1, BMP.PDepth - 1), Image(48) 'index after 16 * 3 RGB palette colors(0 to 47) '' ''
-{{CodeEnd}}
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext"> '' ''
+[[GET (graphics statement)|<span style="color:blue;">GET</span>]] (0, 0)-(BMP.PWidth - 1, BMP.PDepth - 1), Image(48) 'index after 16 * 3 RGB palette colors(0 to 47) '' ''
+</pre>
+|}
 
-The bitmap image is now stored in an {{KW|Arrays|array}} to {{KW|BSAVE}} to a file. The RGB color information follows the file header as [[ASCII]] character values read using {{KW|ASC}}. The color values could be indexed at the start of the Array with the image being offset to: index = NumberOfColors * 3. As determined by the {{KW|SCREEN (statement)|SCREEN}} mode used. In SCREEN 13(256 colors) the index would be 768.
+The bitmap image is now stored in an [[Arrays]] to [[BSAVE]] to a file. The RGB color information follows the file header as [[ASCII]] character values read using [[ASC]]. The color values could be indexed at the start of the Array with the image being offset to: index = NumberOfColors * 3. As determined by the [[SCREEN (statement)]] mode used. In SCREEN 13(256 colors) the index would be 768.
 
 
-{{WhiteStart}}                               '''BITMAP COMPRESSION METHODS'''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">                               '''BITMAP COMPRESSION METHODS'''
 
 '''Value	Identified by	Compression method	Comments'''
   0	BI_RGB	            none	       Most common
@@ -74,12 +85,15 @@ The bitmap image is now stored in an {{KW|Arrays|array}} to {{KW|BSAVE}} to a fi
       
       * RLE stands for ''Run Length Encoding'' which counts the number of consecutive pixels 
         that are of the same color instead of assigning each pixel color separately. '' ''
-{{WhiteEnd}}
+</pre>
+|}
 
 <p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
 
 ==Image Data==
-{{WhiteStart}}                                     '''Windows/OS2 Bitmaps'''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">                                     '''Windows/OS2 Bitmaps'''
 
                                          ┌─────────┐
                                          │BMP Entry│
@@ -101,7 +115,8 @@ The bitmap image is now stored in an {{KW|Arrays|array}} to {{KW|BSAVE}} to a fi
                            │(W*H)\8│ │(W*H)\2│ │(W*H)*1│ │(W*H)*3│
                            │ bytes │ │ bytes │ │ bytes │ │ bytes │
                            └───────┘ └───────┘ └───────┘ └───────┘
-{{WhiteEnd}} 
+</pre>
+|} 
 <center>'''Bits Per Pixel (BPP)'''</center>
 BPP returns '''1 bit'''(Black and white), '''4 bit'''(16 colors), '''8 bit'''(256 colors) or '''24 bit'''(16 million colors) for each pixel. In QBasic 24 bit can only be in greyscale, but QB64 can display them as True Color. 24 bit is also often referred to as 32 bit, but each pixel uses three bytes of information for the Red, Green and Blue color intensity settings. Intensity settings are read as [[ASCII]] characters using [[ASC]].
 
@@ -113,26 +128,29 @@ BPP returns '''1 bit'''(Black and white), '''4 bit'''(16 colors), '''8 bit'''(25
 
 
 : Why BGR instead of RGB? Because the [[LONG]] [[_RGBA32]] value with 0 [[_ALPHA]] is written to a file as 4 [[MKL$]] [[ASCII]] characters.
-{{CodeStart}} '' ''
-{{Cl|SCREEN}} 13 '8 bit, 256 color screen mode
-Q$ = {{Cl|CHR$}}(34)
-{{Cl|INPUT}} "Enter a color number 1 to 255: ", colour
-{{Cl|PRINT}}
-{{Cl|OUT}} {{Cl|&H}}3C7, colour
-red = {{Cl|INP}}({{Cl|&H}}3C9) * 4
-green = {{Cl|INP}}({{Cl|&H}}3C9) * 4
-blue = {{Cl|INP}}({{Cl|&H}}3C9) * 4
-alpha = 0 'alpha values > 127 in _RGBA or _RGBA32 should use {{Cl|_UNSIGNED}} {{Cl|LONG}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SCREEN 13 '8 bit, 256 color screen mode
+Q$ = CHR$(34)
+INPUT "Enter a color number 1 to 255: ", colour
+PRINT
+OUT &H3C7, colour
+red = INP(&H3C9) * 4
+green = INP(&H3C9) * 4
+blue = INP(&H3C9) * 4
+alpha = 0 'alpha values > 127 in _RGBA or _RGBA32 should use _UNSIGNED LONG
 
-{{Cl|COLOR}} {{Cl|_RGB}}(red, green, blue) 'returns closest attribute in 4 or 8 bit screen modes
-rgba~& = {{Cl|_RGBA32}}(red, green, blue, alpha) 'alpha is actually highest byte
-{{Cl|PRINT}} "RGBA ="; red; green; blue; alpha
-{{Cl|PRINT}} "{{Cl|_RGBA32}} ="; rgba~&; " {{Cl|&H}}"; {{Cl|HEX$}}(rgba~&)
+COLOR _RGB(red, green, blue) 'returns closest attribute in 4 or 8 bit screen modes
+rgba~& = _RGBA32(red, green, blue, alpha) 'alpha is actually highest byte
+PRINT "RGBA ="; red; green; blue; alpha
+PRINT "_RGBA32 ="; rgba~&; " &H"; HEX$(rgba~&)
 
-{{Cl|_PRINTSTRING}} (40, 40), "BGR0 = " + Q$ + {{Cl|MKL$}}(rgba~&) + Q$ 'rightmost always {{Cl|CHR$}}(0) spacer
+_PRINTSTRING (40, 40), "BGR0 = " + Q$ + MKL$(rgba~&) + Q$ 'rightmost always CHR$(0) spacer
 
-{{Cl|END}} '' ''
-{{CodeEnd}}
+END '' ''
+</pre>
+|}
 : ''Note:'' 16 colors at 4 bytes each = 64 bytes. 256 colors at 4 bytes each = 1024 bytes in the palette data with [[CHR$]](0) spacers.
 
 <center>'''Warning! Use [[_UNSIGNED]] [[LONG]] when comparing [[_RGB]] or [[_RGB32]] full [[_ALPHA]] values with [[POINT]] values!'''</center>
@@ -155,34 +173,37 @@ rgba~& = {{Cl|_RGBA32}}(red, green, blue, alpha) 'alpha is actually highest byte
 
 ==One Bit:== 
 Since the pixel value is either on(white) or off(black), eight pixels can be stored in one byte of information. The total byte value determines which pixels are on or off. The '''MSB'''(highest)value is to the left and each pixel's on value decreases by an exponent of two down to a value of 1 for the '''LSB'''. However a minimum of 4 bytes of data must be used for each row of data, so a padder is used for other widths. The padder can be determined before the data is read using the following routine:
-{{CodeStart}} '' '' 
-{{Cl|SUB}} OneBit          'Any Screen as Black and White        
-BitsOver = BMP.PWidth {{Cl|MOD}} 32  'check bitmap width for 4 byte or odd width
-{{Cl|IF}} BitsOver {{Cl|THEN}} ZeroPAD$ = {{Cl|SPACE$}}((32 - BitsOver) \ 8) '16 and 48 wide have 2 byte padder
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' '' 
+SUB OneBit          'Any Screen as Black and White        
+BitsOver = BMP.PWidth MOD 32  'check bitmap width for 4 byte or odd width
+IF BitsOver THEN ZeroPAD$ = SPACE$((32 - BitsOver) \ 8) '16 and 48 wide have 2 byte padder
 y = BMPHead.PDepth - 1: o$ = " "
-{{Cl|GET}} #1, BMP.Offset, o$  ' offset is last byte of BMP header data (NO Palette)
+GET #1, BMP.Offset, o$  ' offset is last byte of BMP header data (NO Palette)
 a$ = " "       'define a one byte string to read ASCII characters
-{{Cl|DO}}
+DO
 x = 0
-    {{Cl|DO}}
-      {{Cl|GET}} #1, , a$
-      CharVAL = {{Cl|ASC}}(a$)        'ASCII value cannot use {{Cl|_BYTE}}
+    DO
+      GET #1, , a$
+      CharVAL = ASC(a$)        'ASCII value cannot use _BYTE
       Bit = 128                   'start at MSB 
-      {{Cl|FOR...NEXT|FOR}} BitCOUNT = 1 {{Cl|TO}} 8
-        {{Cl|IF}} CharVAL {{Cl|AND}} Bit {{Cl|THEN}} 
-          {{Cl|PSET}} (x, y), {{Cl|_RGB}}(255, 255, 255) '_RGB works in 1, 4, 8 or 32 bit screen mode
-        {{Cl|ELSE}} {{Cl|PSET}} (x, y), {{Cl|_RGB}}(0, 0, 0) 'set pixels on as white
-        {{Cl|END IF}}
+      FOR...NEXT BitCOUNT = 1 TO 8
+        IF CharVAL AND Bit THEN 
+          PSET (x, y), _RGB(255, 255, 255) '_RGB works in 1, 4, 8 or 32 bit screen mode
+        ELSE PSET (x, y), _RGB(0, 0, 0) 'set pixels on as white
+        END IF
         Bit = Bit / 2            'decrease exponent of 2 bit value 
         x = x + 1                'move one pixel to the right
-      {{Cl|NEXT}} BitCOUNT
-    {{Cl|LOOP}} {{Cl|WHILE}} x < BMP.PWidth  
-    {{Cl|GET}} #1, , ZeroPAD$             'skip the padder bytes if any
+      NEXT BitCOUNT
+    LOOP WHILE x < BMP.PWidth  
+    GET #1, , ZeroPAD$             'skip the padder bytes if any
     y = y - 1                      'move up one row from bottom
-{{Cl|LOOP}} {{Cl|UNTIL}} y = -1
-{{Cl|END}} {{Cl|SUB}} '' ''   
-{{CodeEnd}}
-{{small|Code by Bob Seguin}}
+LOOP UNTIL y = -1
+END SUB '' ''   
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Bob Seguin</span></center>
 : One bit pixels are also used to create [[AND]] masks that can blend with a background for icons or cursors which are another form of bitmap. In fact, icons and cursors use a partial (40 byte) bitmap header! They just don't have the first 14 bytes of information. [[PSET]] can also use the B&W color values [[_RGB]](255, 255, 255) and [[_RGB]](0, 0, 0) when working in 4, 8 or 32 bit screen modes.
 
 <p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
@@ -190,40 +211,43 @@ x = 0
 ==Four Bit:== 
 Pixels can use 16 colors in QBasic legacy [[SCREEN (statement)|SCREEN]] modes 7, 8, 9, 12 and 13. After the bitmap header, the color '''palette''' is read to set the color intensities as explained above. Then the individual pixel attributes are read from the '''image data'''. Each '''pixel''' uses half a byte of color '''attribute''' information. To determine the pixel's attribute, each "nibble" is read by dividing the byte's [[ASCII]] value by 16 for the first pixel's value while the second pixel's value is found using [[AND]] 15 as shown below: 
 
-{{CodeStart}} '' ''
-{{Cl|SUB}} FourBIT  ' 4 bit(16 color) Screens 7, 8, 9, 12 or 13 
-{{Cl|IF}} BMP.PWidth {{Cl|MOD}} 8 {{Cl|THEN}} ZeroPAD$ = {{Cl|SPACE$}}((8 - BMP.PWidth {{Cl|MOD}} 8) \ 2)
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SUB FourBIT  ' 4 bit(16 color) Screens 7, 8, 9, 12 or 13 
+IF BMP.PWidth MOD 8 THEN ZeroPAD$ = SPACE$((8 - BMP.PWidth MOD 8) \ 2)
 a$ = " "   
-{{Cl|OUT}} {{Cl|&H}}3C8, 0                         'start at attribute 0 
-{{Cl|FOR...NEXT|FOR}} Colr = 0 {{Cl|TO}} 15        'read palette data for intensities    
-    {{Cl|GET}} #1, , a$: Blu = {{Cl|ASC}}(a$) \ 4  'intensity is divided by 4 to use {{Cl|OUT}}
-    {{Cl|GET}} #1, , a$: Grn = {{Cl|ASC}}(a$) \ 4
-    {{Cl|GET}} #1, , a$: Red = {{Cl|ASC}}(a$) \ 4
-    {{Cl|OUT}} {{Cl|&H}}3C9, Red          'NOTE: RGB settings could also be sent directly to an
-    {{Cl|OUT}} {{Cl|&H}}3C9, Grn          'array when the data is to be stored by a file using 
-    {{Cl|OUT}} {{Cl|&H}}3C9, Blu          '{{Cl|BSAVE}} or with one {{Cl|PUT}} # to a {{Cl|BINARY}} file in QB64
-    {{Cl|GET}} #1, , a$          '--- skip unused spacer byte
-{{Cl|NEXT}} Colr
+OUT &H3C8, 0                         'start at attribute 0 
+FOR...NEXT Colr = 0 TO 15        'read palette data for intensities    
+    GET #1, , a$: Blu = ASC(a$) \ 4  'intensity is divided by 4 to use OUT
+    GET #1, , a$: Grn = ASC(a$) \ 4
+    GET #1, , a$: Red = ASC(a$) \ 4
+    OUT &H3C9, Red          'NOTE: RGB settings could also be sent directly to an
+    OUT &H3C9, Grn          'array when the data is to be stored by a file using 
+    OUT &H3C9, Blu          'BSAVE or with one PUT # to a BINARY file in QB64
+    GET #1, , a$          '--- skip unused spacer byte
+NEXT Colr
 o$ = " "
-{{Cl|GET}} #1, BMP.Offset, o$    'Offset is the last byte of palette data
+GET #1, BMP.Offset, o$    'Offset is the last byte of palette data
 y = BMP.PDepth - 1: a$ = " "
-{{Cl|DO}}
+DO
   x = 0                             'image placed at left side of screen
-  {{Cl|DO}}   
-    {{Cl|GET}} #1, , a$
-    HiNIBBLE = {{Cl|ASC}}(a$) \ {{Cl|&H}}10       'ASCII value divided by 16 colors
-    LoNIBBLE = {{Cl|ASC}}(a$) {{Cl|AND}} {{Cl|&H}}F      'ASCII value AND 15
-    {{Cl|PSET}} (x, y), HiNIBBLE   
+  DO   
+    GET #1, , a$
+    HiNIBBLE = ASC(a$) \ &H10       'ASCII value divided by 16 colors
+    LoNIBBLE = ASC(a$) AND &HF      'ASCII value AND 15
+    PSET (x, y), HiNIBBLE   
     x = x + 1
-    {{Cl|PSET}} (x, y), LoNIBBLE
+    PSET (x, y), LoNIBBLE
     x = x + 1
-  {{Cl|LOOP}} {{Cl|WHILE}} x < BMPHead.PWidth
-    {{Cl|GET}} #1, , ZeroPAD$           'skip padder bytes if any
+  LOOP WHILE x < BMPHead.PWidth
+    GET #1, , ZeroPAD$           'skip padder bytes if any
     y = y - 1                    'move up one row from bottom
-{{Cl|LOOP}} {{Cl|UNTIL}} y = -1
-{{Cl|END}} {{Cl|SUB}} '' ''
-{{CodeEnd}}
-{{small|Code by Bob Seguin}}
+LOOP UNTIL y = -1
+END SUB '' ''
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Bob Seguin</span></center>
 
 
 <center>'''How Nibble values are read'''</center>
@@ -241,68 +265,74 @@ Each half of a byte of image pixel data stores a color attribute value from 0 to
 ==Eight Bit:==
 Pixels can use 256 colors in QBasic legacy [[SCREEN (statement)|SCREEN]] mode 13 or a [[_NEWIMAGE]] Screen using 256 or "borrowing" screen 13. '''Image data''' is immediately after the 1024 bytes of '''palette data''' BGR intensity settings. Pixel '''attributes''' are each set by reading the byte's [[ASCII]] value directly.  
 
-{{CodeStart}} '' ''
-{{Cl|SUB}} EightBIT   ' 8 Bit (256 color) Screen 13 Only  
-{{Cl|IF}} BMP.PWidth {{Cl|MOD}} 4 {{Cl|THEN}} ZeroPAD$ = {{Cl|SPACE$}}(4 - (BMP.PWidth {{Cl|MOD}} 4)) 'check for padder
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SUB EightBIT   ' 8 Bit (256 color) Screen 13 Only  
+IF BMP.PWidth MOD 4 THEN ZeroPAD$ = SPACE$(4 - (BMP.PWidth MOD 4)) 'check for padder
 a$ = " "
-{{Cl|OUT}} {{Cl|&H}}3C8, 0                           'start at attribute 0 
-{{Cl|FOR...NEXT|FOR}} Colr = 0 {{Cl|TO}} 255
-    {{Cl|GET}} #1, , a$: Blu = {{Cl|ASC}}(a$) \ 4
-    {{Cl|GET}} #1, , a$: Grn = {{Cl|ASC}}(a$) \ 4
-    {{Cl|GET}} #1, , a$: Red = {{Cl|ASC}}(a$) \ 4
-    {{Cl|OUT}} {{Cl|&H}}3C9, Red
-    {{Cl|OUT}} {{Cl|&H}}3C9, Grn
-    {{Cl|OUT}} {{Cl|&H}}3C9, Blu
-    {{Cl|GET}} #1, , a$                        '--- skip unused spacer byte
-{{Cl|NEXT}} Colr
+OUT &H3C8, 0                           'start at attribute 0 
+FOR...NEXT Colr = 0 TO 255
+    GET #1, , a$: Blu = ASC(a$) \ 4
+    GET #1, , a$: Grn = ASC(a$) \ 4
+    GET #1, , a$: Red = ASC(a$) \ 4
+    OUT &H3C9, Red
+    OUT &H3C9, Grn
+    OUT &H3C9, Blu
+    GET #1, , a$                        '--- skip unused spacer byte
+NEXT Colr
 y = BMP.PDepth - 1: o$ = " "
-{{Cl|GET}} #1, BMP.Offset, o$   'Offset is last byte of palette data.
+GET #1, BMP.Offset, o$   'Offset is last byte of palette data.
 p$ = " "
-{{Cl|DO}}: x = 0
-  {{Cl|DO}}
-    {{Cl|GET}} #1, , p$
-    {{Cl|PSET}} (x, y), {{Cl|ASC}}(p$)
+DO: x = 0
+  DO
+    GET #1, , p$
+    PSET (x, y), ASC(p$)
     x = x + 1
-  {{Cl|LOOP}} {{Cl|WHILE}} x < BMP.PWidth
-  {{Cl|GET}} #1, , ZeroPAD$                  'skip padder if any
+  LOOP WHILE x < BMP.PWidth
+  GET #1, , ZeroPAD$                  'skip padder if any
   y = y - 1                            'move up one row from bottom
-{{Cl|LOOP}} {{Cl|UNTIL}} y = -1
-{{Cl|END SUB}} '' ''
-{{CodeEnd}}
-{{small|Code by Bob Seguin}}
+LOOP UNTIL y = -1
+END SUB '' ''
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Bob Seguin</span></center>
 
 <p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
 
 ==Twenty Four Bit:==
 For screen modes created by [[_NEWIMAGE]] using 24 or 32 bit bitmaps. '''Image data''' starts immediately after the bitmap header. There is no palette data! Each BGR '''color intensity''' is one byte of the [[ASCII]] code value directly. Values range from 0 to 255 using '''QB64's''' [[_RGB]] or [[_RGB32]] functions to set the [[PSET]] colors as below:
 
-{{CodeStart}} '' ''
-{{Cl|SUB}} TrueCOLOR            '24/32 BIT               
-{{Cl|IF}} ((BMP.PWidth * 3) {{Cl|MOD}} 4) <> 0 {{Cl|THEN}}        '3 byte pixels
-ZeroPAD$ = {{Cl|SPACE$}}((4 - ((BMP.PWidth * 3) {{Cl|MOD}} 4)))
-{{Cl|END IF}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SUB TrueCOLOR            '24/32 BIT               
+IF ((BMP.PWidth * 3) MOD 4) <> 0 THEN        '3 byte pixels
+ZeroPAD$ = SPACE$((4 - ((BMP.PWidth * 3) MOD 4)))
+END IF
 y = BMP.PDepth - 1: o$ = " "
-{{Cl|GET}} #1, BMP.Offset, o$       'Offset is last byte of BMP header data
+GET #1, BMP.Offset, o$       'Offset is last byte of BMP header data
 R$ = " "
 G$ = " "
 B$ = " "
-{{Cl|DO}}
+DO
 x = 0                               'place image to left side of screen
-  {{Cl|DO}}
-    {{Cl|GET}} #1, , B$             'intensities read in reverse order BGR like palette
-    {{Cl|GET}} #1, , G$
-    {{Cl|GET}} #1, , R$
-    red& = {{Cl|ASC}}(R$)           'read ASCII code value 0 to 255 (or use {{Cl|_UNSIGNED}} {{Cl|_BYTE}})
-    green& = {{Cl|ASC}}(G$)
-    blue& = {{Cl|ASC}}(B$)
-    {{Cl|PSET}} (x, y), {{Cl|_RGB}}(red&, green&, blue&) 'legacy screens give closest 4 or 8 bit attribute
+  DO
+    GET #1, , B$             'intensities read in reverse order BGR like palette
+    GET #1, , G$
+    GET #1, , R$
+    red& = ASC(R$)           'read ASCII code value 0 to 255 (or use _UNSIGNED _BYTE)
+    green& = ASC(G$)
+    blue& = ASC(B$)
+    PSET (x, y), _RGB(red&, green&, blue&) 'legacy screens give closest 4 or 8 bit attribute
     x = x + 1
-  {{Cl|LOOP}} {{Cl|WHILE}} x < BMP.PWidth
-  {{Cl|GET}} #1, , ZeroPAD$         'skip padder if any
+  LOOP WHILE x < BMP.PWidth
+  GET #1, , ZeroPAD$         'skip padder if any
   y = y - 1                         'move up one row from bottom
-{{Cl|LOOP}} {{Cl|UNTIL}} y = -1
-{{Cl|END}} {{Cl|SUB}}    '' ''
-{{CodeEnd}}{{small|Code by Ted Weissgerber}}
+LOOP UNTIL y = -1
+END SUB    '' ''
+</pre>
+|}<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Ted Weissgerber</span></center>
 : Why BGR instead of RGB? Because the [[_RGB]] [[LONG]] value without [[_ALPHA]] is written to the file backwards as [[LEFT$]]([[MKL$]], 3).
 
 
@@ -318,7 +348,10 @@ x = 0                               'place image to left side of screen
 ==Creating Bitmaps==
 
 :In [[BINARY]] files, numerical data can also be converted to [[ASCII]] characters by using [[MKI$]] for [[INTEGER]]s or [[MKL$]] for [[LONG]] values. [[GET]] can convert [[_MK$]] values to numerical values and [[PUT]] can convert numerical values to [[STRING]] values. When the [[LONG]] [[MKL$]] color values are [[PUT]] into bitmaps the Red value is placed as the third [[ASCII]] character and the blue becomes the first character. That not only happens to the BGR palette data, but the BGR 24 bit image color values [[PUT]] using the [[LEFT$|left]] 3 bytes.
-{{WhiteStart}}                 pixelcolor$ = {{Cb|LEFT$}}(MKL$({{Cb|_RGB}}(red%, green%, blue%)), 3) {{WhiteEnd}}
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">                 pixelcolor$ = [[LEFT$|<span style="color:blue;">LEFT$</span>]](MKL$([[_RGB|<span style="color:blue;">_RGB</span>]](red%, green%, blue%)), 3) </pre>
+|}
 
 :After the header, the RGB '''color intensity palette''' settings for '''16''' and '''256''' color bitmaps are created using [[MKL$]] [[ASCII]] characters set backwards as Blue, Green, Red and [[CHR$]](0) as a spacer. Four and Eight BPP bitmaps require that format.
 
@@ -327,10 +360,10 @@ x = 0                               'place image to left side of screen
 
 ''Bitmap creation SUB programs:''
 
-* [[SAVEIMAGE]] {{text|(Galleon's Full Image Bitmap creator)}}
-* [[SaveIcon32]] {{text|(Creates Icons from any image)}}
-* [[Program ScreenShots]] {{text|(Member program for Qbasic's legacy screen modes)}}
-* [[ThirtyTwoBit SUB]] {{text|(QB64 32 bit Image area to bitmap)}}
+* [[SAVEIMAGE]] <span style="color:#888888;">(Galleon's Full Image Bitmap creator)</span>
+* [[SaveIcon32]] <span style="color:#888888;">(Creates Icons from any image)</span>
+* [[Program ScreenShots]] <span style="color:#888888;">(Member program for Qbasic's legacy screen modes)</span>
+* [[ThirtyTwoBit SUB]] <span style="color:#888888;">(QB64 32 bit Image area to bitmap)</span>
 
 <p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
 
@@ -343,7 +376,14 @@ x = 0                               'place image to left side of screen
 * [[Icons and Cursors]]
 * [[GIF Images]]
 * [[Resource_Table_extraction#Extract_Icon|Bitmap Extraction from EXE]]
-* [[$EXEICON]] {{text|(Icons viewed in Windows Explorer)}}
+* [[$EXEICON]] <span style="color:#888888;">(Icons viewed in Windows Explorer)</span>
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

@@ -7,7 +7,45 @@
 * False evaluations return 0. Watch out for [[ERROR Codes|"Division by 0" errors]]!
 
 
-{{Template:RelationalTable}}
+<center><b>Relational Operators:</b></center>
+<table align="center" border="1">
+<tr>
+<th>Symbol
+</th>
+<th>Condition
+</th>
+<th>Example Usage
+</th></tr>
+<tr>
+<td align="center">&lt;</td>
+<td>&#160;Less than</td>
+<td>&#160;IF a &lt; b THEN
+</td></tr>
+<tr>
+<td align="center">&gt;</td>
+<td>&#160;Greater than</td>
+<td>&#160;IF a &gt; b THEN
+</td></tr>
+<tr>
+<td align="center">=</td>
+<td>&#160;Equal</td>
+<td>&#160;IF a = b THEN
+</td></tr>
+<tr>
+<td align="center">&lt;=</td>
+<td>&#160;Less than or equal</td>
+<td>&#160;IF a &lt;= b THEN
+</td></tr>
+<tr>
+<td align="center">&gt;=</td>
+<td>&#160;Greater than or equal</td>
+<td>&#160;IF a &gt;= b THEN
+</td></tr>
+<tr>
+<td align="center">&lt;&gt;</td>
+<td>&#160;[[NOT]] equal</td>
+<td>&#160;IF a &lt;&gt; b THEN
+</td></tr></table>
 
 
 * When evaluating a True value, an IF value < 0 statement is NOT necessary for return values not 0.
@@ -15,7 +53,62 @@
 
 <center>''' Truth table of the BASIC Logical Operators:'''</center>
 
-{{Template:LogicalTruthTable}}
+{| border="0" cellpadding="0" cellspacing="0" width="100%"
+|-
+| align="center" | The results of the bitwise logical operations, where '''A''' and '''B''' are operands, and '''true''' or '''false''' indicate whether a bit is set or not set:
+{| class="wikitable" width="100%"
+|-
+! colspan="2" | Operands
+! colspan="6" | Logical operations
+|-
+! align="center" | A
+! align="center" | B
+! align="center" | [[NOT]] B
+! align="center" | A [[AND]] B
+! align="center" | A [[OR]] B
+! align="center" | A [[XOR]] B
+! align="center" | A [[EQV]] B
+! align="center" | A [[IMP]] B
+|-
+! align="center" | true
+! align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+|-
+! align="center" | true
+! align="center" | false
+| align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | false
+|-
+! align="center" | false
+! align="center" | true
+| align="center" | false
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | true
+|-
+! align="center" | false
+! align="center" | false
+| align="center" | true
+| align="center" | false
+| align="center" | false
+| align="center" | false
+| align="center" | true
+| align="center" | true
+|}
+|-
+| align="center" | [[Relational Operations]] return '''negative one''' (-1, all bits set) and '''zero''' (0, no bits set) for '''true''' and '''false''', respectively.<br>This allows relational tests to be inverted and combined using the bitwise logical operations.
+|}
 
 
 <center>'''Boolean Conditional Operators:'''</center>
@@ -28,13 +121,16 @@
 
 ''Example 1:'' Using 2 different boolean evaluations to determine a leap year.
 
-{{CodeStart}} '' ''
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
  INPUT "Enter a year greater than 1583: ", annum$
- Y = {{Cl|VAL}}(annum$)
- leap1 = (Y {{Cl|MOD}} 4 = 0 AND Y {{Cl|MOD}} 100 <> 0) OR (Y {{Cl|MOD}} 400 = 0)
- leap2 = (Y {{Cl|MOD}} 4 = 0) - (Y {{Cl|MOD}} 100 = 0) + (Y {{Cl|MOD}} 400 = 0)
+ Y = VAL(annum$)
+ leap1 = (Y MOD 4 = 0 AND Y MOD 100 <> 0) OR (Y MOD 400 = 0)
+ leap2 = (Y MOD 4 = 0) - (Y MOD 100 = 0) + (Y MOD 400 = 0)
  PRINT "Year = "; annum$, "Leap1 = "; leap1, "Leap2 = "; leap2 '' ''
-{{CodeEnd}}
+</pre>
+|}
 
 ''Explanation:'' Both boolean evaluations will return -1 if the year is a leap year. It is not simply every four years as many people think. That is checked by the first evaluation (Y MOD 4 = 0) of each. In new century years like 1900 (which was not a leapyear) there is only one leap year every 400 years. 100 is used with [[MOD]] to see if there is a remainder. When that is true, the boolean return of that part of the first evaluation will be 0. The second returns -1 (which is actually added). In both evaluations the result of (Y MOD 400 = 0) indicates a century leap year. 
 
@@ -50,34 +146,37 @@
 
 
 ''Example 2:'' Moving an [[ASCII]] character using the arrow keys and boolean statements to determine the new coordinate.
-{{CodeStart}} '' ''
-{{Cl|SCREEN}} 12
-{{Cl|COLOR}} 7
-{{Cl|LOCATE}} 11, 20: {{Cl|PRINT}} "Using Screen 12 here to be in 80 X 30 coordinates mode"
-{{Cl|LOCATE}} 13, 6: {{Cl|PRINT}} "Simple Example of Alternative programming without IF-{{Cl|THEN}}-{{Cl|ELSE}} Statements"
-{{Cl|LOCATE}} 15, 1: {{Cl|PRINT}} "Use the four Cursor keys to move the yellow cursor, text will not be disturbed"
-{{Cl|LOCATE}} 17, 12: {{Cl|PRINT}} "When you {{Cl|END}} the program with the ESC key, cursor will disappear"
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SCREEN 12
+COLOR 7
+LOCATE 11, 20: PRINT "Using Screen 12 here to be in 80 X 30 coordinates mode"
+LOCATE 13, 6: PRINT "Simple Example of Alternative programming without IF-THEN-ELSE Statements"
+LOCATE 15, 1: PRINT "Use the four Cursor keys to move the yellow cursor, text will not be disturbed"
+LOCATE 17, 12: PRINT "When you END the program with the ESC key, cursor will disappear"
 
 cordx% = 40
 cordy% = 15
 
-{{Cl|DO...LOOP|DO}}
+DO...LOOP
 oldcordx% = cordx%
 oldcordy% = cordy%
-p% = {{Cl|SCREEN (function)|SCREEN}}(cordy%, cordx%) 'get ASCII character code at present position
-{{Cl|COLOR}} 14: {{Cl|LOCATE}} cordy%, cordx%: {{Cl|PRINT}} {{Cl|CHR$}}(178); 'print cursor character to position
+p% = SCREEN (function)(cordy%, cordx%) 'get ASCII character code at present position
+COLOR 14: LOCATE cordy%, cordx%: PRINT CHR$(178); 'print cursor character to position
 
-{{Cl|WHILE}} cordx% = oldcordx% {{Cl|AND (boolean)|AND}} cordy% = oldcordy% {{Cl|AND (boolean)|AND}} k$ <> {{Cl|CHR$}}(27)
-k$ = {{Cl|INKEY$}}
-cordx% = cordx% + (k$ = ({{Cl|CHR$}}(0) + "K") {{Cl|AND (boolean)|AND}} cordx% > 1) + {{Cl|ABS}}(k$ = ({{Cl|CHR$}}(0) + "M") {{Cl|AND (boolean)|AND}} cordx% < 80)
-cordy% = cordy% + (k$ = ({{Cl|CHR$}}(0) + "H") {{Cl|AND (boolean)|AND}} cordy% > 1) + {{Cl|ABS}}(k$ = ({{Cl|CHR$}}(0) + "P") {{Cl|AND (boolean)|AND}} cordy% < 30)
-{{Cl|WEND}}
+WHILE cordx% = oldcordx% AND (boolean) cordy% = oldcordy% AND (boolean) k$ <> CHR$(27)
+k$ = INKEY$
+cordx% = cordx% + (k$ = (CHR$(0) + "K") AND (boolean) cordx% > 1) + ABS(k$ = (CHR$(0) + "M") AND (boolean) cordx% < 80)
+cordy% = cordy% + (k$ = (CHR$(0) + "H") AND (boolean) cordy% > 1) + ABS(k$ = (CHR$(0) + "P") AND (boolean) cordy% < 30)
+WEND
 
-{{Cl|COLOR}} 7: {{Cl|LOCATE}} oldcordy%, oldcordx%: {{Cl|PRINT}} {{Cl|CHR$}}(p%); 'replace overwritten screen characters
+COLOR 7: LOCATE oldcordy%, oldcordx%: PRINT CHR$(p%); 'replace overwritten screen characters
 
-{{Cl|LOOP}} {{Cl|UNTIL}} k$ = {{Cl|CHR$}}(27) '' ''
-{{CodeEnd}}
-{{small|Code by AlgoreIthm}}
+LOOP UNTIL k$ = CHR$(27) '' ''
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by AlgoreIthm</span></center>
 
 
 ''See also:'' 
@@ -86,4 +185,11 @@ cordy% = cordy% + (k$ = ({{Cl|CHR$}}(0) + "H") {{Cl|AND (boolean)|AND}} cordy% >
 * [[AND]], [[OR]], [[XOR]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

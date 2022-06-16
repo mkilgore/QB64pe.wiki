@@ -1,0 +1,59 @@
+
+The [[_OFFSET]] function returns the memory offset of/within a given variable.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''offset%&'' = [[_OFFSET]](''variable'')
+
+
+== Description ==
+* The ''variable'' parameter can be any type of numerical or [[STRING|string]] variable name.
+* API [[DECLARE LIBRARY|LIBRARY]] parameter or [[TYPE|type]] names may include '''lp, ptr''' or '''p''' which designates them as a pointer type.
+* _OFFSET function return values should be stored in [[_OFFSET]] type variables. As no other variable type is 'elastic' like [[_OFFSET]], there can be no guarantee that any other variable type can hold the value of an _OFFSET.
+* Returns the memory offset of variables, user-defined-types & elements, arrays & indices and the base offset of [[STRING]]s.
+* Offset values are currently only useful when used in conjunction with [[_MEM]] or [[DECLARE LIBRARY]] procedures. 
+* OFFSET values are used as a part of the [[_MEM]] variable [[type]] in QB64; ''variable''.OFFSET returns or sets the current position in memory.
+* '''Warning:''' QB64 variable length strings can move about in memory at any time. If you get the _OFFSET of a variable length sting on one line and use it on the next it may not be there anymore.''' To be safe, move variable length strings into fixed length strings first.'''
+
+
+== Examples ==
+''Example:'' Using memcpy with the _OFFSET function values as parameters.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+DECLARE DYNAMIC LIBRARY
+    SUB memcpy (BYVAL dest AS _OFFSET, BYVAL source AS _OFFSET, BYVAL bytes AS LONG)
+DECLARE LIBRARY
+
+a$ = "1234567890"
+b$ = "ABCDEFGHIJ"
+
+memcpy _OFFSET (function)(a$) + 5, _OFFSET (function)(b$) + 5, 5
+PRINT a$ '' ''
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">12345FGHIJ
+</pre>
+|}
+
+
+== See also ==
+* [[_OFFSET]] <span style="color:#888888;">(variable type)</span>
+* [[DECLARE LIBRARY]]
+* [[DECLARE DYNAMIC LIBRARY]]
+* [[Using _OFFSET]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

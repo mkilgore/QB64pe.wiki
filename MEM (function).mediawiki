@@ -1,0 +1,83 @@
+
+The [[_MEM]] function returns a _MEM block referring to the largest possible continuous memory region beginning at a variable's offset.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''memoryBlock'' = [[_MEM]](''referenceVariable'')
+
+===Unsecure syntax===
+: ''memoryBlock'' = [[_MEM]](''offset'', ''byteSize'')
+
+
+== Parameters ==
+* The ''memoryBlock'' created will hold the ''referenceVariable'' or [[arrays|array]] value(s), type and byte size in a separate memory area.
+* The secure syntax ''referenceVariable'' is an existing variable's referenced memory block.
+* The unsecure syntax's designated ''offset'' and ''byteSize'' cannot be guaranteed. '''Avoid if possible.'''
+
+
+== Description ==
+* The ''memoryBlock'' [[_MEM]] type variable holds the following read-only elements: OFFSET, SIZE, TYPE and ELEMENTSIZE.
+* All values created by memory functions MUST be freed using [[_MEMFREE]] with a valid [[_MEM]] variable type.
+* '''_MEM function cannot reference variable length [[STRING]] variable values. String values must be designated as a fixed-[[LEN|length]] string.'''
+
+
+== Examples ==
+''Example:'' Assigning values to reference variables in memory.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+DIM SHARED m(3) AS _MEM
+DIM SHARED Saved(3)
+
+m(1) = _MEM (function)(x)
+m(2) = _MEM (function)(y)
+m(3) = _MEM (function)(z)
+
+x = 3: y = 5: z = 8
+PRINT x, y, z
+Save x, y, z
+x = 30: y = 50: z = 80
+PRINT x, y, z
+
+RestoreIt
+PRINT x, y, z
+
+_MEMFREE m(1)
+_MEMFREE m(2)
+_MEMFREE m(3)
+END
+
+SUB Save (n1, n2, n3)
+Saved(1) = n1
+Saved(2) = n2
+Saved(3) = n3
+END SUB
+
+SUB RestoreIt
+_MEMPUT m(1), m(1).OFFSET, Saved(1)
+_MEMPUT m(2), m(2).OFFSET, Saved(2)
+_MEMPUT m(3), m(3).OFFSET, Saved(3)
+END SUB '' ''
+</pre>
+|}<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by SMcNeill</span></center>
+
+
+== See also ==
+* [[_MEM]] <span style="color:#888888;">(variable type)</span>
+* [[_MEMNEW]], [[_MEMCOPY]]
+* [[_MEMGET]], [[_MEMPUT]]
+* [[_MEMFILL]], [[_MEMIMAGE]]
+* [[_MEMFREE]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

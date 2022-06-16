@@ -1,13 +1,16 @@
-{{DISPLAYTITLE:_CWD$}}
+
 
 The [[_CWD$]] function returns the current working directory path as a string value without a trailing path separator.
 
 
-{{PageSyntax}} 
-: {{Parameter|workingDirectory$}} = [[_CWD$]]
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax == 
+: ''workingDirectory$'' = [[_CWD$]]
 
 
-{{PageDescription}}
+== Description ==
 * By default, the initial working directory path is usually the same as the directory of the executable file run.
 * The current working directory can be changed with the [[CHDIR]] or [[SHELL]] command; CHDIR sets it, _CWD$ returns it.
 * Path returns will change only when the working path has changed.  When in C:\ and run QB64\cwd.exe, it will still return C:\
@@ -15,36 +18,49 @@ The [[_CWD$]] function returns the current working directory path as a string va
 * Works in Windows, macOS and Linux. [[_OS$]] can be used by a program to predict the proper slash separations in different OS's.
 
 
-{{PageErrors}}
+=== Errors ===
 * If an error occurs while obtaining the working directory from the operating system, [[ERROR Codes|error code]] 51 (Internal Error) will be generated.
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' Get the current working directory, and move around the file system:
-{{CodeStart}} '' ''
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
 startdir$ = _CWD$
-{{Cl|PRINT}} "We started at "; startdir$
-{{Cl|MKDIR}} "a_temporary_dir"
-{{Cl|CHDIR}} "a_temporary_dir"
-{{Cl|PRINT}} "We are now in "; _CWD$
-{{Cl|CHDIR}} startdir$
-{{Cl|PRINT}} "And now we're back in "; _CWD$
-{{Cl|RMDIR}} "a_temporary_dir"
-{{CodeEnd}}
+PRINT "We started at "; startdir$
+MKDIR "a_temporary_dir"
+CHDIR "a_temporary_dir"
+PRINT "We are now in "; _CWD$
+CHDIR startdir$
+PRINT "And now we're back in "; _CWD$
+RMDIR "a_temporary_dir"
+</pre>
+|}
 
-{{OutputStart}}We started at C:\QB64
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">We started at C:\QB64
 We are now in C:\QB64\a_temporary_dir
 And now we're back in C:\QB64
-{{OutputEnd}}
+</pre>
+|}
 
 
-{{PageSeeAlso}}
-* [[CHDIR]] {{text|(Change the current working directory)}}
-* [[RMDIR]] {{text|(Remove a directory in the file system)}}
-* [[KILL]] {{text|(Delete a file in the file system)}}
-* [[MKDIR]] {{text|(Create a directory in the file system)}}
-* [[_OS$]] {{text|(returns current OS to program)}}
-* [[_STARTDIR$]] {{text|(returns path the user called program from)}} 
+== See also ==
+* [[CHDIR]] <span style="color:#888888;">(Change the current working directory)</span>
+* [[RMDIR]] <span style="color:#888888;">(Remove a directory in the file system)</span>
+* [[KILL]] <span style="color:#888888;">(Delete a file in the file system)</span>
+* [[MKDIR]] <span style="color:#888888;">(Create a directory in the file system)</span>
+* [[_OS$]] <span style="color:#888888;">(returns current OS to program)</span>
+* [[_STARTDIR$]] <span style="color:#888888;">(returns path the user called program from)</span> 
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

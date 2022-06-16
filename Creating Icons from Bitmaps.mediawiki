@@ -1,92 +1,102 @@
 The following program can create a single icon from square bitmaps up to 128 X 128. Best to use sizes 32 X 32 or 64 X 64.
 
 
-{{CodeStart}} '' ''
-{{Cl|CONST}} dat = 14~&
-{{Cl|DIM}} Dword {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
-{{Cl|DIM}} size {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
-{{Cl|DIM}} wide {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
-{{Cl|DIM}} high {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
-{{Cl|DIM}} Word {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|INTEGER}}
-{{Cl|DIM}} Byte {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|_BYTE}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+CONST dat = 14~&
+DIM Dword AS _UNSIGNED LONG
+DIM size AS _UNSIGNED LONG
+DIM wide AS _UNSIGNED LONG
+DIM high AS _UNSIGNED LONG
+DIM Word AS _UNSIGNED INTEGER
+DIM Byte AS _UNSIGNED _BYTE
 DO
-  {{Cl|LINE INPUT}} "Enter existing BMP file name to convert to icon: ", BMP$
-{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|_FILEEXISTS}}(BMP$)
+  LINE INPUT "Enter existing BMP file name to convert to icon: ", BMP$
+LOOP UNTIL _FILEEXISTS(BMP$)
 DO
-  {{Cl|LINE INPUT}} "Enter ICO file name to create (must not exist): ", ICO$
-{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|_FILEEXISTS}}(ICO$) = 0
+  LINE INPUT "Enter ICO file name to create (must not exist): ", ICO$
+LOOP UNTIL _FILEEXISTS(ICO$) = 0
 
-{{Cl|OPEN}} BMP$ {{Cl|FOR...NEXT|FOR}} {{Cl|BINARY}} {{Cl|ACCESS}} {{Cl|READ}} {{Cl|AS}} 1 'BITMAP name
-{{Cl|OPEN}} ICO$ {{Cl|FOR...NEXT|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} 2 'destination icon name
-{{Cl|CLOSE}} 2
-{{Cl|OPEN}} ICO$ {{Cl|FOR...NEXT|FOR}} {{Cl|BINARY}} {{Cl|AS}} 2
-{{Cl|GET}} 1, 1 + 2, size 'skip "BM" in bitmap
+OPEN BMP$ FOR...NEXT BINARY ACCESS READ AS 1 'BITMAP name
+OPEN ICO$ FOR...NEXT OUTPUT AS 2 'destination icon name
+CLOSE 2
+OPEN ICO$ FOR...NEXT BINARY AS 2
+GET 1, 1 + 2, size 'skip "BM" in bitmap
 size = size - 14 '14 bytes not used
 
 Word = 0
-{{Cl|PUT}} 2, 1, Word 'reserved
+PUT 2, 1, Word 'reserved
 Word = 1
-{{Cl|PUT}} 2, , Word 'resource id 1 as icon, 2 as cursor
-{{Cl|PUT}} 2, , Word 'icon count in resource
-{{Cl|GET}} 1, 1 + dat + 4, wide 'skip header size in BMP
-{{Cl|SELECT CASE}} wide
-  {{Cl|CASE}} {{Cl|IS}} < {{Cl|&H}}100: Byte = wide '< 256
-  {{Cl|CASE}} {{Cl|&H}}100: Byte = 0
-  {{Cl|CASE ELSE}}: {{Cl|PRINT}} "bitmap is larger than 256 pixels.": {{Cl|END}}
-{{Cl|END SELECT}}
-{{Cl|PUT}} 2, , Byte 'width
-{{Cl|GET}} 1, , high
-{{Cl|SELECT CASE}} high
-  {{Cl|CASE}} {{Cl|IS}} < {{Cl|&H}}100: Byte = high '< 256
-  {{Cl|CASE}} {{Cl|&H}}100: Byte = 0 '256 = 0
-  {{Cl|CASE ELSE}}: {{Cl|PRINT}} "bitmap is larger than 256 pixels.": {{Cl|END}}
-{{Cl|END SELECT}}
-{{Cl|PUT}} 2, , Byte 'height
+PUT 2, , Word 'resource id 1 as icon, 2 as cursor
+PUT 2, , Word 'icon count in resource
+GET 1, 1 + dat + 4, wide 'skip header size in BMP
+SELECT CASE wide
+  CASE IS < &H100: Byte = wide '< 256
+  CASE &H100: Byte = 0
+  CASE ELSE: PRINT "bitmap is larger than 256 pixels.": END
+END SELECT
+PUT 2, , Byte 'width
+GET 1, , high
+SELECT CASE high
+  CASE IS < &H100: Byte = high '< 256
+  CASE &H100: Byte = 0 '256 = 0
+  CASE ELSE: PRINT "bitmap is larger than 256 pixels.": END
+END SELECT
+PUT 2, , Byte 'height
 Byte = 0
-{{Cl|GET}} 1, 1 + dat + 14, Word 'number of colors from BPP
-{{Cl|IF...THEN|IF}} Word < 8 {{Cl|THEN}} Byte = 2 ^ Word {{Cl|ELSE}} Byte = 0 '256 colors = 0, 4BPP = 16
-{{Cl|PUT}} 2, , Byte 'num of colors
+GET 1, 1 + dat + 14, Word 'number of colors from BPP
+IF...THEN Word < 8 THEN Byte = 2 ^ Word ELSE Byte = 0 '256 colors = 0, 4BPP = 16
+PUT 2, , Byte 'num of colors
 Byte = 0
 Dword = 0
-{{Cl|PUT}} 2, , Byte 'reserved as byte
-{{Cl|PUT}} 2, , Dword 'reserved 2 hotspots = 0
+PUT 2, , Byte 'reserved as byte
+PUT 2, , Dword 'reserved 2 hotspots = 0
 Dword = size + (((wide * high) + 7) \ 8)
-{{Cl|PUT}} 2, , Dword 'size of data
+PUT 2, , Dword 'size of data
 Dword = 22 '6 byte header + 16
-{{Cl|PUT}} 2, , Dword 'offset
+PUT 2, , Dword 'offset
 
 'copy bitmap header down 14 bytes, palette and image info, but double height
-{{Cl|SEEK}} 1, 1 + dat 'BMP info header size
-{{Cl|FOR...NEXT|FOR}} Dword = 1 {{Cl|TO}} size 'actual BMP data from Header size on
-  {{Cl|GET}} 1, , Byte
-  {{Cl|IF...THEN|IF}} Dword = 1 + 8 {{Cl|THEN}}
+SEEK 1, 1 + dat 'BMP info header size
+FOR...NEXT Dword = 1 TO size 'actual BMP data from Header size on
+  GET 1, , Byte
+  IF...THEN Dword = 1 + 8 THEN
     Word = high * 2 ' 2 times height
     PUT 2, , Word
     Dword = Dword + 1
-    {{Cl|GET}} 1, , Byte
-  {{Cl|ELSE}}
-    {{Cl|PUT}} 2, , Byte
-  {{Cl|END IF}}
-{{Cl|NEXT}}
+    GET 1, , Byte
+  ELSE
+    PUT 2, , Byte
+  END IF
+NEXT
 
-'add null {{Cl|AND}} bitmask for full square image
+'add null AND bitmask for full square image
 Byte = 0
-BitsOver& = wide {{Cl|MOD}} 32  'pad the AND mask for minimum of 4 byte width
-{{Cl|IF...THEN|IF}} BitsOver& {{Cl|THEN}} ANDpad& = (32 - BitsOver&) {{Cl|ELSE}} ANDpad& = 0
-{{Cl|FOR...NEXT|FOR}} Dword = 1 {{Cl|TO}} high * (wide + ANDpad&) \ 8
-  {{Cl|PUT}} 2, , Byte
-{{Cl|NEXT}}
-{{Cl|CLOSE}}
-{{Cl|SYSTEM}}
-{{CodeEnd}}
-{{small|Adapted from code by Michael Calkins, Public domain, November 2011}}
+BitsOver& = wide MOD 32  'pad the AND mask for minimum of 4 byte width
+IF...THEN BitsOver& THEN ANDpad& = (32 - BitsOver&) ELSE ANDpad& = 0
+FOR...NEXT Dword = 1 TO high * (wide + ANDpad&) \ 8
+  PUT 2, , Byte
+NEXT
+CLOSE
+SYSTEM
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Adapted from code by Michael Calkins, Public domain, November 2011</span></center>
 
 
 ''See also:''
 * [[_ICON]], [[$EXEICON]]
-* [[SaveIcon32]] {{text|(saves any image to icon)}}
+* [[SaveIcon32]] <span style="color:#888888;">(saves any image to icon)</span>
 * [[Icons and Cursors]]
 * [[Bitmaps]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

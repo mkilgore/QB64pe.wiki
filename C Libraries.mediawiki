@@ -8,7 +8,9 @@
   |}
 
 
-{{WhiteStart}}                        '''C++ Variable Types'''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">                        '''C++ Variable Types'''
 
     '''C Name        Description                   Size      QB64 Type'''
     [[_BYTE|char]]         Character or small integer.   1 byte      [[_BYTE]]
@@ -22,140 +24,153 @@
     [[_FLOAT|long double]]  Long double precision float  10 byte      [[_FLOAT]]
     [[Unicode|wchar_t]]      Wide character([[Unicode]])       2 or 4
     [[_OFFSET|PVOID]]        void pointer(void *)           ANY        [[_OFFSET]]
-{{WhiteEnd}}
+</pre>
+|}
 
 
 
 ==C Functions and Subs==
 
-{{TextStart}}
-{{Cb|DECLARE LIBRARY}}
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext">
+[[DECLARE LIBRARY|<span style="color:blue;">DECLARE LIBRARY</span>]]
                            ''''ctime.h'''
-{{Cb|FUNCTION}} clock () 'arithmetic type elapsed processor representing time.
-{{Cb|FUNCTION}} difftime# ({{Cb|BYVAL}} time2 {{Cb|AS}} {{Cb|_UNSIGNED}} {{Cb|LONG}}, {{Cb|BYVAL}} time1 {{Cb|AS}} {{Cb|_UNSIGNED}} {{Cb|LONG}})
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] clock () 'arithmetic type elapsed processor representing time.
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] difftime# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] time2 [[AS|<span style="color:blue;">AS</span>]] [[_UNSIGNED|<span style="color:blue;">_UNSIGNED</span>]] [[LONG|<span style="color:blue;">LONG</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] time1 [[AS|<span style="color:blue;">AS</span>]] [[_UNSIGNED|<span style="color:blue;">_UNSIGNED</span>]] [[LONG|<span style="color:blue;">LONG</span>]])
                                       'seconds between time2 and time1
                            ''''ctype.h'''
-{{Cb|FUNCTION}} isalnum% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is an alphabet letter(isalpha(c) or isdigit(c))
-{{Cb|FUNCTION}} isalpha% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is letter (isupper(c) or islower(c))
-{{Cb|FUNCTION}} isdigit% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is a decimal digit
-{{Cb|FUNCTION}} isgraph% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is a printing character other than space
-{{Cb|FUNCTION}} islower% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is a lower-case letter
-{{Cb|FUNCTION}} isprint% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is printing character. ASCII: {{Cb|&H}}20 (" ") to {{Cb|&H}}7E (~)
-{{Cb|FUNCTION}} ispunct% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is printing character other than space, letter, digit
-{{Cb|FUNCTION}} isspace% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is space, formfeed, newline, return, tab, vertical tab
-{{Cb|FUNCTION}} isupper% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'is upper-case letter
-{{Cb|FUNCTION}} isxdigit% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}})'is a hexdecimal digit character(0 thru 9 or A thru F)
-{{Cb|FUNCTION}} tolower% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'return lower-case equivalent
-{{Cb|FUNCTION}} toupper% ({{Cb|BYVAL}} c {{Cb|AS}} {{Cb|INTEGER}}) 'return upper-case equivalent
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] isalnum% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is an alphabet letter(isalpha(c) or isdigit(c))
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] isalpha% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is letter (isupper(c) or islower(c))
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] isdigit% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is a decimal digit
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] isgraph% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is a printing character other than space
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] islower% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is a lower-case letter
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] isprint% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is printing character. ASCII: [[&H|<span style="color:blue;">&H</span>]]20 (" ") to [[&H|<span style="color:blue;">&H</span>]]7E (~)
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] ispunct% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is printing character other than space, letter, digit
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] isspace% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is space, formfeed, newline, return, tab, vertical tab
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] isupper% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'is upper-case letter
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] isxdigit% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]])'is a hexdecimal digit character(0 thru 9 or A thru F)
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] tolower% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'return lower-case equivalent
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] toupper% ([[BYVAL|<span style="color:blue;">BYVAL</span>]] c [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'return upper-case equivalent
 
                            ''''math.h'''
-{{Cb|FUNCTION}} acos# ({{Cb|BYVAL}} x {{Cb|AS}} {{Cb|DOUBLE}})
-{{Cb|FUNCTION}} asin# ({{Cb|BYVAL}} x {{Cb|AS}} {{Cb|DOUBLE}})
-{{Cb|FUNCTION}} atan# ({{Cb|BYVAL}} x {{Cb|AS}} {{Cb|DOUBLE}})  'arc tangent of x does not designate the quadrant
-{{Cb|FUNCTION}} atan2# ({{Cb|BYVAL}} y {{Cb|AS}} {{Cb|DOUBLE}}, {{Cb|BYVAL}} x {{Cb|AS}} {{Cb|DOUBLE}}) 'arc-tangent of y/x designates quadrant
-{{Cb|FUNCTION}} cosh# ({{Cb|BYVAL}} x {{Cb|AS}} {{Cb|DOUBLE}})
-{{Cb|FUNCTION}} ldexp# ({{Cb|BYVAL}} base {{Cb|AS}} {{Cb|DOUBLE}}, {{Cb|BYVAL}} exponent {{Cb|AS}} {{Cb|INTEGER}}) 'base times 2 to exponent
-{{Cb|FUNCTION}} pow# ({{Cb|BYVAL}} base {{Cb|AS}} {{Cb|DOUBLE}}, {{Cb|BYVAL}} exponent {{Cb|AS}} {{Cb|DOUBLE}}) 'base number raised to exponent
-{{Cb|FUNCTION}} sinh# ({{Cb|BYVAL}} x {{Cb|AS}} {{Cb|DOUBLE}})
-{{Cb|FUNCTION}} tanh# ({{Cb|BYVAL}} x {{Cb|AS}} {{Cb|DOUBLE}})
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] acos# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] x [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]])
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] asin# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] x [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]])
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] atan# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] x [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]])  'arc tangent of x does not designate the quadrant
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] atan2# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] y [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] x [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]]) 'arc-tangent of y/x designates quadrant
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] cosh# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] x [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]])
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] ldexp# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] base [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] exponent [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'base times 2 to exponent
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] pow# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] base [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] exponent [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]]) 'base number raised to exponent
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] sinh# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] x [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]])
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] tanh# ([[BYVAL|<span style="color:blue;">BYVAL</span>]] x [[AS|<span style="color:blue;">AS</span>]] [[DOUBLE|<span style="color:blue;">DOUBLE</span>]])
 
-                           ''''stdio.h'''   return non-zero {{Cb|INTEGER}} on failure.
-{{Cb|FUNCTION}} remove% (filename {{Cb|AS}} {{Cb|STRING}})    'removes specified file
-{{Cb|FUNCTION}} rename% (oldname {{Cb|AS}} {{Cb|STRING}}, newname {{Cb|AS}} {{Cb|STRING}}) 'renames file oldname to newname.
+                           ''''stdio.h'''   return non-zero [[INTEGER|<span style="color:blue;">INTEGER</span>]] on failure.
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] remove% (filename [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]])    'removes specified file
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] rename% (oldname [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]], newname [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]]) 'renames file oldname to newname.
 
                            ''''stdlib.h'''
-{{Cb|FUNCTION}} atol& (str {{Cb|AS}} {{Cb|STRING}})  'convert string to Long (errno not necessarily set)
-{{Cb|FUNCTION}} atoi% (str {{Cb|AS}} {{Cb|STRING}})  'convert string to Integer (errno not necessarily set)
-{{Cb|FUNCTION}} atof# (str {{Cb|AS}} {{Cb|STRING}})  'convert string to Double (errno not necessarily set)
-{{Cb|FUNCTION}} rand& ()               'random number
-{{Cb|SUB}} srand ({{Cb|BYVAL}} seed {{Cb|AS}} {{Cb|_UNSIGNED}} {{Cb|LONG}}) 'random seeded number
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] atol& (str [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]])  'convert string to Long (errno not necessarily set)
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] atoi% (str [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]])  'convert string to Integer (errno not necessarily set)
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] atof# (str [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]])  'convert string to Double (errno not necessarily set)
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] rand& ()               'random number
+[[SUB|<span style="color:blue;">SUB</span>]] srand ([[BYVAL|<span style="color:blue;">BYVAL</span>]] seed [[AS|<span style="color:blue;">AS</span>]] [[_UNSIGNED|<span style="color:blue;">_UNSIGNED</span>]] [[LONG|<span style="color:blue;">LONG</span>]]) 'random seeded number
 
                            ''''string.h'''
-{{Cb|FUNCTION}} memchr& (BasePtr, value {{Cb|AS}} {{Cb|STRING}}, {{Cb|BYVAL}} Bytes {{Cb|AS}} {{Cb|LONG}}) ' returns pointer to first
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] memchr& (BasePtr, value [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] Bytes [[AS|<span style="color:blue;">AS</span>]] [[LONG|<span style="color:blue;">LONG</span>]]) ' returns pointer to first
  'occurance of string in a set number of bytes at the memory block pointer designated.
 
-{{Cb|FUNCTION}} memcmp (pointer1, pointer2, {{Cb|BYVAL}} Bytes {{Cb|AS}} {{Cb|_UNSIGNED}} {{Cb|LONG}} )
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] memcmp (pointer1, pointer2, [[BYVAL|<span style="color:blue;">BYVAL</span>]] Bytes [[AS|<span style="color:blue;">AS</span>]] [[_UNSIGNED|<span style="color:blue;">_UNSIGNED</span>]] [[LONG|<span style="color:blue;">LONG</span>]] )
  'compares pointer bytes. Returns 0 if match, positive if ptr1>ptr2, negative if ptr1<ptr2
 
-{{Cb|SUB}} memcpy (DestPtr, SourcePtr, {{Cb|BYVAL}} Bytes {{Cb|AS}} {{Cb|_UNSIGNED}} {{Cb|LONG}})
+[[SUB|<span style="color:blue;">SUB</span>]] memcpy (DestPtr, SourcePtr, [[BYVAL|<span style="color:blue;">BYVAL</span>]] Bytes [[AS|<span style="color:blue;">AS</span>]] [[_UNSIGNED|<span style="color:blue;">_UNSIGNED</span>]] [[LONG|<span style="color:blue;">LONG</span>]])
          'copies the number of source bytes from source pointer to destination pointer
 
-{{Cb|SUB}} memmove (DestPtr {{Cb|AS}} var_{{Cb|TYPE}}, SourcePtr {{Cb|AS}} var_{{Cb|TYPE}}, {{Cb|BYVAL}} bytesize {{Cb|AS}} {{Cb|LONG}})
+[[SUB|<span style="color:blue;">SUB</span>]] memmove (DestPtr [[AS|<span style="color:blue;">AS</span>]] var_[[TYPE|<span style="color:blue;">TYPE</span>]], SourcePtr [[AS|<span style="color:blue;">AS</span>]] var_[[TYPE|<span style="color:blue;">TYPE</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] bytesize [[AS|<span style="color:blue;">AS</span>]] [[LONG|<span style="color:blue;">LONG</span>]])
          'moves a variable pointer value to destination from a source as a type byte size.
 
-{{Cb|SUB}} memset (pointer {{Cb|AS}} '''var_{{Cb|TYPE}}''', {{Cb|BYVAL}} value {{Cb|AS}} {{Cb|_UNSIGNED}} {{Cb|LONG}}, {{Cb|BYVAL}} nbytes {{Cb|AS}} {{Cb|_UNSIGNED}} {{Cb|LONG}})
-'The '''var_{{Cb|TYPE}}''' MUST match the type of the argument passed! Fills a block of memory. Sets the
+[[SUB|<span style="color:blue;">SUB</span>]] memset (pointer [[AS|<span style="color:blue;">AS</span>]] '''var_[[TYPE|<span style="color:blue;">TYPE</span>]]''', [[BYVAL|<span style="color:blue;">BYVAL</span>]] value [[AS|<span style="color:blue;">AS</span>]] [[_UNSIGNED|<span style="color:blue;">_UNSIGNED</span>]] [[LONG|<span style="color:blue;">LONG</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] nbytes [[AS|<span style="color:blue;">AS</span>]] [[_UNSIGNED|<span style="color:blue;">_UNSIGNED</span>]] [[LONG|<span style="color:blue;">LONG</span>]])
+'The '''var_[[TYPE|<span style="color:blue;">TYPE</span>]]''' MUST match the type of the argument passed! Fills a block of memory. Sets the
 'first bytes of the block of memory at pointer to the specified value as a character.
 
-{{Cb|FUNCTION}} strcspn% (str1 {{Cb|AS}} {{Cb|STRING}}, str2 {{Cb|AS}} {{Cb|STRING}})
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] strcspn% (str1 [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]], str2 [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]])
   'length of prefix of str1 consisting of characters not in str2.
 
-{{Cb|FUNCTION}} strcmp% (str1 {{Cb|AS}} {{Cb|STRING}}, str2 {{Cb|AS}} {{Cb|STRING}}) 'compares str1 with str2, negative value if
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] strcmp% (str1 [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]], str2 [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]]) 'compares str1 with str2, negative value if
  'str1<str2, zero if str1=str2, positive if str1>str2
 
-{{Cb|FUNCTION}} strncmp% (str1 {{Cb|AS}} {{Cb|STRING}}, str2 {{Cb|AS}} {{Cb|STRING}}, {{Cb|BYVAL}} Bytes {{Cb|AS}} {{Cb|INTEGER}})'compares first byte
+[[FUNCTION|<span style="color:blue;">FUNCTION</span>]] strncmp% (str1 [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]], str2 [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] Bytes [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]])'compares first byte
  'characters of str1 and str2, negative if str1<str2, 0 if str1=str2, positive if str1>str2
 
-{{Cb|SUB}} strncpy (dest {{Cb|AS}} {{Cb|STRING}}, source {{Cb|AS}} {{Cb|STRING}}, {{Cb|BYVAL}} Bytes {{Cb|AS}} {{Cb|INTEGER}}) 'Copies first
+[[SUB|<span style="color:blue;">SUB</span>]] strncpy (dest [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]], source [[AS|<span style="color:blue;">AS</span>]] [[STRING|<span style="color:blue;">STRING</span>]], [[BYVAL|<span style="color:blue;">BYVAL</span>]] Bytes [[AS|<span style="color:blue;">AS</span>]] [[INTEGER|<span style="color:blue;">INTEGER</span>]]) 'Copies first
  'bytes of source to destination. If source ends before number of bytes, dest padded with 0's
-{{Cb|DECLARE LIBRARY|END DECLARE}} '' ''
-{{TextEnd}}
+[[DECLARE LIBRARY|<span style="color:blue;">END DECLARE</span>]] '' ''
+</pre>
+|}
 
 
 ''Example 1:'' How to use the SUB '''memmove''' to transfer [[TYPE]] data when using Libraries.
-{{CodeStart}} '' ''
-{{Cl|TYPE}} a   'Note: the TYPE must be placed before the DECLARE LIBRARY if used in it!
-  b {{Cl|AS}} {{Cl|DOUBLE}}
-  c {{Cl|AS}} {{Cl|LONG}}
-{{Cl|END}} {{Cl|TYPE}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+TYPE a   'Note: the TYPE must be placed before the DECLARE LIBRARY if used in it!
+  b AS DOUBLE
+  c AS LONG
+END TYPE
 
-{{Cl|DECLARE LIBRARY}}
-  {{Cl|SUB}} memmove (Dest {{Cl|AS}} a, Source {{Cl|AS}} a, {{Cl|BYVAL}} bytesize {{Cl|AS}} {{Cl|LONG}})
-{{Cl|DECLARE LIBRARY|END DECLARE}}
+DECLARE LIBRARY
+  SUB memmove (Dest AS a, Source AS a, BYVAL bytesize AS LONG)
+DECLARE LIBRARY
 
 
-{{Cl|DIM}} d(10) {{Cl|AS}} a
+DIM d(10) AS a
 d(0).b = 1.5
 d(0).c = 99
 
-memmove d(10), d(0), {{Cl|LEN}}(d()) '{{Cl|LEN}} gives the total byte size of the {{Cl|TYPE}}
+memmove d(10), d(0), LEN(d()) 'LEN gives the total byte size of the TYPE
 
-{{Cl|PRINT}} d(10).b
-{{Cl|PRINT}} d(10).c '' ''
-{{CodeEnd}}
-{{OutputStart}}1.5
-99 {{OutputEnd}}
+PRINT d(10).b
+PRINT d(10).c '' ''
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">1.5
+99 </pre>
+|}
 :''Explanation:'' When a [[TYPE]] variable is moved to another variable or array index, all [[TYPE]] dot values are moved with it.
 
 
 ''Example 2:'' Creating different '''memset''' functions for each variable type to be used.
-{{CodeStart}} '' ''
-{{Cl|DECLARE LIBRARY}}
-{{Cl|FUNCTION}} memsetB& {{Cl|ALIAS}} '''memset''' (p {{Cl|AS}} {{Cl|_BYTE}}, {{Cl|BYVAL}} c {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}, {{Cl|BYVAL}} n {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}})
-{{Cl|FUNCTION}} memsetI& {{Cl|ALIAS}} '''memset''' (p {{Cl|AS}} {{Cl|INTEGER}}, {{Cl|BYVAL}} c {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}, {{Cl|BYVAL}} n {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}})
-{{Cl|FUNCTION}} memsetL& {{Cl|ALIAS}} '''memset''' (p {{Cl|AS}} {{Cl|LONG}}, {{Cl|BYVAL}} c {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}, {{Cl|BYVAL}} n {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}})
-{{Cl|DECLARE LIBRARY|END DECLARE}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+DECLARE LIBRARY
+FUNCTION memsetB& ALIAS '''memset''' (p AS _BYTE, BYVAL c AS _UNSIGNED LONG, BYVAL n AS _UNSIGNED LONG)
+FUNCTION memsetI& ALIAS '''memset''' (p AS INTEGER, BYVAL c AS _UNSIGNED LONG, BYVAL n AS _UNSIGNED LONG)
+FUNCTION memsetL& ALIAS '''memset''' (p AS LONG, BYVAL c AS _UNSIGNED LONG, BYVAL n AS _UNSIGNED LONG)
+DECLARE LIBRARY
 
-{{Cl|DIM}} Barray(1 {{Cl|TO}} 10) {{Cl|AS}} {{Cl|_BYTE}}
+DIM Barray(1 TO 10) AS _BYTE
 res& = memsetB(Barray(1), 65, 5)
 
-{{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} 10
-  {{Cl|PRINT}} Barray(i);                       'display BYTE array decimal values
-{{Cl|NEXT}}
+FOR...NEXT i = 1 TO 10
+  PRINT Barray(i);                       'display BYTE array decimal values
+NEXT
 PRINT: PRINT
 
-{{Cl|DIM}} Larray(1 {{Cl|TO}} 10) {{Cl|AS}} {{Cl|LONG}}
+DIM Larray(1 TO 10) AS LONG
 res& = memsetL(Larray(1), 65, 5)
 
-{{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} 10
-  {{Cl|PRINT}} Larray(i);                       'displays LONG array decimal values
-{{Cl|NEXT}} i
+FOR...NEXT i = 1 TO 10
+  PRINT Larray(i);                       'displays LONG array decimal values
+NEXT i
 PRINT
-{{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} 10
-  {{Cl|PRINT}} " " + HEX$(Larray(i));           'displays each byte value &H41 = 65
-{{Cl|NEXT}} i  '' ''
-{{CodeEnd}}
-{{small|Code example by stylin}}
+FOR...NEXT i = 1 TO 10
+  PRINT " " + HEX$(Larray(i));           'displays each byte value &H41 = 65
+NEXT i  '' ''
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code example by stylin</span></center>
 : ''Explanation:'' When 5 bytes are put into a 4 byte LONG array value, the fifth byte goes into the next array element.
 
 
@@ -165,7 +180,9 @@ PRINT
 ==Bit Casting==
 
 Header file: ''Cast.h''
-{{TextStart}}
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext">
 float bitcast(int t)
 {
 return *(float*)&t;
@@ -174,18 +191,22 @@ int swap_endian(unsigned int k)
 {
     return (k>>24)|((k<<8) & 0x00FF0000)|((k>>8) & 0x0000FF00)|(k<<24);
 }
-{{TextEnd}}
-{{small|Courtesy of Darth Who}}
-{{CodeStart}} '' ''
-{{Cl|DECLARE LIBRARY}} "Cast"
-    {{Cl|FUNCTION}} bitcast## ({{Cl|BYVAL}} t AS {{Cl|LONG}})
-    {{Cl|FUNCTION}} swap_endian (BYVAL k AS {{Cl|_UNSIGNED}} {{Cl|LONG}})
-{{Cl|END DECLARE}}
-Value& = {{Cl|&H}}E7750340
-{{Cl|PRINT}} {{Cl|HEX$}}(Value&)
-{{Cl|PRINT}} bitcast##(Value&)
-{{Cl|PRINT}} bitcast##(swap_endian(Value&)) '' ''
-{{CodeEnd}}
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Courtesy of Darth Who</span></center>
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+DECLARE LIBRARY "Cast"
+    FUNCTION bitcast## (BYVAL t AS LONG)
+    FUNCTION swap_endian (BYVAL k AS _UNSIGNED LONG)
+END DECLARE
+Value& = &HE7750340
+PRINT HEX$(Value&)
+PRINT bitcast##(Value&)
+PRINT bitcast##(swap_endian(Value&)) '' ''
+</pre>
+|}
 
 
 <p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
@@ -194,7 +215,9 @@ Value& = {{Cl|&H}}E7750340
 ==Fast Math==
 
 '''Fastmath.h''' header file. Library to speed up program calculations. Use with [[DECLARE LIBRARY]] "Fastmath"
-{{TextStart}}
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext">
 using namespace std;
 unsigned long xrander=123456789, yrander=362436069, zrander = 521288629;
 unsigned long trander;
@@ -843,54 +866,60 @@ long Misc_UnSetRMBit(long x)
  {
   return x & (x - 1);
  } '' ''
-{{TextEnd}}
-{{small|Library created by DarthWho}}
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Library created by DarthWho</span></center>
 
 
 <center>'''[http://dl.dropbox.com/u/12359848/fastmath.h Latest Fast Math Update]'''</center>
 
 
 ''Example 1:'' Using '''trailzcount''' to speed up the process of finding the prime factors of a number.
-{{CodeStart}} '' ''
-{{Cl|DECLARE LIBRARY}} "fastmath"
-    {{Cl|FUNCTION}} TrailZCount% {{Cl|ALIAS}} Misc_TrailZCount ({{Cl|BYVAL}} vals {{Cl|AS}} {{Cl|LONG}})
-{{Cl|DECLARE LIBRARY|END DECLARE}}
-{{Cl|INPUT}} "enter a number: ", xt&
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+DECLARE LIBRARY "fastmath"
+    FUNCTION TrailZCount% ALIAS Misc_TrailZCount (BYVAL vals AS LONG)
+DECLARE LIBRARY
+INPUT "enter a number: ", xt&
 tabs = TrailZCount%(xt&)
-{{Cl|PRINT}} "the prime factors of"; xt&; " are:";
-{{Cl|IF...THEN|IF}} tabs {{Cl|THEN}}
-    {{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} tabs
-        {{Cl|PRINT}} 2;
-    {{Cl|NEXT}} i
-{{Cl|END IF}}
+PRINT "the prime factors of"; xt&; " are:";
+IF...THEN tabs THEN
+    FOR...NEXT i = 1 TO tabs
+        PRINT 2;
+    NEXT i
+END IF
 x& = xt& / (2 ^ tabs)
 c& = 3
-{{Cl|WHILE}} c& <= x&
-    {{Cl|WHILE}} x& {{Cl|MOD}} c& = 0
+WHILE c& <= x&
+    WHILE x& MOD c& = 0
         x& = x& / c&
-        {{Cl|PRINT}} c&;
-    {{Cl|WEND}}
+        PRINT c&;
+    WEND
     c& = c& + 1
-{{Cl|WEND}}
-{{Cl|PRINT}} '' ''
-{{CodeEnd}}
+WEND
+PRINT '' ''
+</pre>
+|}
 
 
 ''Example 2:'' Using '''parity''' to detect single bit errors simulated using '''unsetrmbit'''.
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 'parity checking code which may be used in order to detect a download error:
 'will also use the bitset function to simulate a download error .bitset unsets the lowest set bit
 'parity checking code which may be used in order to detect a download error:
 'will also use the bitset function to simulate a download error .bitset unsets the lowest set bit
-{{Cl|DECLARE LIBRARY}} "fastmath"
-    {{Cl|FUNCTION}} parity& {{Cl|ALIAS}} Misc_Parity ({{Cl|BYVAL}} val {{Cl|AS}} {{Cl|LONG}})
-    {{Cl|FUNCTION}} unsetrmbit& {{Cl|ALIAS}} Misc_UnSetRMBit ({{Cl|BYVAL}} vals {{Cl|AS}} {{Cl|LONG}})
-{{Cl|DECLARE LIBRARY|END DECLARE}}
-{{Cl|TYPE}} DLDATA
-    par {{Cl|AS}} {{Cl|_BIT}}
-    dataa {{Cl|AS}} {{Cl|LONG}}
-{{Cl|END}} {{Cl|TYPE}}
-{{Cl|DIM}} values(1) 'here is where the data is created
+DECLARE LIBRARY "fastmath"
+    FUNCTION parity& ALIAS Misc_Parity (BYVAL val AS LONG)
+    FUNCTION unsetrmbit& ALIAS Misc_UnSetRMBit (BYVAL vals AS LONG)
+DECLARE LIBRARY
+TYPE DLDATA
+    par AS _BIT
+    dataa AS LONG
+END TYPE
+DIM values(1) 'here is where the data is created
 g& = 8
 h& = 9
 values.par(0) = parity&(g&)
@@ -898,14 +927,15 @@ values.dataa(0) = g&
 values.par(1) = parity&(h&)
 values.dataa(1) = h& 'transfer and error in values.dataa(1)
 values.dataa(1) = unsetrmbit&(values.dataa(1)) 'checking for single bit errors in download
-{{Cl|FOR...NEXT|FOR}} i = 0 {{Cl|TO}} 1
-    {{Cl|IF...THEN|IF}} values.par(i) = parity&(values.dataa(i)) {{Cl|THEN}}
-        {{Cl|PRINT}} "no single bit errors detected in in data packet"; i
-    {{Cl|ELSE}}
-        {{Cl|PRINT}} "error found in data packet"; i
-    {{Cl|END IF}}
-{{Cl|NEXT}} '' ''
-{{CodeEnd}}
+FOR...NEXT i = 0 TO 1
+    IF...THEN values.par(i) = parity&(values.dataa(i)) THEN
+        PRINT "no single bit errors detected in in data packet"; i
+    ELSE
+        PRINT "error found in data packet"; i
+    END IF
+NEXT '' ''
+</pre>
+|}
 
 
 <p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
@@ -913,9 +943,16 @@ values.dataa(1) = unsetrmbit&(values.dataa(1)) 'checking for single bit errors i
 
 ''See also:''
 * [[DECLARE LIBRARY]], [[BYVAL]]
-* [[_OFFSET]], [[_OFFSET (function)]] {{text|(lp, ptr and p names)}}
+* [[_OFFSET]], [[_OFFSET (function)]] <span style="color:#888888;">(lp, ptr and p names)</span>
 * [[DLL Libraries]], [[Windows Libraries]]
 * [[Libraries#C++_Variable_Types|C++ Variable Types]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

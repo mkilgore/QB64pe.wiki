@@ -1,0 +1,31 @@
+
+The [[_DELAY]] statement suspends program execution for a [[SINGLE]] value of seconds.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:[[_DELAY]] ''seconds!''
+
+
+== Description ==
+* ''seconds!'' is the time to wait, accurate to nearest millisecond (.001).
+* While waiting, cpu cycles are relinquished to other applications.
+* Delays are not affected by midnight timer corrections.
+
+
+== See also ==
+* [[_LIMIT]]
+* [[TIMER]]
+* [[ON TIMER(n)]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

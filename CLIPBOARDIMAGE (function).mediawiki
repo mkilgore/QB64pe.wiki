@@ -1,14 +1,17 @@
-{{DISPLAYTITLE:_CLIPBOARDIMAGE (function)}}
+
 The [[_CLIPBOARDIMAGE (function)|_CLIPBOARDIMAGE]] function pastes an image from the clipboard into a new 32-bit image in memory.
 
 
-{{PageSyntax}}
-: {{Parameter|newImageHandle&}} = [[_CLIPBOARDIMAGE (function)|_CLIPBOARDIMAGE]]
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''newImageHandle&'' = [[_CLIPBOARDIMAGE (function)|_CLIPBOARDIMAGE]]
 
 
-{{PageDescription}}
-* When the paste operation is successful, {{Parameter|newImageHandle&}} will be < -1. Handle values of -1 or 0 indicate that there wasn't an image in the clipboard or that the format wasn't accepted.
-* Use [[_FREEIMAGE]] to free the memory used by {{Parameter|newImageHandle&}} when it's no longer needed by your program.
+== Description ==
+* When the paste operation is successful, ''newImageHandle&'' will be < -1. Handle values of -1 or 0 indicate that there wasn't an image in the clipboard or that the format wasn't accepted.
+* Use [[_FREEIMAGE]] to free the memory used by ''newImageHandle&'' when it's no longer needed by your program.
 * [[Keywords_currently_not_supported_by_QB64#Keywords_Not_Supported_in_Linux_or_MAC_OSX_versions|Not available in Linux or macOS]].
 
 
@@ -16,36 +19,46 @@ The [[_CLIPBOARDIMAGE (function)|_CLIPBOARDIMAGE]] function pastes an image from
 * '''Build 20170906/64''' onward.
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' Monitoring the clipboard for new images copied from other programs:
-{{CodeStart}}{{Cl|SCREEN}} {{Cl|_NEWIMAGE}}(800, 600, 32)
-{{Cl|DO}}
-    {{Cl|CLS}}
-    {{Cl|COLOR}} {{Cl|_RGB32}}(177, 177, 177)
-    {{Cl|PRINT}} "Monitoring clipboard..."
-    {{Cl|IF}} img& < -1 {{Cl|THEN}} _FREEIMAGE img&
-    img& = {{Cl|_CLIPBOARDIMAGE}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">SCREEN _NEWIMAGE(800, 600, 32)
+DO
+    CLS
+    COLOR _RGB32(177, 177, 177)
+    PRINT "Monitoring clipboard..."
+    IF img& < -1 THEN _FREEIMAGE img&
+    img& = _CLIPBOARDIMAGE
     IF img& < -1 THEN
-        {{Cl|PRINT}} "Image found:"
-        {{Cl|COLOR}} _RGB32(255, 255, 255)
-        {{Cl|PRINT}} "Width :"; {{Cl|_WIDTH (function)|_WIDTH}}(img&)
-        {{Cl|PRINT}} "Height:"; {{Cl|_HEIGHT|_HEIGHT}}(img&)
-        w = {{Cl|_WIDTH (function)|_WIDTH}} / 2 - {{Cl|_WIDTH (function)|_WIDTH}}(img&) / 2
+        PRINT "Image found:"
+        COLOR _RGB32(255, 255, 255)
+        PRINT "Width :"; _WIDTH (function)(img&)
+        PRINT "Height:"; _HEIGHT(img&)
+        w = _WIDTH (function) / 2 - _WIDTH (function)(img&) / 2
         IF w < 0 THEN w = 0
-        {{Cl|_PUTIMAGE}} (w, {{Cl|CSRLIN}} * {{Cl|_FONTHEIGHT}}), img&
+        _PUTIMAGE (w, CSRLIN * _FONTHEIGHT), img&
     ELSE
         PRINT "No image found."
     END IF
-    {{Cl|_DISPLAY}}
-    {{Cl|_LIMIT}} 10
-{{Cl|LOOP}}
-{{CodeEnd}}
-{{small|Code by Fellippe Heitor}}
+    _DISPLAY
+    _LIMIT 10
+LOOP
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Fellippe Heitor</span></center>
 
 
-{{PageSeeAlso}}
-* [[_CLIPBOARDIMAGE]] {{text|(statement - used to copy an image to the clipboard)}}
-* [[_CLIPBOARD$]], [[_CLIPBOARD$ (statement)]] {{text|(used to copy/paste text)}}
+== See also ==
+* [[_CLIPBOARDIMAGE]] <span style="color:#888888;">(statement - used to copy an image to the clipboard)</span>
+* [[_CLIPBOARD$]], [[_CLIPBOARD$ (statement)]] <span style="color:#888888;">(used to copy/paste text)</span>
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
