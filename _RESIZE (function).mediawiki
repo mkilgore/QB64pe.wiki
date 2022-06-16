@@ -1,0 +1,68 @@
+
+The [[_RESIZE]] function returns true (-1) when a user has attempted to resize the program window and [[$RESIZE]]:ON has allowed it.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: IF '''_RESIZE''' THEN rx& = [[_RESIZEWIDTH]]: ry& = [[_RESIZEHEIGHT]]
+
+
+== Description ==
+* The function returns -1 if a program screen resize was attempted by the user. 
+* After the function returns -1, [[_RESIZEWIDTH]] and [[_RESIZEHEIGHT]] can return the new requested dimensions in pixels.
+* The [[$RESIZE]]:ON [[metacommand]] must be used so the program is created with a user resizable window.
+
+
+==Availability==
+* '''Version 1.000 and up'''.
+
+
+== Examples ==
+''Example:'' Resize the current screen image according to user's request.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+$RESIZE:ON
+
+s& = _NEWIMAGE(300, 300, 32)
+SCREEN s&
+
+bee& = _LOADIMAGE("qb64_trans.png") 'any image
+
+DO
+    IF _RESIZE (function) THEN
+        oldimage& = s&
+        s& = _NEWIMAGE(_RESIZEWIDTH, _RESIZEHEIGHT, 32)
+        SCREEN s&
+        _FREEIMAGE oldimage&
+    END IF
+
+    CLS
+
+    'Center the QB64 bee image:
+    x = _WIDTH (function) / 2 - _WIDTH(bee&) / 2
+    y = _HEIGHT / 2 - _HEIGHT(bee&) / 2
+    _PUTIMAGE (x, y), bee&
+    _DISPLAY
+    _LIMIT 30
+LOOP
+</pre>
+|}
+
+
+== See also ==
+* [[$RESIZE]] <span style="color:#888888;">(metacommand)</span>
+* [[_RESIZE]]
+* [[_RESIZEWIDTH]], [[_RESIZEHEIGHT]] <span style="color:#888888;">(requested pixel dimensions)</span>
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

@@ -1,0 +1,129 @@
+
+The [[_SNDOPEN]] function loads a sound file into memory and returns a [[LONG]] handle value above 0.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''soundHandle&'' = [[_SNDOPEN]](''fileName$'')
+
+
+== Description ==
+* Returns a [[LONG]] ''soundHandle&'' value to the sound file in memory. '''A zero value means the sound could not be loaded.'''
+* The literal or variable [[STRING]] sound ''fileName$'' can be '''WAV, OGG or MP3''' file types.
+* '''Always check the handle value returned is greater than zero before attempting to play the sound.'''
+* The handle can be used by most of the _SND sound playing functions and statements in QB64 except [[_SNDPLAYFILE]] which plays a sound file directly from the disk and does not use a handle value.
+* Handles can be closed with [[_SNDCLOSE]] when the sound is no longer necessary. 
+* If a WAV sound file won't play, try it using the Windows [[Windows_Libraries#Play_WAV_Sounds|Play WAV sounds library]] to check it or convert the sound file to OGG.
+
+
+== Examples ==
+''Snippet 1:'' Loading a sound file to use in the program later. Only load it once and use the handle any time you want.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+h& = _SNDOPEN("dog.wav")
+IF h& = 0 THEN BEEP ELSE _SNDPLAY h&      'check for valid handle before using!
+</pre>
+|}
+
+
+''Snippet 2:'' Playing a sound from 2 different speakers based on program results.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+Laff& = _SNDOPEN("KONGlaff.ogg") 'load sound file and get LONG handle value 
+IF LaffX! < -1 THEN LaffX! = -1   'set full volume to left speaker
+IF LaffX! > 1 THEN LaffX! = 1     'set full volume to right speaker
+
+_SNDBAL Laff&, LaffX!             'balance sound to left or right speaker
+_SNDPLAY Laff&                    'play sound '' ''
+</pre>
+|}
+
+
+''Example:'' Playing a file and controlling playback:
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+s& = _SNDOPEN("song.ogg")
+PRINT "READY"; s&
+_SNDPLAY s&
+_SNDLOOP s&
+
+
+xleft = -1
+xright = 1
+DO
+    k$ = INKEY$
+    SELECT CASE k$
+        CASE "f"
+            xleft = xleft - 0.1
+            _SNDBAL s&, xleft, , , 1
+        CASE "g"
+            xleft = xleft + 0.1
+            _SNDBAL s&, xleft, , , 1
+        CASE "h"
+            xright = xright - 0.1
+            _SNDBAL s&, xright, , , 2
+        CASE "j"
+            xright = xright + 0.1
+            _SNDBAL s&, xright, , , 2
+        CASE "n"
+            volume = volume - 0.1
+            _SNDVOL s&, volume
+        CASE "m"
+            volume = volume + 0.1
+            _SNDVOL s&, volume
+        CASE "p"
+            _SNDPAUSE s&
+        CASE " "
+            _SNDPLAY s&
+        CASE "i"
+            PRINT _SNDPLAYING(s&)
+            PRINT _SNDPAUSED(s&)
+            SLEEP
+        CASE "b"
+            _SNDSETPOS s&, 110
+        CASE "l"
+            _SNDLIMIT s&, 10
+            PRINT "LIM"
+            SLEEP
+        CASE "k"
+            _SNDSTOP s&
+        CASE "c"
+            _SNDCLOSE s&
+            SLEEP
+            s2& = _SNDOPEN("song.ogg")
+        CASE "d"
+            s2& = _SNDCOPY(s&)
+            _SNDPLAY s2&
+    END SELECT
+    LOCATE 1, 1
+    PRINT xleft, xright, volume, _SNDGETPOS(s&); "   "
+LOOP
+</pre>
+|}<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Johny B</span></center>
+
+
+
+== See also ==
+* [[_SNDCLOSE]], [[_SNDPLAY]], [[_SNDSTOP]]
+* [[_SNDPAUSE]], [[_SNDLOOP]], [[_SNDLIMIT]]
+* [[_SNDSETPOS]], [[_SNDGETPOS]]
+* [[_SNDPLAYING]], [[_SNDPAUSED]]
+* [[_SNDCOPY]], [[_SNDPLAYCOPY]]
+* [[_SNDBAL]], [[_SNDLEN]], [[_SNDVOL]]
+* [[_SNDPLAYFILE]] <span style="color:#888888;">(plays a named sound file directly and closes)</span>
+* [[_SNDRAW]], [[_SNDRATE]], [[_SNDRAWLEN]] <span style="color:#888888;">(raw sounds without files)</span>
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

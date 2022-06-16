@@ -1,0 +1,34 @@
+
+
+The [[_CONTROLCHR (function)|_CONTROLCHR]] function returns the current state of the [[_CONTROLCHR]] statement as -1 when OFF and 0 when ON.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''status%'' = [[_CONTROLCHR (function)|_CONTROLCHR]]
+
+
+== Description ==
+* The function requires no parameters.
+* Default return is 0 when the _CONTROLCHR statement has never been used previous to a function read.
+* When the statement has been use to turn OFF control characters, the characters can be printed as text without screen formatting.
+
+
+== See also ==
+* [[_CONTROLCHR]]
+* [[CHR$]], [[ASC]]
+* [[INKEY$]], [[_KEYHIT]]
+* [[ASCII]] <span style="color:#888888;">(codes)</span>
+
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

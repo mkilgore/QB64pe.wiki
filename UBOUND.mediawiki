@@ -1,0 +1,51 @@
+The [[UBOUND]] function returns the largest valid index (upper bound) of an array dimension.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''result%'' = [[UBOUND]](arrayName[, dimension%])
+
+
+== Description ==
+* ''arrayName'' specifies the name of the array.
+
+* ''dimension%'' specifies the dimension number, starting with '''1''' for the first dimension.
+** If omitted, ''dimension%'' is assumed to be '''1'''.
+** If ''dimension%'' is less than '''1''' or is greater than the number of dimensions, a [[ERROR Codes|subscript out of range]] error occurs.
+
+* [[UBOUND]], along with [[LBOUND]], is used to determine the range of valid indexes of an array.
+
+
+== Examples ==
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">DIM myArray(5) AS INTEGER
+DIM myOtherArray(1 to 2, 3 to 4) AS INTEGER
+
+PRINT UBOUND(myArray)
+PRINT UBOUND(myOtherArray, 2)
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0"> 5
+ 4
+</pre>
+|}
+
+
+== See also ==
+* [[Arrays]], [[LBOUND]]
+* [[DIM]], [[COMMON]], [[STATIC]], [[SHARED]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

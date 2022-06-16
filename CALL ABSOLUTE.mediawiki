@@ -1,0 +1,36 @@
+[[CALL ABSOLUTE]] is used to access interrupts on the computer or execute assembly type procedures.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[CALL ABSOLUTE]]([''argumentList'',] ''integerOffset'')
+
+
+=== Legacy support ===
+* [[CALL ABSOLUTE]] is implemented to support older code and is not recommended practice. To handle mouse input, use [[_MOUSEINPUT]] and related functions.
+
+
+== Description ==
+* [[CALL]] and parameter brackets are required in the statement.
+* ''argumentList'' contains the list of arguments passed to the procedure.
+* ''integerOffset'' contains the offset from the current code segment, set by [[DEF SEG]] and [[SADD]], to the starting location of the called procedure.
+* QBasic and '''QB64''' have the ABSOLUTE statement built in and require no library, like QuickBASIC did.
+* '''NOTE: QB64 does not support INT 33h mouse functions above 3 or [[BYVAL]] in an ABSOLUTE statement. Registers are emulated.'''
+
+
+== See also ==
+* [[SADD]], [[INTERRUPT]]
+* [[DECLARE (non-BASIC statement)]]
+* [[_MOUSEINPUT]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

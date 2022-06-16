@@ -1,0 +1,62 @@
+
+The [[_CONTROLCHR]] statement can be used to turn OFF control character attributes and allow them to be printed.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[_CONTROLCHR]] {OFF|ON}
+
+
+== Description ==
+* The [[OFF]] clause allows control characters 0 to 31 to be printed and not format printing as normal text characters. 
+::For example: '''<span style="color:green;">PRINT CHR$(13)</span>''' 'will not move the cursor to the next line and '''<span style="color:green;">PRINT CHR$(9)</span>''' 'will not tab. 
+* The default [[ON]] statement allows [[ASCII#Control_Characters|Control Characters]] to be used as control commands where some will not print or will format prints.
+* '''Note:''' File prints may be affected also when using Carriage Return or Line Feed/Form Feed formatting.
+* The QB64 IDE may allow Alt + number pad character entries, but they must be inside of [[STRING]] values. Otherwise the IDE may not recognize them.
+
+
+== Examples ==
+''Example:'' Printing the 255 [[ASCII]] characters in [[SCREEN]] 0 with 32 colors.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+DIM i AS _UNSIGNED _BYTE
+WIDTH 40, 25
+CLS
+_CONTROLCHR OFF
+i = 0
+DO
+ PRINT CHR$(i);
+ i = i + 1
+ IF...THEN (i AND (boolean) &HF) = 0 THEN PRINT
+LOOP WHILE i
+LOCATE 1, 20
+DO
+ COLOR i AND (boolean) &HF OR (boolean) (i AND (boolean) &H80) \ &H8, (i AND (boolean) &H70) \ &H10
+ PRINT CHR$(i);
+ i = i + 1
+ IF...THEN (i AND (boolean) &HF) = 0 THEN LOCATE 1 + i \ &H10, 20
+LOOP WHILE i
+END '' ''
+</pre>
+|}
+
+
+== See also ==
+* [[_CONTROLCHR (function)]]
+* [[CHR$]], [[ASC]]
+* [[INKEY$]], [[_KEYHIT]]
+* [[ASCII]] <span style="color:#888888;">(codes)</span>
+* [[ASCII#Control_Characters|Control Characters]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

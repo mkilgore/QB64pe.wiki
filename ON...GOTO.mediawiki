@@ -1,0 +1,65 @@
+[[ON...GOTO]] is a control-flow statement that branches to a line or label in a list depending on a numerical expression.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: '''ON''' ''numericalExpression'' [[GOTO]] ''labelOrNumber''[,''labelOrNumber''][,...]
+
+
+== Description ==
+* ''numericalExpression'' represents the ''line'' or ''label'' that the program should branch to: 1 branches to the first line or label in the list, 2 branches to the second, etc.
+* The procedure must be used after the number value is determined or in a loop to monitor current user events.
+* '''Note:''' [[SELECT CASE]] provides a much more convenient way of doing this task.
+
+
+==QBasic/QuickBASIC==
+* In QuickBASIC 4.5 the list could contain a maximum of 60 line numbers or labels, while '''QB64''' has no limit.
+
+
+== Examples ==
+''Example:'' Changing the program flow when a value is not 0.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+CLS
+a = 2
+ON...GOTO hello, hereweare, 143
+END
+hello:
+PRINT "you don't get to see this!"
+END
+hereweare:
+PRINT "And here we are..."
+END
+143
+PRINT "you don't get to see this neither..."
+END '' ''
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
+And here we are...
+</pre>
+|}
+
+''Explanation:'' Since ''a'' equals 2 it goes to the second item in the list (hereweare) and branches to there. Try changing ''a' to 1 or 3.
+
+
+== See also ==
+* [[ON...GOSUB]]
+* [[GOTO]]
+* [[GOSUB]]
+* [[SELECT CASE]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

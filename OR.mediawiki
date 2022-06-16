@@ -1,0 +1,121 @@
+The [[OR]] numerical operator returns a comparative bit value of 1 if either value's bit is on.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''result'' = firstValue [[OR]] secondValue
+
+
+
+== Description ==
+* If both bits are off, it returns 0.
+* If one or both bits are on then it returns 1.
+* [[OR]] never turns off a bit and can be used only to turn a bit on.
+
+
+{| border="0" cellpadding="0" cellspacing="0" width="100%"
+|-
+| align="center" | The results of the bitwise logical operations, where '''A''' and '''B''' are operands, and '''true''' or '''false''' indicate whether a bit is set or not set:
+{| class="wikitable" width="100%"
+|-
+! colspan="2" | Operands
+! colspan="6" | Logical operations
+|-
+! align="center" | A
+! align="center" | B
+! align="center" | [[NOT]] B
+! align="center" | A [[AND]] B
+! align="center" | A [[OR]] B
+! align="center" | A [[XOR]] B
+! align="center" | A [[EQV]] B
+! align="center" | A [[IMP]] B
+|-
+! align="center" | true
+! align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+|-
+! align="center" | true
+! align="center" | false
+| align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | false
+|-
+! align="center" | false
+! align="center" | true
+| align="center" | false
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | true
+|-
+! align="center" | false
+! align="center" | false
+| align="center" | true
+| align="center" | false
+| align="center" | false
+| align="center" | false
+| align="center" | true
+| align="center" | true
+|}
+|-
+| align="center" | [[Relational Operations]] return '''negative one''' (-1, all bits set) and '''zero''' (0, no bits set) for '''true''' and '''false''', respectively.<br>This allows relational tests to be inverted and combined using the bitwise logical operations.
+|}
+
+
+== Examples ==
+''Example 1:'' OR always turns bits on! Never off.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+ a% = 5 ' 101 binary
+ b% = 4 ' 100 binary
+ results% = a% OR b%  ' still 101 binary using OR
+ PRINT "Results% ="; results% '' ''
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
+ Results% = 5 
+</pre>
+|}
+
+
+''Example 2:'' Turning a data register bit on.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''  
+   address% = 888    'parallel port data register
+   bytevalue% = INP(address%)
+   OUT address%, bytevalue% OR 4 '' ''
+</pre>
+|}
+
+:''Explanation:'' The third register bit is only turned on if it was off. This ensures that a bit is set. OR could set more bits on with a sum of bit values such as: OUT address%, 7 would turn the first, second and third bits on. 1 + 2 + 4 = 7
+
+
+== See also ==
+* [[AND]], [[XOR]] 
+* [[AND (boolean)]], [[OR (boolean)]]
+* [[Binary]], [[Boolean]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

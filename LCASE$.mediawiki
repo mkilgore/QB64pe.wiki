@@ -1,0 +1,42 @@
+The [[LCASE$]] function outputs an all-lowercase version of a [[STRING]].
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''result$'' = [[LCASE$]](''text$'')
+
+
+== Description ==
+* Normally used to guarantee that user input is not capitalized.
+* Does not affect non-alphabetical characters.
+
+
+== Examples ==
+''Example:'' The following code guarantees that all user letter entries will be lower case:
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">PRINT "Do you want to continue? (y/n)"
+
+DO...LOOP
+    K$ = LCASE$(INKEY$)
+DO...LOOP DO...LOOP K$ = "y" OR K$ = "n"
+</pre>
+|}
+
+
+== See also ==
+* [[UCASE$]] <span style="color:#888888;">(upper case)</span>
+* [[INKEY$]]
+* [[INPUT$]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

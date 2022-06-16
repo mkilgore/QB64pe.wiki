@@ -1,0 +1,29 @@
+The [[_OS$]] function returns the operating system and QB64 compiler bit version used to compile a QB64 program.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''compilerVersion$'' = [[_OS$]]
+
+
+== Description ==
+* Returns a [[STRING]] listing the OS as [WINDOWS], [LINUX] or [MACOSX] and the compiler bit format of [32BIT] or [64BIT]. Example: <span style="color:#888888;">[WINDOWS][32BIT]</span>
+* Allows a BAS program to be compiled with QB64 in Windows, Linux or MacOSX using different OS or language specifications.
+* Use the return ''compilerVersion$'' to specify the current OS code to use when a BAS program is compiled using another version of the QB64 compiler.
+* Windows can use either a 32 (default) or 64 bit compiler. Linux and Mac use 64 bit by default.
+
+
+== See also ==
+* [[ENVIRON$]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

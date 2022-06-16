@@ -1,0 +1,43 @@
+The [[LOF]] function is used to find the length of an [[OPEN]] file in bytes.
+
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''totalBytes&'' = [[LOF]]([#]''fileNumber'')
+
+
+== Description ==
+* LOF returns the number of bytes in an [[OPEN]]ed designated ''fileNumber''. File is empty if it returns 0.
+* ''fileNumber'' is the number of the opened file. '''#''' is not required.
+* Often used to determine the number of records in a [[RANDOM]] access file.
+* Can also be used to avoid reading an empty file, which would create an error.
+* LOF in '''QB64''' can return up to 9 GB (9,223,372,036 bytes) file sizes.
+
+
+== Examples ==
+''Example:'' Finding the number of records in a RANDOM file using a [[TYPE]] variable.
+
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+  OPEN file$ FOR RANDOM AS #1 LEN = LEN(Type_variable)
+  NumRecords% = LOF(1) \ RecordLEN%
+</pre>
+|}
+
+
+== See also ==
+* [[LEN]], [[EOF]], [[BINARY]], [[RANDOM]], [[TYPE]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

@@ -1,0 +1,116 @@
+The [[INPUT #]] file or port statement reads sequential data using one variable or a comma separated list of matching variable types.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax == 
+: [[INPUT #]]''fileNumber&'', ''variable1''[, ''variable2'', ..., ''variableN'']
+
+
+== Parameters ==
+* ''fileNumber&'' is a positive [[LONG]] integer value used to [[OPEN]] the file FOR [[INPUT (file mode)|INPUT]] mode. 
+* The [[type]] of the ''variable'' used defines the value or list of values to be returned from the file. Numeric types must match the values returned.
+* As reflected in the syntax you can list a number of variables with different types seperated by a comma and they will hold the values in the file (keep in mind that the information in the file should match the variable types used).
+
+
+== Description ==
+* The file number can be determined by the programmer or be an unused number returned by the [[FREEFILE]] function.
+* Variable types must match the numerical [[type]]s being read. [[STRING]] variables can return unquoted numeric values.
+* Leading or trailing spaces of [[STRING]] values must be inside of quotes. [[WRITE (file statement)|WRITE #]] writes strings inside of quotes automatically. [[PRINT (file statement)|PRINT #]] removes quotes.
+* [[INPUT #]] will read each value until it encounters a comma for the next value in a list.
+* Use the [[EOF]] function to avoid reading past the end of a file.
+* Files created by [[WRITE (file statement)|WRITE #]] usually have the same number of values on each file line. If INPUT reads more or less values, it may read beyond the [[EOF|end of file]] or return bad data.
+* Use the [[LINE INPUT (file statement)]] for files created with PRINT # or PRINT #, USING. 
+* '''INPUT can read Excel CSV files, but beware of unquoted text or numerical values containing commas.'''
+
+
+== Examples ==
+''Example 1:'' Writes new data to a text file sequentially and reads it back to the program screen.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+filename$ = "testfile.dat" 
+x = 1: y = 2: z$ = "Three" 
+
+OPEN filename$ FOR...NEXT OUTPUT AS #1 'opens and clears an existing file or creates new empty file 
+WRITE (file statement) #1, x, y, z$ 
+CLOSE #1 
+
+PRINT "File created with data. Press a key!" 
+K$ = INPUT$(1) 'press a key 
+
+OPEN filename$ FOR (file statement) INPUT (file mode) AS #2 'opens a file to read it 
+INPUT (file statement) #2, a, b, c$ 
+CLOSE #2 
+
+PRINT a, b, c$ 
+WRITE a, b, c$
+
+END '' ''
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0"> 1           2          Three
+1,2,"Three"
+</pre>
+|}
+: ''Screen output:'' [[PRINT]] string values will not display enclosing quotes. [[WRITE]] screen displays will.
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext">
+1,2,"Three"
+</pre>
+|}
+: ''File content:'' [[WRITE (file statement)|WRITE]] string values will include quotation marks, but they are not required to read the file value as a string.
+
+
+''Example 2:'' Commas inside of string values will not affect the INPUT value as those commas are not [[WRITE (file statement)|WRITE]] separators.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+x$ = "Hello, how are you?"
+y$ = "I'm fine."
+
+OPEN "testinp.dat" FOR...NEXT OUTPUT AS #1
+WRITE (file statement) #1, x$, y$
+CLOSE #1
+
+
+OPEN "testinp.dat" FOR (file statement) INPUT (file mode) AS #1
+
+INPUT (file statement) #1, a$, b$
+CLOSE #1
+
+PRINT a$, b$ 
+WRITE a$, b$ '' ''
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">Hello, how are you?        I'm fine. 
+"Hello, how are you?","I'm fine."</pre>
+|}
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext">"Hello, how are you?","I'm fine."</pre>
+|}
+: ''File content:'' Commas inside of strings delimited with quotes will be ignored. [[WRITE (file statement)|WRITE]] will always enclose string values in quotes.
+
+
+== See also ==
+* [[INPUT (file mode)]], [[LINE INPUT (file statement)|LINE INPUT #]], [[INPUT$]] <span style="color:#888888;">(file input)</span>
+* [[INPUT]], [[LINE INPUT]], [[INPUT$]] <span style="color:#888888;">(keyboard input)</span>
+* [[PRINT (file statement)|PRINT #]], [[PRINT USING (file statement)|PRINT #, USING]] 
+* [[GET|GET #]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

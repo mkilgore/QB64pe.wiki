@@ -1,0 +1,44 @@
+The '''SEEK''' statement sets the next byte or record position of a file for a read or write.
+
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:: SEEK ''filenumber&'', ''position''
+
+
+
+* ''filenumber'' must be the file number that is [[OPEN]] and being read or written to.
+* ''position'' is a byte in [[BINARY]] or sequencial files created in [[OUTPUT]], [[APPEND]] or [[INPUT (file mode)]]s. The first byte = 1.
+* ''position'' is the record in [[RANDOM]] files to read or write. Records can hold more than one variable defined in a [[TYPE]].
+* Since the first SEEK file position is 1 it may require adding one to an offset value when documentation uses that position as 0.
+* After a SEEK statement, the next file operation starts at that SEEK byte position.
+* The SEEK statement can work with the [[SEEK]] function to move around in a file.
+
+
+''Example:'' A SEEK statement using the [[SEEK]] function to move to the next random record in a file.
+
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+ SEEK 1, SEEK(1) + 1
+</pre>
+|}
+
+
+
+''See also:''
+* [[SEEK]] <span style="color:#888888;">(function)</span>
+* [[GET]], [[PUT]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

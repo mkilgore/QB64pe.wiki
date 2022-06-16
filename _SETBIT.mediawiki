@@ -1,0 +1,59 @@
+
+The [[_SETBIT]] function is used to set a specified bit of a numerical value to 1 (on state).
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''result'' = [[_SETBIT]](''numericalVariable'', ''numericalValue'')
+
+
+== Parameters ==
+* ''numericalVariable'' is the variable to set the bit of and can be of the following types: [[_BYTE]], [[INTEGER]], [[LONG]], or [[_INTEGER64]].
+* Integer values can be signed or [[_UNSIGNED]].
+* ''numericalValue'' the number of the bit to be set.
+
+
+== Description ==
+* Can be used to manually manipulate individual bits of an integer value by setting them to 1 (on state).
+* Setting a bit that is already set to 1 will have no effect.
+* Bits start at 0 (so a [[_BYTE]] has bits 0 to 7, [[INTEGER]] 0 to 15, and so on)
+
+==Availability==
+* '''Version 1.4 and up'''.
+
+
+== Examples ==
+''Example 1:''
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">A~%% = 0 '_UNSIGNED _BYTE
+PRINT A~%%
+A~%% = _SETBIT(A~%%,6) 'set the seventh bit of A~%%
+PRINT A~%%
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
+ 0
+ 64
+</pre>
+|}
+
+
+
+== See also ==
+* [[_SHL]], [[_SHR]], [[INTEGER]], [[LONG]]
+* [[_READBIT]], [[_BYTE]], [[_INTEGER64]]
+* [[_RESETBIT]], [[_TOGGLEBIT]]
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

@@ -1,0 +1,120 @@
+The [[STATIC]] keyword is used in declaration statements to control where variables are stored.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:[[STATIC]] ''variableName''[()] [[[AS]] ''dataType''][, ...]
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:{[[SUB]]|[[FUNCTION]]} ''procedureName'' [(''parameterList'')] STATIC
+
+
+== Description ==
+* A STATIC list can be used in [[SUB]] and [[FUNCTION]] procedures to designate one or more variables to retain their values. 
+* Variables and arrays with static storage will retain their values in between procedure calls. The values may also be used recursively.
+:* ''variableName'' may include a type suffix or use [[AS]] to specify a type other than the default [[SINGLE]] type.
+:* Arrays with static storage are declared by specifying empty parenthesis following the array name. See [[Arrays]]
+* STATIC can be used after the name of a [[SUB]] or [[FUNCTION]] in the procedure to force all variables to retain their values.
+* '''Recursive procedures may be required to be STATIC to avoid a Stack Overflow! QB64 programs may just close!'''
+* [[$STATIC]] defined program [[arrays]] cannot be [[REDIM|re-sized]] or use [[_PRESERVE]].
+
+
+''Example 1: Finding the binary bit settings from a 32 bit [[LONG]] register return using recursion.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+INPUT "Enter a numerical value to see binary value: ", num&
+PRINT Bin$(num&)
+
+END
+
+FUNCTION Bin$ (n&) STATIC 'comment out STATIC to see what happens!
+DIM p%, s$
+IF...THEN 2 ^ p% > n& THEN
+  p% = 0
+ELSE
+  IF...THEN n& AND (boolean) 2 ^ p% THEN s$ = "1" + s$ ELSE s$ = "0" + s$
+  IF...THEN n& > 2 ^ p% THEN
+    p% = p% + 1
+    s$ = Bin$(n&) 'recursive call to itself
+  ELSE: p% = 0
+  END IF
+END IF
+IF...THEN s$ = "" THEN Bin$ = "0" ELSE Bin$ = s$
+END FUNCTION '' ''
+</pre>
+|}
+: ''Explanation:'' The [[FUNCTION]] above returns a [[STRING]] value representing the bits ON in an [[INTEGER]] value. The string can be printed to the screen to see what is happening in a port register. '''STATIC''' keeps the function from overloading the memory "Stack" and is normally REQUIRED when recursive calls are used in QBasic! '''QB64 procedures will close without warning or error!'''
+
+
+''Example 2:'' Using a static array to cache factorials, speeding up repeated calculations:
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+
+PRINT Factorial(0)
+PRINT Factorial(5)
+PRINT Factorial(50
+
+FUNCTION Factorial# ( n AS DOUBLE )
+    CONST maxNToCache = 50
+    STATIC resultCache() AS DOUBLE
+    STATIC firstCall AS INTEGER
+    
+    ' The lookup table is initially empty, so re-size it..
+    IF...THEN firstCall = 0 IF...THEN
+        firstCall = -1
+        REDIM resultCache(maxNToCache) AS DOUBLE
+        
+        ' ..and pre-calculate some factorials.
+        resultCache(0) = 1
+        resultCache(1) = 1
+        resultCache(2) = 2
+    IF...THEN
+    
+    ' See if we have the result cached. If so, we're done.
+    IF...THEN n <= maxNToCache IF...THEN
+        IF...THEN resultCache(n) <> 0 IF...THEN
+            Factorial = resultCache(n)
+            EXIT FUNCTION
+        IF...THEN
+    IF...THEN
+    
+    ' If not, we use recursion to calculate the result, then cache it for later use:
+    resultCache(n) = INT(n) * Factorial(INT(n) - 1)
+    Factorial = resultCache(n)
+END FUNCTION
+
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0"> 
+ 1
+ 120
+ 3.041409320171338D+64
+</pre>
+|}
+
+
+== See also ==
+* [[DIM]], [[REDIM]], [[COMMON]]
+* [[SUB]], [[FUNCTION]]
+* [[TYPE]], [[Arrays]]
+* [[$STATIC]], [[$DYNAMIC]] <span style="color:#888888;">([[Metacommand]]s)</span>
+* [[Data types]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

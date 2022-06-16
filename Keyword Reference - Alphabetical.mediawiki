@@ -1,0 +1,1380 @@
+__NOEDITSECTION__
+__NOTOC__
+<div id="toc"><p style="text-align: center"><br> '''Alphabetical QB64 Keyword Listings''' <br><br>     '''QB 64:'''  [[#uA|_A]] [[#uB|_B]] [[#uC|_C]] [[#uD|_D]] [[#uE|_E]] [[#uF|_F]] [[#uG|_G]] [[#uH|_H]] [[#uI|_I]] [[#uK|_K]] [[#uL|_L]] [[#uM|_M]] [[#uN|_N]] [[#uO|_O]] [[#uP|_P]] [[#uR|_R]] [[#uS|_S]] [[#uT|_T]] [[#uU|_U]] [[#uV|_V]] [[#uW|_W]]                <br><br>'''QBasic:'''  [[#A|A]]   [[#B|B]]   [[#C|C]]   [[#D|D]]   [[#E|E]]    [[#F|F]]   [[#G|G]]   [[#H|H]]    [[#I| I]]    [[#K|K]]   [[#L|L]]   [[#M|M]]   [[#N|N]]    [[#O|O]]   [[#P|P]]    [[#R|R]]   [[#S|S]]    [[#T|T]]   [[#U|U]]   [[#V|V]]   [[#W|W]]   [[#X|X]]   <br><br>'''OpenGL:'''   [[#glA|A]]    [[#glB|B]]    [[#glC|C]]    [[#glD|D]]    [[#glE|E]]     [[#glF|F]]    [[#glG|G]]    [[#glH|H]]    [[#glI| I  ]]   [[#glL|L]]    [[#glM|M]]    [[#glN|N]]     [[#glO|O]]    [[#glP|P]]     [[#glR|R]]    [[#glS|S]]     [[#glT|T]]     [[#glV|V]]       <br><br> [[#symbols|Symbols]] '''   -   ''' [[#references|References]]<br><br><center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Menu Created by Cyperium</span></center></p></div>
+
+
+
+<center>[[QB64 FAQ|Go to Frequently Asked Questions about QB64]]</center>
+
+<p style="text-align: center">[[Keyword Reference - By usage|Go to keywords by Usage]]</p>
+
+<p style="text-align: center">Keywords beginning with _underscores are QB64 specific. '''To use them without the prefix, use [[$NOPREFIX]].'''</p>
+
+<p style="text-align: center">[[Keywords currently not supported by QB64]]</p>
+
+<p style="text-align: center">[[Keywords currently not supported by QB64#Keywords_Not_Supported_in_Linux_or_MAC_OSX_versions|Keywords Not Supported in Linux or MAC versions]]</p>
+
+<p style="text-align: center">Keywords without the underscore at the beginning should work with both QB 4.5 and QB64.</p>
+
+<p style="text-align: center">For comments or suggestions about this WIKI goto the [http://qb64phoenix.com/forum/index.php QB64 Forum].</p>
+
+<center>'''If code examples only display partial code, use the browser Refresh button'''</center>
+
+<center>[[Main Page|Main Page with Appendix and Tutorials]]</center>
+
+
+
+==QB64 specific keywords:==
+
+<p style="text-align: center">The underscore prefix is reserved for QB64 _KEYWORDS only.</p>
+
+<div id = "uA">_A</div>
+* [[_ACCEPTFILEDROP]] (statement) <span style="color:#888888;">turns a program window into a valid drop destination for dragging files from Windows Explorer.</span>
+* [[_ACOS]] (function) <span style="color:#888888;">arccosine function returns the angle in radians based on an input [[COS]]ine value range from -1 to 1.</span>
+* [[_ACOSH]] (function) <span style="color:#888888;">Returns the nonnegative arc hyperbolic cosine of x, expressed in radians.</span>
+* [[_ALLOWFULLSCREEN]] (statement) <span style="color:#888888;">allows setting the behavior of the ALT+ENTER combo.</span>
+* [[_ALPHA]] (function) <span style="color:#888888;">returns the alpha channel transparency level of a color value used on a screen page or image.</span>
+* [[_ALPHA32]] (function) <span style="color:#888888;">returns the alpha channel transparency level of a color value used on a 32 bit screen page or image.</span>
+* [[Mathematical Operations#Derived Mathematical Functions|_ARCCOT]] (function) <span style="color:#888888;">is the inverse function of the cotangent. .  http://mathworld.wolfram.com/InverseCosecant.html</span>
+* [[Mathematical Operations#Derived Mathematical Functions|_ARCCSC]] (function) <span style="color:#888888;">is the inverse function of the cosecant.  http://mathworld.wolfram.com/InverseCosecant.html</span>
+* [[Mathematical Operations#Derived Mathematical Functions|_ARCSEC]] (function) <span style="color:#888888;">is the inverse function of the secant.  http://mathworld.wolfram.com/InverseSecant.html</span>
+* [[_ASIN]] (function) <span style="color:#888888;">Returns the principal value of the arc sine of x, expressed in radians.</span>
+* [[_ASINH]] (function) <span style="color:#888888;">Returns the arc hyperbolic sine of x, expressed in radians.</span>
+* [[_ASSERT]] (statement) <span style="color:#888888;">Performs debug tests.</span>
+* [[$ASSERTS]] (metacommand) <span style="color:#888888;">Enables the [[_ASSERT]] macro</span>
+* [[_ATAN2]] (function) <span style="color:#888888;">Returns the principal value of the [[ATN|arc tangent]] of y/x, expressed in radians.</span>
+* [[_ATANH]] (function) <span style="color:#888888;">Returns the arc hyperbolic tangent of x, expressed in radians.</span>
+* [[_AUTODISPLAY]] (statement) <span style="color:#888888;">enables the automatic display of the screen image changes previously disabled by [[_DISPLAY]].</span>
+* [[_AUTODISPLAY (function)]] <span style="color:#888888;">returns the current display mode as true (-1) if automatic or false (0) if per request using [[_DISPLAY]].</span>
+* [[_AXIS]] (function) <span style="color:#888888;">returns a [[SINGLE]] value between -1 and 1 indicating the maximum distance from the device axis center, 0.</span>
+
+----
+
+
+<div id = "uB">_B</div>
+* [[_BACKGROUNDCOLOR]] (function) <span style="color:#888888;">returns the current [[SCREEN|screen page]] background color.</span>
+* [[_BIT]] (` numerical type) <span style="color:#888888;">can return only signed values of 0 (bit off) and -1 (bit on). Unsigned 0 or 1.</span>
+* [[_BIN$]] (function) <span style="color:#888888;">returns the binary (base 2) [[STRING]] representation of the [[INTEGER]] part of any value.</span>
+* [[_BLEND]] (statement) <span style="color:#888888;">statement turns on 32 bit alpha blending for the current image or screen mode and is default.</span>
+* [[_BLEND (function)]] <span style="color:#888888;">returns -1 if enabled or 0 if disabled by [[_DONTBLEND]] statement.</span>
+* [[_BLINK]] (statement) <span style="color:#888888;">statement turns blinking colors on/off in SCREEN 0</span>
+* [[_BLINK (function)]] <span style="color:#888888;">returns -1 if enabled or 0 if disabled by [[_BLINK]] statement.</span>
+* [[_BLUE]] (function) <span style="color:#888888;">function returns the palette or the blue component intensity of a 32-bit image color.</span>
+* [[_BLUE32]] (function) <span style="color:#888888;">returns the blue component intensity of a 32-bit color value.</span>
+* [[_BUTTON]] (function) <span style="color:#888888;">returns -1 when a controller device button is pressed and 0 when button is released.</span>
+* [[_BUTTONCHANGE]] (function) <span style="color:#888888;">returns -1 when a device button has been pressed and 1 when released. Zero indicates no change.</span>
+* [[_BYTE]] (%% numerical type) <span style="color:#888888;">can hold signed values from -128 to 127 (one byte or _BIT * 8). Unsigned from 0 to 255.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uC">_C</div>
+* [[_CAPSLOCK (function)]] <span style="color:#888888;">returns -1 when Caps Lock is on</span>
+* [[_CAPSLOCK]] (statement) <span style="color:#888888;">sets Caps Lock key state</span>
+* [[$CHECKING]] (QB64 C++ [[Metacommand]]) <span style="color:#888888;">turns event error checking OFF or ON.</span>
+* [[_CEIL]] (function) <span style="color:#888888;">Rounds x upward, returning the smallest integral value that is not less than x.</span>
+* [[_CINP]] (function) <span style="color:#888888;">Returns a key code from $CONSOLE input</span>
+* [[_CLEARCOLOR (function)]] <span style="color:#888888;">returns the current transparent color of an image.</span>
+* [[_CLEARCOLOR]] (statement) <span style="color:#888888;">sets a specific color index of an image to be transparent</span>
+* [[_CLIP]] ([[PUT (graphics statement)|PUT]] graphics option) <span style="color:#888888;">allows placement of an image partially off of the screen.</span>
+* [[_CLIPBOARD$]] (function) <span style="color:#888888;">returns the operating system's clipboard contents as a [[STRING]].</span>
+* [[_CLIPBOARD$ (statement)]] <span style="color:#888888;">sets and overwrites the [[STRING]] value in the operating system's clipboard.</span> 
+* [[_CLIPBOARDIMAGE (function)]] <span style="color:#888888;">pastes an image from the clipboard into a new QB64 image in memory.</span>
+* [[_CLIPBOARDIMAGE]] <span style="color:#888888;">(statement) copies a valid QB64 image to the clipboard.</span>
+* [[$COLOR]] (metacommand) <span style="color:#888888;">includes named color constants in a program</span>
+* [[_COMMANDCOUNT]] (function) <span style="color:#888888;">returns the number of arguments passed to the compiled program from the command line.</span>
+* [[_CONNECTED]] (function) <span style="color:#888888;">returns the status of a TCP/IP connection handle.</span>
+* [[_CONNECTIONADDRESS$]] (TCP/IP function) <span style="color:#888888;">returns a connected user's STRING IP address value using the handle.</span>
+* [[$CONSOLE]] (QB64 [[Metacommand]]) <span style="color:#888888;">creates a console window that can be used throughout a program.</span>
+* [[_CONSOLE]] (statement) <span style="color:#888888;">used to turn a console window OFF or ON or to designate [[_DEST]] _CONSOLE for output.</span>
+* [[_CONSOLEINPUT]] (function) <span style="color:#888888;">fetches input data from a [[$CONSOLE]] window to be read later (both mouse and keyboard)</span>
+* [[_CONSOLETITLE]] (statement) <span style="color:#888888;">creates the title of the console window using a literal or variable [[STRING|string]].</span>
+* [[_CONTINUE]] (statement) <span style="color:#888888;">skips the remaining lines in a control block (DO/LOOP, FOR/NEXT or WHILE/WEND)</span>
+* [[_CONTROLCHR]] (statement) <span style="color:#888888;">[[OFF]] allows the control characters to be used as text characters. [[ON]] (default) can use them as commands.</span>
+* [[_CONTROLCHR (function)]]  <span style="color:#888888;"> returns the current state of _CONTROLCHR as 1 when OFF and 0 when ON.</span>
+* [[_COPYIMAGE]] (function) <span style="color:#888888;">copies an image handle value to a new designated handle.</span>
+* [[_COPYPALETTE]] (statement) <span style="color:#888888;">copies the color palette intensities from one 4 or 8 BPP image to another image.</span>
+* [[Mathematical_Operations|_COT]] (function) <span style="color:#888888;"> the mathematical function cotangent defined by 1/TAN.  http://mathworld.wolfram.com/Cotangent.html</span>
+* [[Mathematical_Operations|_COTH]] (function) <span style="color:#888888;">Returns the hyperbolic cotangent.  http://mathworld.wolfram.com/HyperbolicCotangent.html</span>
+* [[Mathematical_Operations|_COSH]] (function) <span style="color:#888888;">Returns the hyperbolic cosine of x radians.  http://mathworld.wolfram.com/HyperbolicCosine.html</span>
+* [[Mathematical_Operations|_CSC]] (function) <span style="color:#888888;"> the mathematical function cosecant defined by 1/SIN.  http://mathworld.wolfram.com/Cosecant.html</span>
+* [[Mathematical_Operations|_CSCH]] (function) <span style="color:#888888;">Returns the hyperbolic cosecant.  http://mathworld.wolfram.com/HyperbolicCosecant.html</span>
+* [[_CV]] (function) <span style="color:#888888;">converts any [[_MK$]] [[STRING]] value to the designated numerical type value.</span>
+* [[_CWD$]] (function) <span style="color:#888888;">returns the current working directory  as a [[STRING]] value.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uD">_D</div>
+* [[_D2G]] (function) <span style="color:#888888;">converts degrees to gradient angle values.</span>
+* [[_D2R]] (function) <span style="color:#888888;">converts degrees to radian angle values.</span>
+* [[$DEBUG]] (metacommand) <span style="color:#888888;">enables debugging features, allowing you to step through your code line by line</span>
+* [[DECLARE LIBRARY|DECLARE LIBRARY (QB64 statement block)]] <span style="color:#888888;">declares a C++, SDL or Operating System [[SUB]] or [[FUNCTION]] to be used.</span>
+* [[DECLARE DYNAMIC LIBRARY|DECLARE DYNAMIC LIBRARY (QB64 statement)]] <span style="color:#888888;">declares DYNAMIC, CUSTOMTYPE or STATIC library (DLL) [[SUB]] or [[FUNCTION]].</span>
+* [[_DEFAULTCOLOR]] (function) <span style="color:#888888;">returns the current default text color for an image handle or page.</span>
+* [[_DEFINE]] (statement) <span style="color:#888888;">defines a range of variable names according to their first character as a data type.</span>
+* [[_DEFLATE$]] (function) <span style="color:#888888;">compresses a string</span>
+* [[_DELAY]] (statement) <span style="color:#888888;">suspends program execution for a [[SINGLE]] number of seconds.</span>
+* [[_DEPTHBUFFER]] (statement) <span style="color:#888888;">enables, disables, locks or clears depth buffering.</span>
+* [[_DESKTOPHEIGHT]] (function) <span style="color:#888888;">returns the height of the desktop (not program window).</span>
+* [[_DESKTOPWIDTH]] (function) <span style="color:#888888;">returns the width of the desktop (not program window).</span>
+* [[_DEST]] (statement) <span style="color:#888888;">sets the current write image or [[SCREEN]] page destination for prints or graphics.</span>
+* [[_DEST (function)]] <span style="color:#888888;">returns the current destination screen page or image handle value.</span>
+* [[_DEVICE$]] (function) <span style="color:#888888;">returns a [[STRING]] expression listing a designated numbered input device name and types of input.</span>
+* [[_DEVICEINPUT]] (function) <span style="color:#888888;">returns the [[_DEVICES]] number of an [[_AXIS]], [[_BUTTON]] or [[_WHEEL]] event.</span>
+* [[_DEVICES]] (function) <span style="color:#888888;">returns the number of input devices found on a computer system including the keyboard and mouse.</span>
+* [[_DIR$]] (function) <span style="color:#888888;">returns common paths in Windows only, like My Documents, My Pictures, My Music, Desktop.</span>
+* [[_DIREXISTS]] (function) <span style="color:#888888;">returns -1 if the Directory folder name [[STRING|string]] parameter exists. Zero if it does not.</span>
+* [[_DISPLAY]] (statement) <span style="color:#888888;">turns off the [[_AUTODISPLAY|automatic display]] while only displaying the screen changes when called.</span>
+* [[_DISPLAY (function)]] <span style="color:#888888;">returns the handle of the current image that is displayed on the screen.</span>
+* [[_DISPLAYORDER]] (statement) <span style="color:#888888;">designates the order to render software, hardware and custom-opengl-code.</span>
+* [[_DONTBLEND]] (statement) <span style="color:#888888;">statement turns off default [[_BLEND]] 32 bit [[_ALPHA|alpha]] blending for the current image or screen.</span>
+* [[_DONTWAIT]] ([[SHELL]] action) <span style="color:#888888;">specifies that the program should not wait until the shelled command/program is finished.</span>
+* [[_DROPPEDFILE]] (function) <span style="color:#888888;"> returns the list of items (files or folders) dropped in a program's window after [[_ACCEPTFILEDROP]] is enabled.</span>
+
+
+----
+
+
+<div id = "uE">_E</div>
+* [[_ECHO]] (statement) <span style="color:#888888;">used in conjunction with $IF for the precompiler.</span>
+* [[$ELSE]] (Pre-Compiler [[Metacommand]]) <span style="color:#888888;">used in conjunction with $IF for the precompiler.</span>
+* [[$ELSEIF]] (Pre-Compiler [[Metacommand]]) <span style="color:#888888;">used in conjunction with $IF for the precompiler.</span>
+* [[$END IF]] (Pre-Compiler [[Metacommand]]) <span style="color:#888888;">used in conjunction with $IF for the precompiler.</span>
+* [[$ERROR]]  (precompiler [[metacommand]]) <span style="color:#888888;">used to trigger compiler errors.</span>
+* [[_ERRORLINE]] (function) <span style="color:#888888;">returns the source code line number that caused the most recent runtime error.</span>
+* [[_ERRORMESSAGE$]] (function) <span style="color:#888888;">returns a human-readable message describing the most recent runtime error.</span>
+* [[$EXEICON]] (Pre-Compiler [[Metacommand]]) <span style="color:#888888;">used with a .ICO icon file name to embed the image into the QB64 executable.</span>
+* [[_EXIT (function)]] <span style="color:#888888;">prevents a user exit and indicates if a user has clicked the close X window button or CTRL + BREAK.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uF">_F</div>
+* [[_FILEEXISTS]] (function) <span style="color:#888888;">returns -1 if the file name [[STRING|string]] parameter exists. Zero if it does not.</span>
+* [[_FINISHDROP]] (statement) <span style="color:#888888;"> resets [[_TOTALDROPPEDFILES]] and clears the [[_DROPPEDFILE]] list of items (files/folders).</span>
+* [[_FLOAT]] (numerical type ##) <span style="color:#888888;">offers the maximum floating-point decimal precision available using QB64.</span>
+* [[_FONT]] (statement) <span style="color:#888888;">sets the current font handle to be used by PRINT or [[_PRINTSTRING]].</span>
+* [[_FONT (function)]] <span style="color:#888888;">creates a new font handle from a designated image handle.</span>
+* [[_FONTHEIGHT]] (function) <span style="color:#888888;">returns the current text or font height.</span>
+* [[_FONTWIDTH]] (function) <span style="color:#888888;">returns the current text or font width.</span>
+* [[_FREEFONT]] (statement) <span style="color:#888888;">releases the current font handle from memory.</span>
+* [[_FREEIMAGE]] (statement) <span style="color:#888888;">releases a designated image handle from memory.</span>
+* [[_FREETIMER]] (function) <span style="color:#888888;">returns an unused timer number value to use with [[ON TIMER(n)]].</span>
+* [[_FULLSCREEN]] (statement) <span style="color:#888888;">sets the program window to full screen or OFF. Alt + Enter does it manually.</span>
+* [[_FULLSCREEN (function)]] <span style="color:#888888;">returns the fullscreen mode in use by the program.</span>
+
+----
+
+
+<div id = "uG">_G</div>
+* [[_G2D]] (function) <span style="color:#888888;">converts gradient to degree angle values.</span>
+* [[_G2R]] (function) <span style="color:#888888;">converts gradient to radian angle values.</span>
+* [[_GLRENDER]] (statement) <span style="color:#888888;">sets whether context is displayed, on top of or behind the software rendering.</span>
+* [[_GREEN]] (function) <span style="color:#888888;">function returns the palette or the green component intensity of a 32-bit image color.</span>
+* [[_GREEN32]] (function) <span style="color:#888888;">returns the green component intensity of a 32-bit color value.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uH">_H</div>
+* [[_HEIGHT]] (function) <span style="color:#888888;">returns the height of a designated image handle.</span>
+* [[_HIDE]] ([[SHELL]] action) <span style="color:#888888;"> hides the command line display during a shell.</span>
+* [[_HYPOT]] (function) <span style="color:#888888;">Returns the hypotenuse of a right-angled triangle whose legs are x and y.</span>
+
+
+----
+
+
+<div id = "uI">_I</div>
+* [[$IF]] (Pre-Compiler [[Metacommand]]) <span style="color:#888888;">used to set an IF condition for the precompiler.</span>
+* [[_ICON]] (statement) <span style="color:#888888;">designates a [[_LOADIMAGE]] image file handle to be used as the program's icon or loads the embedded icon (see [[$EXEICON]]).</span>
+* [[_INCLERRORFILE$]] {function) <span style="color:#888888;">returns the name of the original source code $INCLUDE module that caused the most recent error.</span>
+* [[_INCLERRORLINE]] (function) <span style="color:#888888;">returns the line number in an included file that caused the most recent error.</span>
+* [[_INFLATE$]] (function) <span style="color:#888888;">decompresses a string</span>
+* [[_INSTRREV]] (function) <span style="color:#888888;">allows searching for a substring inside another string, but unlike [[INSTR]] it returns the last occurrence instead of the first one.</span>
+* [[_INTEGER64]] (&& numerical type) <span style="color:#888888;">can hold whole numerical values from -9223372036854775808 to 9223372036854775807.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+
+----
+
+
+<div id = "uK">_K</div>
+*[[_KEYCLEAR]] (statement) <span style="color:#888888;">clears the keyboard buffers for INKEY$, _KEYHIT, and INP.</span>
+*[[_KEYHIT]] (function) <span style="color:#888888;">returns [[ASCII]] one and two byte, SDL Virtual Key and [[Unicode]] keyboard key press codes.</span>
+*[[_KEYDOWN]] (function) <span style="color:#888888;">returns whether CTRL, ALT, SHIFT, combinations and other keys are pressed.</span>
+
+
+----
+
+
+<div id = "uL">_L</div>
+* [[$LET]] (Pre-Compiler [[Metacommand]]) <span style="color:#888888;">used to set a flag variable for the precompiler.</span>
+* [[_LASTAXIS]] (function) <span style="color:#888888;">returns the number of axis available on a specified number device listed by [[_DEVICE$]].</span>
+* [[_LASTBUTTON]] (function) <span style="color:#888888;">returns the number of buttons available on a specified number device listed by [[DEVICE$]].</span> 
+* [[_LASTWHEEL]] (function) <span style="color:#888888;">returns the number of scroll wheels available on a specified number device listed by [[_DEVICE$]].</span>
+* [[_LIMIT]] (statement) <span style="color:#888888;">sets the loops per second rate to slow down loops and limit CPU usage.</span>
+* [[_LOADFONT]] (function) <span style="color:#888888;">designates a [[_FONT|font]] TTF file to load and returns a handle value.</span>
+* [[_LOADIMAGE]] (function) <span style="color:#888888;">designates an image file to load and returns a handle value.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uM">_M</div>
+* [[_MAPTRIANGLE]] (statement) <span style="color:#888888;">maps a triangular image source area to put on a destination area.</span>
+* [[_MAPUNICODE]] (statement) <span style="color:#888888;">maps a [[Unicode]] value to an [[ASCII]] code number.</span>
+* [[_MAPUNICODE (function)]] <span style="color:#888888;">returns the [[Unicode]] (UTF32) code point value of a mapped [[ASCII]] character code.</span>
+* [[_MEM (function)]] <span style="color:#888888;">returns [[_MEM]] block referring to the largest continuous memory region beginning at a designated variable's offset.</span>
+* [[_MEM]] (variable type) <span style="color:#888888;">contains read only dot elements for the OFFSET, SIZE, TYPE and ELEMENTSIZE of a block of memory.</span>
+* [[_MEMCOPY]] (statement) <span style="color:#888888;">copies a value from a designated OFFSET and SIZE [[TO]] a block of memory at a designated OFFSET.</span>
+* [[_MEMELEMENT]] (function) <span style="color:#888888;">returns a [[_MEM]] block referring to a variable's memory (but not past it).</span>
+* [[_MEMEXISTS]] (function) <span style="color:#888888;">verifies that a memory block exists for a memory variable name or returns zero.</span>
+* [[_MEMFILL]] (statement) <span style="color:#888888;">fills a designated memory block OFFSET with a certain SIZE and TYPE of value.</span>
+* [[_MEMFREE]] (statement) <span style="color:#888888;">frees a designated memory block in a program. Only free memory blocks once.</span>
+* [[_MEMGET]] (statement) <span style="color:#888888;">reads a value from a designated memory block at a designated  OFFSET</span>
+* [[_MEMGET (function)]] <span style="color:#888888;">returns a value from a designated memory block and OFFSET using a designated variable [[TYPE]].</span>
+* [[_MEMIMAGE]] (function) <span style="color:#888888;">returns a [[_MEM]] block referring to a designated image handle's memory</span>
+* [[_MEMNEW]] (function) <span style="color:#888888;">allocates new memory with a designated SIZE and returns a [[_MEM]] block referring to it.</span>
+* [[_MEMPUT]] (statement) <span style="color:#888888;">places a designated value into a designated memory block OFFSET</span>
+* [[_SCREENMOVE|_MIDDLE]] (_SCREENMOVE parameter) <span style="color:#888888;">centers the program window on the desktop in any screen resolution.</span>
+* [[_MK$]] (function) <span style="color:#888888;">converts a numerical value to a designated [[ASCII]] [[STRING]] value.</span>
+* [[_MOUSEBUTTON]] (function) <span style="color:#888888;">returns the status of a designated mouse button.</span>
+* [[_MOUSEHIDE]] (statement) <span style="color:#888888;">hides the mouse pointer from view</span>
+* [[_MOUSEINPUT]] (function) <span style="color:#888888;">returns a value if the mouse status has changed since the last read.</span>
+* [[_MOUSEMOVE]] (statement) <span style="color:#888888;">moves the mouse pointer to a designated position on the program [[SCREEN]].</span>
+* [[_MOUSEMOVEMENTX]] (function) <span style="color:#888888;">returns the relative horizontal position of the mouse cursor compared to the previous position.</span>
+* [[_MOUSEMOVEMENTY]] (function) <span style="color:#888888;">returns the relative vertical position of the mouse cursor compared to the previous position.</span>
+* [[_MOUSEPIPEOPEN]] (function) <span style="color:#888888;">creates a pipe handle value for a mouse when using a virtual keyboard.</span>
+* [[_MOUSESHOW]] (statement) <span style="color:#888888;">displays the mouse cursor after it has been hidden or can change the cursor shape.</span>
+* [[_MOUSEWHEEL]] (function) <span style="color:#888888;">returns the number of mouse scroll wheel "clicks" since last read.</span>
+* [[_MOUSEX]] (function) <span style="color:#888888;">returns the current horizontal position of the mouse cursor.</span>
+* [[_MOUSEY]] (function) <span style="color:#888888;">returns the current vertical position of the mouse cursor.</span>
+
+
+----
+
+
+<div id = "uN">_N</div>
+* [[_NEWIMAGE]] (function) <span style="color:#888888;">creates a designated size program [[SCREEN]] or page image and returns a handle value.</span>
+* [[$NOPREFIX]] (metacommand) <span style="color:#888888;">allows QB64-specific keywords to be used without the underscore prefix.</span>
+* [[_NUMLOCK (function)]] <span style="color:#888888;">returns -1 when Num Lock is on</span>
+* [[_NUMLOCK]] (statement) <span style="color:#888888;">sets Num Lock key state</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uO">_O</div>
+* [[_OFFSET (function)]] <span style="color:#888888;">returns the memory offset of a variable when used with [[DECLARE LIBRARY]] or [[_MEM]] only.</span>
+* [[_OFFSET]] (%& numerical type) <span style="color:#888888;">can be used store the value of an offset in memory when using [[DECLARE LIBRARY]] or [[MEM]] only.</span>
+* [[_OPENCLIENT]] (TCP/IP function) <span style="color:#888888;">connects to a Host on the Internet as a Client and returns the Client status handle.</span>
+* [[_OPENCONNECTION]] (TCP/IP function) <span style="color:#888888;">open's a connection from a client that the host has detected and returns a status handle.</span>
+* [[_OPENHOST]] (TCP/IP function) <span style="color:#888888;">opens a Host and returns a Host status handle.</span>
+* [[OPTION _EXPLICIT]] (Pre-compiler directive) <span style="color:#888888;">instructs the compiler to require variable declaration with [[DIM]] or an equivalent statement.</span>
+* [[OPTION _EXPLICITARRAY]] (Pre-compiler directive) <span style="color:#888888;">instructs the compiler to require array declaration with [[DIM]] or an equivalent statement.</span> 
+* [[_OS$]] (function) <span style="color:#888888;">returns the QB64 compiler version in which the program was compiled as [WINDOWS], [LINUX] or [MACOSX] and [32BIT] or [64BIT].</span>
+
+
+----
+
+
+<div id = "uP">_P</div>
+* [[_PALETTECOLOR]] (statement) <span style="color:#888888;">sets the color value of a palette entry of an image using 256 colors or less palette modes.</span>
+* [[_PALETTECOLOR (function)]] <span style="color:#888888;">return the 32 bit attribute color setting of an image or screen page handle's palette.</span>
+* [[_PI]] (function) <span style="color:#888888;">returns the value of '''π''' or parameter multiples for angle or [[CIRCLE|circle]] calculations.</span>
+* [[_PIXELSIZE]] (function) <span style="color:#888888;">returns the pixel palette mode of a designated image handle.</span>
+* [[_PRESERVE]] ([[REDIM]] action) <span style="color:#888888;">preserves the data presently in an array when [[REDIM]] is used.</span>
+* [[_PRINTIMAGE]] (statement) <span style="color:#888888;">sends an image to the printer that is stretched to the current printer paper size.</span>
+* [[_PRINTMODE]] (statement) <span style="color:#888888;">sets the text or _FONT printing mode on a background when using PRINT or [[_PRINTSTRING]].</span>
+* [[_PRINTMODE (function)]] <span style="color:#888888;">returns the present [[_PRINTMODE]] value number.</span>
+* [[_PRINTSTRING]] (statement) <span style="color:#888888;">locates and prints a text [[STRING|string]] using graphic coordinates.</span>
+* [[_PRINTWIDTH]] (function) <span style="color:#888888;">returns the pixel width of a text string to be printed using [[_PRINTSTRING]].</span>
+* [[_PUTIMAGE]] (statement) <span style="color:#888888;">maps a rectangular image source area to an image destination area.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uR">_R</div>
+* [[_R2D]] (function) <span style="color:#888888;">converts radians to degree angle values.</span>
+* [[_R2G]] (function) <span style="color:#888888;">converts radians to gradient angle values.</span>
+* [[_RED]] (function) <span style="color:#888888;">function returns the palette or the red component intensity of a 32-bit image color.</span>
+* [[_RED32]] (function) <span style="color:#888888;">returns the red component intensity of a 32-bit color value.</span>
+* [[_READBIT]] (function) <span style="color:#888888;">returns the state of the specified bit of an integer variable.</span>
+* [[_RESETBIT]] (function) <span style="color:#888888;">is used to set the specified bit of an integer variable to 0.</span>
+* [[$RESIZE]] ([[Metacommand]]) <span style="color:#888888;">used with ON allows a user to resize the program window where OFF does not.</span>
+* [[_RESIZE]] (statement) <span style="color:#888888;">sets resizing of the window ON or OFF and sets the method as _STRETCH or _SMOOTH.</span>
+* [[_RESIZE (function)]] <span style="color:#888888;">returns -1 when a program user wants to resize the program screen.</span>
+* [[_RESIZEHEIGHT]] (function) <span style="color:#888888;">returns the requested new user screen height when [[$RESIZE]]:ON allows it.</span>
+* [[_RESIZEWIDTH]] (function) <span style="color:#888888;">returns the requested new user screen width when [[$RESIZE]]:ON allows it.</span>
+* [[_RGB]] (function) <span style="color:#888888;">returns the closest palette index OR the [[LONG]] 32 bit color value in 32 bit screens.</span>
+* [[_RGB32]] (function) <span style="color:#888888;">returns the [[LONG]] 32 bit color value in 32 bit screens only</span>
+* [[_RGBA]] (function) <span style="color:#888888;">returns the closest palette index OR the [[LONG]] 32 bit color value in 32 bit screens with the [[ALPHA]]</span>
+* [[_RGBA32]] (function) <span style="color:#888888;">returns the [[LONG]] 32 bit color value in 32 bit screens only with the [[ALPHA]]</span>
+* [[_ROUND]] (function) <span style="color:#888888;">rounds to the closest [[INTEGER]], [[LONG]] or [[_INTEGER64]] numerical value.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uS">_S</div>
+* [[Mathematical_Operations#Derived_Mathematical_Functions|_SEC]] (function) <span style="color:#888888;"> the mathematical function secant defined by 1/COS.  http://mathworld.wolfram.com/Secant.html</span>
+* [[Mathematical_Operations#Derived_Mathematical_Functions|_SECH]] (function) <span style="color:#888888;">Returns the hyperbolic secant.  http://mathworld.wolfram.com/HyperbolicSecant.html</span>
+* [[_SCREENCLICK]] (statement) <span style="color:#888888;">simulates clicking on a point on the desktop screen with the left mouse button.</span>
+* [[_SCREENEXISTS]] (function) <span style="color:#888888;">returns a -1 value once a screen has been created.</span>
+* [[$SCREENHIDE]] ([QB64 [Metacommand]]) <span style="color:#888888;">hides the program window from view.</span>
+* [[_SCREENHIDE]] (statement) <span style="color:#888888;">hides the program window from view.</span>
+* [[_SCREENICON (function)]] <span style="color:#888888;">returns -1 or 0 to indicate if the window has been minimized to an icon on the taskbar.</span> 
+* [[_SCREENICON]] (statement) <span style="color:#888888;">minimizes the program window to an icon on the taskbar.</span> 
+* [[_SCREENIMAGE]] (function) <span style="color:#888888;">creates an image of the current desktop and returns an image handle.</span>
+* [[_SCREENMOVE]] (statement) <span style="color:#888888;">positions program window on the desktop using designated coordinates or the _MIDDLE option.</span>
+* [[_SCREENPRINT]] (statement) <span style="color:#888888;">simulates typing text into a Windows program using the keyboard.</span>
+* [[$SCREENSHOW]] (QB64 [[Metacommand]]) <span style="color:#888888;">displays that program window after it was hidden by [[$SCREENHIDE]].</span>
+* [[_SCREENSHOW]] (statement) <span style="color:#888888;">displays the program window after it has been hidden by [[_SCREENHIDE]].</span>
+* [[_SCREENX]] (function) <span style="color:#888888;">returns the program window's upper left corner horizontal position on the desktop.</span>
+* [[_SCREENY]] (function) <span style="color:#888888;">returns the program window's upper left corner vertical position on the desktop.</span>
+* [[_SCROLLLOCK (function)]] <span style="color:#888888;">returns -1 when Scroll Lock is on</span>
+* [[_SCROLLLOCK]] (statement) <span style="color:#888888;">sets Scroll Lock key state</span>
+
+* [[_SETALPHA]] (statement) <span style="color:#888888;">sets the alpha channel transparency level of some or all of the pixels of an image.</span>
+* [[_SETBIT]] (function) <span style="color:#888888;">is used to set the specified bit of an integer variable to 1.</span>
+* [[_SHELLHIDE]] (function) <span style="color:#888888;">returns the code sent by a program exit using [[END]] or [[SYSTEM]] followed by an [[INTEGER]] value.</span>
+* [[_SHL]] (function) <span style="color:#888888;">used to shift the bits of a numerical value to the left</span>
+* [[_SHR]] (function) <span style="color:#888888;">used to shift the bits of a numerical value to the right.</span>
+* [[Mathematical_Operations|_SINH]] (function) <span style="color:#888888;">Returns the hyperbolic sine of x radians.</span>
+* [[_SNDBAL]] (statement) <span style="color:#888888;">attempts to set the balance or 3D position of a sound file.</span>
+* [[_SNDCLOSE]] (statement) <span style="color:#888888;">frees and unloads an open sound using the sound handle created by [[_SNDOPEN]].</span>
+* [[_SNDCOPY]] (function) <span style="color:#888888;">copies a sound handle value to a new designated handle.</span>
+* [[_SNDGETPOS]] (function) <span style="color:#888888;">returns the current playing position in seconds from a sound file.</span>
+* [[_SNDLEN]] (function) <span style="color:#888888;">returns the length of a sound in seconds from a sound file.</span>
+* [[_SNDLIMIT]] (statement) <span style="color:#888888;">stops playing a sound after it has been playing for a set number of seconds.</span>
+* [[_SNDLOOP]] (statement) <span style="color:#888888;">plays a sound repeatedly until [[_SNDSTOP]] is used.</span>
+* [[_SNDOPEN]] (function) <span style="color:#888888;">loads a sound file and returns a sound handle.</span>
+* [[_SNDOPENRAW]] (function) <span style="color:#888888;">opens a new channel to shove [[_SNDRAW]] content into without mixing.</span>
+* [[_SNDPAUSE]] (statement) <span style="color:#888888;">stops playing a sound file until resumed.</span>
+* [[_SNDPAUSED]] (function) <span style="color:#888888;">returns the current pause status of a sound file handle.</span>
+* [[_SNDPLAY]] (statement) <span style="color:#888888;">plays a sound file handle that was created by [[_SNDOPEN]] or [[_SNDCOPY]].</span>
+* [[_SNDPLAYCOPY]] (statement) <span style="color:#888888;">copies a sound handle, plays it and automatically closes the copy when done.</span>
+* [[_SNDPLAYFILE]] (statement) <span style="color:#888888;">directly plays a designated sound file.</span>
+* [[_SNDPLAYING]] (function) <span style="color:#888888;">returns the current playing status of a sound handle.</span>
+* [[_SNDRATE]] (function) <span style="color:#888888;">returns the sound card sample rate to set [[_SNDRAW]] durations.</span>
+* [[_SNDRAW]] (statement) <span style="color:#888888;">creates mono or stereo sounds from calculated wave frequency values.</span>
+* [[_SNDRAWDONE]] (statement) <span style="color:#888888;">pads a [[_SNDRAW]] stream so the final (partially filled) buffer section is played.</span>
+* [[_SNDRAWLEN]] (function) <span style="color:#888888;">returns a value until the [[_SNDRAW]] buffer is empty.</span>
+* [[_SNDSETPOS]] (statement) <span style="color:#888888;">sets the playing position of a sound handle.</span>
+* [[_SNDSTOP]] (statement) <span style="color:#888888;">stops playing a sound handle.</span>
+* [[_SNDVOL]] (statement) <span style="color:#888888;">sets the volume of a sound file handle.</span>
+* [[_SOURCE]] (statement) <span style="color:#888888;">sets the source image handle.</span>
+* [[_SOURCE (function)]] <span style="color:#888888;">returns the present source image handle value.</span>
+* [[_STARTDIR$]] (function) <span style="color:#888888;">returns the user's program calling path as a [[STRING]].</span>
+* [[_STRCMP]] (function) <span style="color:#888888;">compares the relationship between two strings.</span>
+* [[_STRICMP]] (function) <span style="color:#888888;">compares the relationship between two strings, without regard for case-sensitivity.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "uT">_T</div>
+
+* [[Mathematical_Operations|_TANH]] (function) <span style="color:#888888;">Returns the hyperbolic tangent of x radians.</span>
+* [[_TITLE]] (statement) <span style="color:#888888;">sets the program title [[STRING|string]] value.</span>
+* [[_TITLE$]] (function) <span style="color:#888888;">gets the program title [[STRING|string]] value.</span>
+* [[_TOGGLEBIT]] (function) <span style="color:#888888;">is used to toggle the specified bit of an integer variable from 1 to 0 or 0 to 1.</span>
+* [[_TOTALDROPPEDFILES]] (function) <span style="color:#888888;"> returns the number of items (files or folders) dropped in a program's window after [[_ACCEPTFILEDROP]] is enabled.</span>
+* [[_TRIM$]] (function) <span style="color:#888888;">shorthand to [[LTRIM$]]([[RTRIM$]]("text"))</span>
+
+
+----
+
+
+<div id = "uU">_U</div>
+
+* [[_UNSIGNED]] (numerical type) <span style="color:#888888;">expands the positive range of numerical [[INTEGER]], [[LONG]] or [[_INTEGER64]] values returned.</span>
+
+
+----
+
+
+<div id = "uV">_V</div>
+
+* [[$VERSIONINFO]] ([[Metacommand]]) <span style="color:#888888;">adds metadata to Windows only binaries for identification purposes across the OS.</span>
+* [[$VIRTUALKEYBOARD]] ([[Metacommand]] - Deprecated) <span style="color:#888888;">turns the virtual keyboard ON or OFF for use in touch-enabled devices</span>
+
+
+----
+
+
+<div id = "uW">_W</div>
+
+* [[_WHEEL]] (function) <span style="color:#888888;">returns -1 when a control device wheel is scrolled up and 1 when scrolled down. Zero indicates no activity.</span>
+* [[_WIDTH (function)]] <span style="color:#888888;">returns the width of a [[SCREEN]] or image handle.</span>
+* [[_WINDOWHANDLE]] (function) <span style="color:#888888;">returns the window handle assigned to the current program by the OS. Windows-only.</span>
+* [[_WINDOWHASFOCUS]] (function) <span style="color:#888888;">returns true (-1) if the current program's window has focus. Windows-only.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+
+<center>([[Keyword Reference - Alphabetical#QB64 specific keywords:|Go to Top of QB64 specific keywords]])</center>
+
+==Original QBasic keywords:==
+'''<p style="text-align: center">These QBasic keywords (with a few noted exceptions) will work in all versions of QB64.</p>'''
+
+<div id = "A">A</div>
+* [[ABS]] (function) <span style="color:#888888;">converts any negative numerical value to a positive value.</span>
+* [[CALL ABSOLUTE|ABSOLUTE]] (statement) <span style="color:#888888;">is used to access computer interrupt registers.</span>
+* [[ACCESS]] (file statement) <span style="color:#888888;">sets the read and write access of a file when opened.</span>
+* [[ALIAS]] (QB64 [[DECLARE LIBRARY]] statement) <span style="color:#888888;">denotes the actual name of an imported [[FUNCTION]] or [[SUB]] procedure.</span>
+* [[AND]] (logical operator) <span style="color:#888888;">is used to compare two numerical values bitwise.</span>
+* [[AND (boolean)]] <span style="color:#888888;"> conditonal operator is used to include another evaluation in an [[IF...THEN]] or [[Boolean]] statement.</span>
+* [[APPEND]] (file mode) <span style="color:#888888;">creates a new file or allows an existing file to have data added using [[WRITE (file statement)|WRITE]] or [[PRINT (file statement)|PRINT]]</span>
+* [[AS]] <span style="color:#888888;">is used to denote a variable type or file number.</span>
+* [[ASC]] (function) <span style="color:#888888;">returns the [[ASCII]] code number of a text [[STRING|string]] character.</span>
+* [[ASC (statement)]] (QB64 only) <span style="color:#888888;">sets the code value of an [[ASCII]] text character at a designated [[STRING|string]] position.</span>
+* [[ATN]] (function) <span style="color:#888888;">or arctangent returns the angle in radians of a numerical [[TAN|tangent]] value.</span>
+
+
+----
+
+
+<div id = "B">B</div>
+* [[BEEP]] (statement) <span style="color:#888888;">creates an error sound of a fixed duration.</span>
+* [[BINARY]] (file mode) <span style="color:#888888;">creates or opens an existing file for [[GET|read]] and [[PUT|write]] byte-wise access.</span>
+* [[BLOAD]] (statement) <span style="color:#888888;">transfers the contents of a [[BINARY]] [[BSAVE]] file to a specific [[Arrays|array]].</span>
+* [[BSAVE]] (statement) <span style="color:#888888;">transfers the contents of an [[Arrays|array]] to a specified size [[BINARY]] file.</span>
+* [[BYVAL]] (statement) <span style="color:#888888;">assigns a numerical variable value by its value, not the name.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "C">C</div>
+* [[CALL]] (statement) <span style="color:#888888;">optional statement that sends the program to a [[SUB]] procedure.  Requires parameters be enclosed in brackets(parenthesis).</span>
+* [[CALL ABSOLUTE]] (statement) <span style="color:#888888;">is used to access computer interrupt registers.</span>
+* [[CALLS]] (non-BASIC call statement)
+* [[CASE]] ([[SELECT CASE]] condition) <span style="color:#888888;">designates specific conditions in a [[SELECT CASE]] statement block.</span>
+* [[CASE ELSE]] ([[SELECT CASE]] condition) <span style="color:#888888;">designates an alternative condition to be evaluated in a [[SELECT CASE]] statement block.</span>
+* [[CASE IS]] ([[SELECT CASE]] condition) <span style="color:#888888;">designates specific conditions in a [[SELECT CASE]] statement block.</span>
+* [[CDBL]] (function) <span style="color:#888888;">returns the closest [[DOUBLE]] value of a number.</span>
+* [[CDECL]] ([[DECLARE (non-BASIC statement)]])
+* [[CHAIN]] (statement) <span style="color:#888888;">sends a program to another specified program module or compiled program.</span>
+* [[CHDIR]] (statement) <span style="color:#888888;">changes the current program path for file access.</span>
+* [[CHR$]] (function) <span style="color:#888888;">returns a text [[STRING|string]] character by the specified [[ASCII]] code number.</span>
+* [[CINT]] (function) <span style="color:#888888;">returns the closest [[INTEGER]] value of a numerical value.</span>
+* [[CIRCLE]] (statement) <span style="color:#888888;">creates a circle, ellipse or arc at a designated graphical coordinate position.</span>
+* [[CLEAR]] (statement) <span style="color:#888888;">sets all variable and array values to zero number values or empty [[STRING]]s.</span>
+* [[CLNG]] (function) <span style="color:#888888;">returns the closest [[LONG]] value of a numerical value.</span>
+* [[CLOSE]] (statement) <span style="color:#888888;">closes specific file number(s) or all files when a number is not specified.</span>
+* [[CLS]] (statement) <span style="color:#888888;">clears a program [[SCREEN|screen]], [[VIEW]] port or [[WINDOW]].</span>
+* [[COLOR]] (statement) <span style="color:#888888;">sets the current text foreground and/or background color to be used.</span>
+* [[COMMAND$]] (function) <span style="color:#888888;">returns the command line arguments passed when a program is run.</span>
+* [[COMMON]] (statement) <span style="color:#888888;">sets a variable name as shared by [[CHAIN]]ed program modules.</span>
+* [[CONST]] (statement) <span style="color:#888888;">sets a variable name and its value as a constant value to be used by all procedures.</span>
+* [[COS]] (function) <span style="color:#888888;">returns the cosine of a radian angle value.</span>
+* [[CSNG]] (function) <span style="color:#888888;">returns the closest [[SINGLE]] value of a numerical value.</span>
+* [[CSRLIN]] (function) <span style="color:#888888;">returns the present [[PRINT]] cursor text row [[SCREEN]] coordinate position.</span>
+* [[CVD]] (function) <span style="color:#888888;">returns the [[DOUBLE]] numerical value of an 8 byte [[MKD$]] [[STRING|string]].</span>
+* [[CVDMBF]] (function) <span style="color:#888888;">returns the [[DOUBLE]] numerical value of a [[MKDMBF$|Microsoft Binary Format]] [[STRING|string]].</span>
+* [[CVI]] (function) <span style="color:#888888;">returns the [[INTEGER]] numerical value of a 2 byte [[MKI$]] [[STRING|string]].</span>
+* [[CVL]] (function) <span style="color:#888888;">returns the [[LONG]] numerical value of a 4 byte [[MKL$]] [[STRING|string]].</span>
+* [[CVS]] (function) <span style="color:#888888;">returns the [[SINGLE]] numerical value of a 4 byte [[MKS$]] [[STRING|string]].</span>
+* [[CVSMBF]] (function) <span style="color:#888888;">returns the [[SINGLE]] numerical value of a [[MKSMBF$|Microsoft Binary Format]] [[STRING|string]].</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "D">D</div>
+* [[DATA]] (statement) <span style="color:#888888;">creates a line of fixed program information separated by commas.</span>
+* [[DATE$]] (function) <span style="color:#888888;">returns the present Operating System date [[STRING|string]] formatted as mm-dd-yyyy.</span>
+* [[DATE$ (statement)]] <span style="color:#888888;">sets the date of the Operating System using a mm-dd-yyyy [[STRING|string]] format.</span>
+* DECLARE (BASIC statement) <span style="color:#888888;">declares a [[SUB]] or [[FUNCTION]] procedure at the start of a program. Not required in QB64.</span>
+* [[DECLARE (non-BASIC statement)]] <span style="color:#888888;">declares non-basic [[SUB]] or [[FUNCTION]] procedures. Not implemented in QB64.</span>
+* [[DECLARE LIBRARY|DECLARE LIBRARY (QB64 statement block)]] <span style="color:#888888;">declares a C++, SDL or Operating System [[SUB]] or [[FUNCTION]] to be used.</span>
+* [[DECLARE DYNAMIC LIBRARY|DECLARE DYNAMIC LIBRARY (QB64 statement)]] <span style="color:#888888;">declares DYNAMIC, CUSTOMTYPE or STATIC  library(DLL) [[SUB]] or [[FUNCTION]].</span>
+* [[DEF SEG]] (statement) <span style="color:#888888;">defines a segment in memory to be accessed by a memory procedure.</span>
+* [[DEFDBL]] (statement) <span style="color:#888888;">defines a set of undefined variable name starting letters as [[DOUBLE]] type numerical values.</span>
+* [[DEFINT]] (statement) <span style="color:#888888;">defines a set of undefined variable name starting letters as [[INTEGER]] type numerical values.</span>
+* [[DEFLNG]] (statement) <span style="color:#888888;">defines a set of undefined variable name starting letters as [[LONG]] type numerical values.</span>
+* [[DEFSNG]] (statement) <span style="color:#888888;">defines a set of undefined variable name starting letters as [[SINGLE]] type numerical values.</span>
+* [[DEFSTR]] (statement) <span style="color:#888888;">defines a set of undefined variable name starting letters as [[STRING]] type values.</span>
+* [[DIM]] (statement) <span style="color:#888888;">defines a variable as a specified type and can size a [[STATIC]]  array.</span>
+* [[DO...LOOP]] (statement) <span style="color:#888888;">sets a recursive procedure loop that can be ignored or exited using conditional arguments.</span>
+* [[DOUBLE]] (numerical type #) <span style="color:#888888;">8 byte value limited to values up to 15 decimal places.</span>
+* [[DRAW]] (statement) <span style="color:#888888;">uses a special [[STRING|string]] format that draws graphical lines in specific directions.</span>
+* [[$DYNAMIC]] ([[Metacommand]]) <span style="color:#888888;">used at the start of a program to set all program arrays as changeable in size using [[REDIM]].</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "E">E</div>
+* [[ELSE]] ([[IF...THEN]] statement) <span style="color:#888888;">is used to direct program flow when no other condition is evaluated as true.</span>
+* [[ELSEIF]] ([[IF...THEN]] statement) <span style="color:#888888;">is used with [[THEN]] to set alternate conditional evaluations.</span>
+* [[END]] (statement) <span style="color:#888888;">sets the end of a program, sub-procedure, statement block, [[DECLARE LIBRARY]] or [[TYPE]] definition.</span>
+* [[IF...THEN|END IF]] (statement) <span style="color:#888888;">[[END]]s an IF...THEN conditional block statement using more than one line of code.</span>
+* [[ENVIRON]] (statement) <span style="color:#888888;">temporarily sets an environmental key/pair value.</span>
+* [[ENVIRON$]] (function) <span style="color:#888888;">returns a specified string setting or numerical position as an environmental [[STRING]] value.</span>
+* [[EOF]] (file function) <span style="color:#888888;">returns -1 when a file [[INPUT (file statement)|INPUT]] or [[GET]] has reached the end of a file.</span>
+* [[EQV]] (logic operator) <span style="color:#888888;">is used to compare two numerical values bitwise.</span>
+* [[ERASE]] (statement) <span style="color:#888888;">clears the values from [[$STATIC]] arrays and completely removes [[$DYNAMIC]] arrays.</span>
+* [[ERDEV]] (function) <span style="color:#888888;">returns an error code from the last device to create an error.</span>
+* [[ERDEV$]] (function) <span style="color:#888888;">returns the 8 character name of the last device to declare an error as a [[STRING|string]].</span>
+* [[ERL]] (error function) <span style="color:#888888;">returns the closest line number before an error occurred if line numbers are used.</span>
+* [[ERR]] (function) <span style="color:#888888;">returns the [[ERROR Codes|ERROR code]] when a program error occurs.</span>
+* [[ERROR]] (statement) <span style="color:#888888;">sets a specific [[ERROR Codes|ERROR code]] to be simulated.</span>
+* [[EXIT]] (statement) <span style="color:#888888;">immediately exits a program [[FOR...NEXT]], [[DO...LOOP]], [[SUB]] or [[FUNCTION]] procedure.</span>
+* [[EXP]] (function) <span style="color:#888888;">returns the value of e to the exponential power specified.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "F">F</div>
+* [[FIELD]] (statement) <span style="color:#888888;">defines the variable sizes to be written or read from a file.</span>
+* [[FILEATTR]] (function) <span style="color:#888888;">returns the current file access mode.</span>
+* [[FILES]] (statement) <span style="color:#888888;">returns a list of files in the current directory path to the [[SCREEN]].</span>
+* [[FIX]] (function) <span style="color:#888888;">returns the rounded [[INTEGER]] value of a numerical value.</span>
+* [[FOR...NEXT]] (statement) <span style="color:#888888;">creates a recursive loop procedure that loop a specified number of times.</span>
+* [[FOR (file statement)]] <span style="color:#888888;">used in an [[OPEN]] file or device statement to indicate the access mode.</span>
+* [[FRE]] (function) <span style="color:#888888;">returns the number of bytes of Memory available to running programs.</span>
+* [[TIMER (statement)|FREE (QB64 TIMER statement)]] <span style="color:#888888;">frees a numbered TIMER event in QB64.</span>
+* [[FREEFILE]] (file function) <span style="color:#888888;">returns a file number that is currently not in use by the Operating System.</span>
+* [[FUNCTION]] (procedure block) <span style="color:#888888;">sub-procedure that can calculate and return one value to a program in its name.</span>
+
+
+----
+
+
+<div id = "G">G</div>
+* [[GET]] (file statement) <span style="color:#888888;">reads a file sequencially or at a specific position and returns the value as the variable type used.</span>
+* [[GET (TCP/IP statement)|GET (QB64 TCP/IP statement)]] <span style="color:#888888;">reads a connection port to return a value.</span>
+* [[GET (graphics statement)]] <span style="color:#888888;">maps an area the current [[SCREEN|screen's]] video information and places it in an [[INTEGER]] [[arrays|array]].</span>
+* [[GOSUB]] (statement) <span style="color:#888888;">sends the program to a designated line label procedure in the main program.</span>
+* [[GOTO]] (statement) <span style="color:#888888;">sends the program to a designated line number or line label in a procedure.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "H">H</div>
+* [[HEX$]] (function) <span style="color:#888888;">returns the hexadecimal (base 16) [[STRING]] representation of the [[INTEGER]] part of any value.</span>
+
+
+----
+
+
+<div id = "I">I</div>
+* [[IF...THEN]] (statement) <span style="color:#888888;">a conditional block statement used control program flow.</span>
+* [[IMP]] (logic operator) <span style="color:#888888;">is used to compare two numerical values bitwise.</span>
+* [[$INCLUDE]] ([[Metacommand]]) <span style="color:#888888;">designates a text code library file to include with the program.</span>
+* [[INKEY$]] (function) [[ASCII]] <span style="color:#888888;">returns a [[STRING|string]] value entry from the keyboard.</span>
+* [[INP]] (function) <span style="color:#888888;">returns a numerical value from a specified port register address. See [[Keyboard scancodes]]</span>
+* [[INPUT]] (statement) <span style="color:#888888;">a user input that returns a value to one or more specified variable(s).</span>
+* [[INPUT (file mode)]] <span style="color:#888888;">[[OPEN]] statement that only allows an existing file to be read using [[INPUT (file statement)]] or [[INPUT$]].</span>
+* [[INPUT (file statement)]] <span style="color:#888888;">reads a file sequentially using the variable types designated.</span> 
+* [[INPUT$]] (function) <span style="color:#888888;">returns a designated number of [[STRING|string]] bytes from the keyboard entry or a file number.</span>
+* [[INSTR]] (function) <span style="color:#888888;">returns the position in a text [[STRING|string]] where a character sequence match starts.</span>
+* [[INT]] (function) <span style="color:#888888;">rounds a numerical value to an [[INTEGER]] value by removing the decimal point fraction.</span>
+* [[INTEGER]] (% numerical type) <span style="color:#888888;">2 byte whole values from -32768 to 32767.</span>
+* [[INTERRUPT]] (statement) <span style="color:#888888;">is used to access computer interrupt registers.</span>
+* [[INTERRUPTX]] (statement) <span style="color:#888888;">is used to access computer interrupt registers.</span>
+* [[IOCTL]] (statement)
+* [[IOCTL$]] (function)
+
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "K">K</div>
+* [[KEY n]] (statement) <span style="color:#888888;">used with [[ON KEY(n)]] events to assign a "softkey" string to a key or create a  user defined key.</span>
+* [[KEY(n)]] (statement) <span style="color:#888888;">used with [[ON KEY(n)]] events to assign, enable, disable or suspend event trapping.</span>
+* [[KEY LIST]] (statement) <span style="color:#888888;">lists the 12 Function key soft key string assignments going down left side of screen.</span>
+* [[KILL]] (statement) <span style="color:#888888;">deletes the specified file without a warning. Remove empty folders with [[RMDIR]].</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "L">L</div>
+* [[LBOUND]] (function) <span style="color:#888888;">returns the lower boundary of the specified array.</span>
+* [[LCASE$]] (function) <span style="color:#888888;">returns the lower case value of a [[STRING]].</span>
+* [[LEFT$]] (function) <span style="color:#888888;">returns the specified number of text characters from the left end of a [[STRING]].</span>
+* [[LEN]] (function) <span style="color:#888888;">returns the length or number of characters in a [[STRING]] value in bytes.</span>
+* [[LET]] (statement) <span style="color:#888888;">assigns a variable a literal value. Not required.</span>
+* [[LINE]] (statement) <span style="color:#888888;">creates a graphic line or box on the [[SCREEN]].</span>
+* [[LINE INPUT]] (statement) <span style="color:#888888;">user input can be any text character including commas and quotes as a [[STRING]] value only.</span>
+* [[LINE INPUT (file statement)]] <span style="color:#888888;">returns an entire text file line and returns it as a [[STRING]] value.</span>
+* [[KEY LIST|LIST]] <span style="color:#888888;">displays the current [[ON KEY(n)]] function key (F1 to F10) "soft key" settings.</span>
+* [[LOC]] (function) <span style="color:#888888;">returns the present file byte position or number of bytes in the [[OPEN COM]] buffer.</span>
+* [[LOCATE]] (statement) <span style="color:#888888;">sets the text cursor's row and column position for a [[PRINT]] or [[INPUT]] statement.</span> 
+* [[LOCK]] (statement) <span style="color:#888888;">restricts access to portions or all of a file by other programs or processes.</span>
+* [[LOF]] (function) <span style="color:#888888;">returns the size of an [[OPEN]] file in bytes.</span>
+* [[LOG]] (function) <span style="color:#888888;">returns the natural logarithm of a specified numerical value</span>
+* [[LONG]] (& numerical type) <span style="color:#888888;">4 byte whole values from -2147483648 to 2147483647.</span>
+* [[DO...LOOP|LOOP]] (block statement) <span style="color:#888888;">bottom end of a recursive DO loop.</span>
+* [[LPOS]] (function) <span style="color:#888888;">returns the printer head position.</span>
+* [[LPRINT]] (statement) <span style="color:#888888;">sends [[STRING]] data to the default LPT or USB printer.</span>
+* [[LPRINT USING]] (statement) <span style="color:#888888;">sends template formatted text to the default LPT or USB  printer.</span>
+* [[LSET]] (statement) <span style="color:#888888;">left justifies the text in a string so that there are no leading spaces.</span>
+* [[LTRIM$]] (function) <span style="color:#888888;">returns a [[STRING|string]] value with no leading spaces.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "M">M</div>
+* [[MID$]] (function) <span style="color:#888888;">returns a designated portion of a [[STRING]].</span>
+* [[MID$ (statement)]] <span style="color:#888888;">redefines existing characters in a [[STRING]].</span>
+* [[MKD$]] (function) <span style="color:#888888;">returns an 8 byte [[ASCII]] [[STRING|string]] representation of a [[DOUBLE]] numerical value.</span>
+* [[MKDIR]] (statement) <span style="color:#888888;">creates a new folder in the current or designated program path.</span>
+* [[MKDMBF$]] (function) <span style="color:#888888;">returns an 8 byte Microsoft Binary Format [[STRING]] representation of a [[DOUBLE]] numerical value.</span>
+* [[MKI$]] (function) <span style="color:#888888;">returns a 2 byte [[ASCII]] [[STRING|string]] representation of an [[INTEGER]].</span> 
+* [[MKL$]] (function) <span style="color:#888888;">returns a 4 byte [[ASCII]] [[STRING|string]] representation of a [[LONG]] numerical value.</span>
+* [[MKS$]] (function) <span style="color:#888888;">returns a 4 byte [[ASCII]] [[STRING|string]] representation of a [[SINGLE]] numerical value.</span>
+* [[MKSMBF$]] (function) <span style="color:#888888;">returns an 8 byte Microsoft Binary Format [[STRING]] representation of a [[DOUBLE]] numerical value.</span>
+* [[MOD]] (math operator) <span style="color:#888888;">performs integer remainder division on a numerical value.</span>
+
+
+----
+
+
+<div id = "N">N</div>
+* [[NAME]] (statement) <span style="color:#888888;">names an existing file name [[AS]] a new file name.</span>
+* [[NEXT]] (statement) <span style="color:#888888;">bottom end of a [[FOR...NEXT]] counter loop to returns to the start or a [[RESUME|RESUME NEXT]] error.</span>
+* [[NOT]] (logical operator) <span style="color:#888888;">inverts the value of a logic operation or returns True when a [[boolean]] evaluation is False.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "O">O</div>
+* [[OCT$]] (function) <span style="color:#888888;">returns the octal (base 8) [[STRING]] representation of the [[INTEGER]] part of any value.</span>
+* [[OFF]] (event statement) <span style="color:#888888;">turns off all [[ON]] event checking.</span>
+* [[ON COM(n)]] (statement) <span style="color:#888888;">sets up a COM port event procedure call.</span>
+* [[ON ERROR]] (statement) <span style="color:#888888;">sets up and activates an error event checking procedure call. Use to avoid program errors.</span>
+* [[ON KEY(n)]] (statement) <span style="color:#888888;">sets up a keyboard key entry event procedure.</span>
+* [[ON PEN]] (statement) <span style="color:#888888;">sets up a pen event procedure call.</span>
+* [[ON PLAY(n)]] (statement) <span style="color:#888888;">sets up a [[PLAY]] event procedure call.</span>
+* [[ON STRIG(n)]] (statement) <span style="color:#888888;">sets up a joystick button event procedure call.</span>
+* [[ON TIMER(n)]] (statement) <span style="color:#888888;">sets up a timed event procedure call.</span>
+* [[ON UEVENT]] (statement) '''<span style="color:#888888;">Not implemented in QB64.</span>'''
+* [[ON...GOSUB]] (statement) <span style="color:#888888;">sets up a numerical event procedure call.</span>
+* [[ON...GOTO]] (statement) <span style="color:#888888;">sets up a numerical event procedure call.</span>
+* [[OPEN]] (file statement) <span style="color:#888888;">opens a file name for an access mode with a specific file number.</span>
+* [[OPEN COM]] (statement) <span style="color:#888888;">opens a serial communication port for access at a certain speed and mode.</span>
+* [[OPTION BASE]] (statement) <span style="color:#888888;">can set the lower boundary of all arrays to 1.</span>
+* [[OR]] (logic operator) <span style="color:#888888;">is used to compare two numerical values bitwise.</span>
+* [[OR (boolean)]] <span style="color:#888888;"> conditonal operator is used to include an alternative evaluation in an [[IF...THEN]] or [[Boolean]] statement.</span>
+* [[OUT]] (statement) <span style="color:#888888;">writes numerical data to a specified register port.</span>
+* [[OUTPUT]] (file mode) <span style="color:#888888;">creates a new file or clears all data from an existing file to acess the file sequencially.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "P">P</div>
+* [[PAINT]] (statement) <span style="color:#888888;">fills an enclosed area of a graphics [[SCREEN|screen]] with a color until it encounters a specific colored border.</span>
+* [[PALETTE]] (statement) <span style="color:#888888;">sets the Red, Green and Blue color attribute intensities using a RGB multiplier calculation.</span>
+* [[PALETTE USING]] (statement) <span style="color:#888888;">sets the color intensity settings using a designated [[arrays|array]].</span>
+* [[PCOPY]] (statement) <span style="color:#888888;">swaps two designated memory page images when page swapping is enabled in the [[SCREEN]] statement.</span>
+* [[PEEK]] (function) <span style="color:#888888;">returns a numerical value from a specified segment address in memory.</span> 
+* [[PEN]] (function) <span style="color:#888888;">returns requested information about the lightpen device used.</span>
+* [[PEN (statement)]] <span style="color:#888888;">enables/disables or suspends event trapping of a lightpen device.</span>
+* [[PLAY(n)]] (function) <span style="color:#888888;">returns the number of notes currently in the background music queue.</span>
+* [[PLAY]] (statement) <span style="color:#888888;">uses a special [[STRING|string]] format that can produce musical tones and effects.</span>
+* [[PMAP]] (function) <span style="color:#888888;">returns the physical or WINDOW view graphic coordinates.</span>
+* [[POINT]] (function) <span style="color:#888888;">returns the color attribute number or 32 bit [[_RGB32]] value.</span>
+* [[POKE]] (statement) <span style="color:#888888;">writes a numerical value to a specified segment address in memory.</span> 
+* [[POS]] (function) <span style="color:#888888;">returns the current text column position of the text cursor.</span>
+* [[PRESET]] (statement) <span style="color:#888888;">sets a pixel coordinate to the background color unless one is specified.</span>
+* [[PRINT]] (statement) <span style="color:#888888;">prints text [[STRING|strings]] or numerical values to the [[SCREEN]].</span>
+* [[PRINT (file statement)]] <span style="color:#888888;">prints text [[STRING|strings]] or numerical values to a file.</span>
+* [[PRINT USING]] (statement) <span style="color:#888888;">prints a template formatted [[STRING|string]] to the [[SCREEN]].</span>
+* [[PRINT USING (file statement)]] <span style="color:#888888;">prints a template formatted [[STRING|string]] to a file.</span>
+* [[PSET]] (statement) <span style="color:#888888;">sets a pixel coordinate to the current color unless a color is designated.</span>
+* [[PUT]] (file I/O statement) <span style="color:#888888;">writes data sequencially or to a designated position using a variable value.</span>
+* [[PUT (TCP/IP statement)|PUT (QB64 TCP/IP statement)]] <span style="color:#888888;">sends raw data to a user's connection handle.</span> 
+* [[PUT (graphics statement)]] <span style="color:#888888;">places pixel data stored in an [[INTEGER]] array to a specified area of the [[SCREEN]].</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "R">R</div>
+* [[RANDOM]] (file mode) <span style="color:#888888;">creates a file or opens an existing file to [[GET|read]] and [[PUT|write]] records of a set byte size.</span>
+* [[RANDOMIZE]] (statement) <span style="color:#888888;">sets the random seed value for a specific sequence of random [[RND]] values.</span>
+* [[RANDOMIZE|RANDOMIZE USING (QB64 statement)]] <span style="color:#888888;">restarts the designated seed value's random sequence of values from the beginning.</span>
+* [[READ]] (statement) <span style="color:#888888;">reads values from a [[DATA]] field. [[ACCESS]] READ is used with the [[OPEN]] statement.</span>
+* [[REDIM]] (statement) <span style="color:#888888;">creates a new [[$DYNAMIC|dynamic]] array or resizes one without losing data when [[_PRESERVE]] is used.</span>
+* [[REM]] (statement) <span style="color:#888888;">or an apostrophe tells the program to ignore statements following it on the same line.</span>
+* [[RESET]] (statement) <span style="color:#888888;"> closes all files and writes the directory information to a diskette before it is removed from a disk drive.</span>
+* [[RESTORE]] (statement) <span style="color:#888888;">resets the [[DATA]] pointer to the start of a designated field of data.</span>
+* [[RESUME]] (statement) <span style="color:#888888;">an [[ERROR Codes|error]] handling procedure exit that can send the program to a line number or the [[NEXT]] code line.</span>
+* [[RETURN]] (statement) <span style="color:#888888;">returns the program to the code immediately following a [[GOSUB]] call.</span>
+* [[RIGHT$]] (function) <span style="color:#888888;">returns a specific number of text characters from the right end of a [[STRING]].</span>
+* [[RMDIR]] (statement) <span style="color:#888888;">removes an empty folder from the current path or the one designated.</span>
+* [[RND]] (function) <span style="color:#888888;">returns a random number value from 0 to .9999999.</span>
+* [[RSET]] (statement) <span style="color:#888888;">right justifies a string value so that any end spaces are moved to the beginning.</span>
+* [[RTRIM$]] (function) <span style="color:#888888;">returns a [[STRING|string]] with all spaces removed from the right end.</span>
+* [[RUN]] (statement) <span style="color:#888888;">clears and restarts the program currently in memory or executes another specified program.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "S">S</div>
+* [[SADD]] (function) <span style="color:#888888;">returns the address of a STRING variable as an offset from the current data segment.</span>
+* [[SCREEN (function)]] <span style="color:#888888;">can return the [[ASCII]] character code or color of the text at a text designated coordinate.</span>
+* [[SCREEN]] (statement) <span style="color:#888888;">sets the display mode and size of the program window.</span>
+* [[SEEK]] (function) <span style="color:#888888;">returns the present byte position in an [[OPEN|opened]] file.</span>
+* [[SEEK (statement)]] <span style="color:#888888;">moves to a specified position in an [[OPEN|opened]] file.</span>
+* [[SELECT CASE]] (statement) <span style="color:#888888;">a program flow block that can handle numerous conditional evaluations.</span>
+* [[SETMEM]] (function) <span style="color:#888888;">sets the memory to use.</span>
+* [[SGN]] (function) <span style="color:#888888;">returns -1 for negative, 0 for zero, and 1 for positive numerical values.</span>
+* [[SHARED]] (statement) <span style="color:#888888;">designates that a variable can be used by other procedures or the main procedure when in a sub-procedure.</span>
+* [[SHELL]] (statement) <span style="color:#888888;">sends [[STRING]] commands to the command line. SHELL calls will not affect the current path.</span>
+* [[SHELL (function)|SHELL (QB64 function)]] <span style="color:#888888;">executes an external command or calls another program. Returns codes sent by [[END]] or [[SYSTEM]].</span>
+* [[SIGNAL]] (OS 2 event)
+* [[SIN]] (function) <span style="color:#888888;">returns the sine of a radian angle.</span>
+* [[SINGLE]] (! numerical type) <span style="color:#888888;">4 byte floating decimal point values up to 7 decimal places.</span>
+* [[SLEEP]] (statement) <span style="color:#888888;">pauses the program for a designated number of seconds or until a key is pressed.</span>
+* [[SOUND]] (statement) <span style="color:#888888;">creates a sound of a specified frequency and duration.</span>
+* [[SPACE$]] (function) <span style="color:#888888;">returns a designated number of spaces to a [[STRING]].</span>
+* [[SPC]] (function) <span style="color:#888888;">moves the text cursor a number of spaces on the [[SCREEN]].</span>
+* [[SQR]] (function) <span style="color:#888888;">returns the square root of a non-negative number.</span>
+* [[STATIC]] (statement) <span style="color:#888888;">creates a [[SUB]] or [[FUNCTION]] variable that retains its value.</span>
+* [[$STATIC]] ([[Metacommand]]) <span style="color:#888888;">used at the start of a program to set all program arrays as unchangeable in size using [[DIM]].</span>
+* [[STEP]] (keyword) <span style="color:#888888;">move relatively from one graphic position or change the counting increment in a [[FOR...NEXT]] loop.</span>
+* [[STICK]] (function) <span style="color:#888888;">returns the present joystick position.</span>
+* [[STOP]] (statement) <span style="color:#888888;">stops a program when troubleshooting or stops an [[ON]] event.</span>
+* [[STR$]] (function) <span style="color:#888888;">returns a [[STRING|string]] value of a number with a leading space when it is positive.</span>
+* [[STRIG]] (function) <span style="color:#888888;">returns the joystick button press values when read.</span>
+* [[STRIG(n)]] (statement) 
+* [[STRING]] ($ variable type) <span style="color:#888888;">one byte text variable with [[ASCII]] code values from 0 to 255.</span>
+* [[STRING$]] (function) <span style="color:#888888;">returns a designated number of string characters.</span>
+* [[SUB]] (procedure block) <span style="color:#888888;">sub-procedure that can calculate and return multiple parameter values.</span>
+* [[SWAP]] (statement) <span style="color:#888888;">swaps two [[STRING|string]] or numerical values.</span>
+* [[SYSTEM]] (statement) <span style="color:#888888;">ends a program immediately.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "T">T</div>
+* [[TAB]] (function) <span style="color:#888888;">moves a designated number of columns on the [[SCREEN|screen]].</span>
+* [[TAN]] (function) <span style="color:#888888;">returns the ratio of [[SIN]]e to [[COS]]ine or tangent value of an angle measured in radians.</span>
+* [[THEN]] ([[IF...THEN]] keyword) <span style="color:#888888;">must be used in a one line [[IF...THEN]] program flow statement.</span>
+* [[TIME$]] (function) <span style="color:#888888;">returns the present time setting of the Operating System as a  format hh:mm:ss [[STRING]].</span>
+* [[TIMER]] (function) <span style="color:#888888;">returns the number of seconds since midnight as a [[SINGLE]] value.</span> 
+* [[TIMER (statement)]] <span style="color:#888888;">events based on the designated time interval and timer number.</span>
+* [[TO]] <span style="color:#888888;">indicates a range of numerical values or an assignment of one value to another.</span>
+* [[TYPE]] (definition) <span style="color:#888888;">defines a variable type or file record that can include any [[STRING]] or numerical types.</span>
+
+
+----
+
+
+<div id = "U">U</div>
+* [[UBOUND]] (function) <span style="color:#888888;">returns the upper-most index number of a designated [[arrays|array]].</span>
+* [[UCASE$]] (function) <span style="color:#888888;">returns an uppercase representation of a specified [[STRING]].</span>
+* [[UEVENT]] (statement) '''<span style="color:#888888;">Not implemented in QB64.</span>'''
+* [[UNLOCK]] (statement) <span style="color:#888888;">unlocks a designated file or portions of it.</span>
+* [[UNTIL]] (condition) <span style="color:#888888;">evaluates a [[DO...LOOP]] condition until it is True.</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+----
+
+
+<div id = "V">V</div>
+* [[VAL]] (function) <span style="color:#888888;">returns the numerical value of a [[STRING|string]] number.</span>
+* [[VARPTR]] (function) <span style="color:#888888;">returns the [[segment]] pointer address in memory.</span>
+* [[VARPTR$]] (function) <span style="color:#888888;">returns the string value of a numerical value in memory.</span>
+* [[VARSEG]] (function) <span style="color:#888888;">returns the [[segment]] address of a value in memory.</span>
+* [[VIEW]] (graphics statement) <span style="color:#888888;">sets up a graphic view port area of the [[SCREEN|screen]].</span>
+* [[VIEW PRINT]] (statement) <span style="color:#888888;">sets up a text viewport area of the [[SCREEN|screen]].</span>
+
+
+----
+
+
+<div id = "W">W</div>
+* [[WAIT]] (statement) <span style="color:#888888;">waits until a vertical retrace is started or a [[SCREEN|screen]] draw ends.</span>
+* [[WEND]] (statement) <span style="color:#888888;">the bottom end of a [[WHILE...WEND]] loop.</span>
+* [[WHILE]] (condition) <span style="color:#888888;">evaluates a [[DO...LOOP]] or [[WHILE...WEND]] condition until it is False.</span>
+* [[WHILE...WEND]] (statement) <span style="color:#888888;">sets a recursive procedure loop that can only be exited using the [[WHILE]] conditional argument.</span>
+* [[WIDTH]] (statement) <span style="color:#888888;">sets the text column and row sizes in several [[SCREEN]] modes.</span>
+* [[WINDOW]] (statement) <span style="color:#888888;">maps a window size different from the program's window size.</span>
+* [[WRITE]] (screen I/O statement) <span style="color:#888888;">prints variable values to the screen with commas separating each value.</span>
+* [[WRITE (file statement)]] <span style="color:#888888;">writes data to a file with each variable value separated by commas.</span>
+
+
+----
+
+
+<div id = "X">X</div>
+
+* [[XOR]] (logic operator) <span style="color:#888888;">is used to compare two numerical values bitwise.</span>
+
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+
+<center>([[Keyword Reference - Alphabetical#Original QBasic keywords:|Go to Top of Original QB keywords]])</center>
+
+
+<div id = "glA">_glA</div>
+==OpenGL specific keywords:==
+<center>'''All QB64 OpenGL keywords must use the underscore _gl prefix with the alphabetically listed function names.'''</center>
+<center>Use [[$NOPREFIX]] to enable these to be used without the leading underscore.</center>
+
+* Important: See [[_GL|SUB _GL]]
+
+
+----
+
+* [[_glAccum]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glAlphaFunc]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glAreTexturesResident]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glArrayElement]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+
+----
+<div id = "glB">_glB</div>
+* [[_glBegin]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glBindTexture]] (statement) <span style="color:#888888;">OpenGL command binds a named texture to a texturing target</span>
+* [[_glBitmap]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glBlendFunc]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glC">_glC</div>
+* [[_glCallList]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glCallLists]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glClear]] (statement) <span style="color:#888888;">OpenGL command clears buffers to preset values</span>
+* [[_glClearAccum]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glClearColor]] (statement) <span style="color:#888888;">OpenGL command specifies clear values for the color buffers</span>
+* [[_glClearDepth]] (statement) <span style="color:#888888;">OpenGL command specifies the depth value used when the depth buffer is cleared. Initial value is 1.</span>
+* [[_glClearIndex]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glClearStencil]] (statement) <span style="color:#888888;">OpenGL command specifies the index used when the stencil buffer is cleared. Initial value is 0.</span>
+* [[_glClipPlane]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3b]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3bv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+* [[_glColor3s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3ub]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3ubv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3ui]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3uiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3us]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor3usv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4b]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4bv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4ub]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4ubv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4ui]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4uiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4us]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColor4usv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColorMask]] (statement) <span style="color:#888888;">OpenGL command enables and disables writing of frame buffer color components</span>
+* [[_glColorMaterial]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glColorPointer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glCopyPixels]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glCopyTexImage1D]] (statement) <span style="color:#888888;">OpenGL command copies pixels into a 1D texture image</span>
+* [[_glCopyTexImage2D]] (statement) <span style="color:#888888;">OpenGL command copies pixels into a 2D texture image</span>
+* [[_glCopyTexSubImage1D]] (statement) <span style="color:#888888;">OpenGL command copies a one-dimensional texture subimage</span>
+* [[_glCopyTexSubImage2D]] (statement) <span style="color:#888888;">OpenGL command copiess a two-dimensional texture subimage</span>
+* [[_glCullFace]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glD">_glD</div>
+* [[_glDeleteLists]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glDeleteTextures]] (statement) <span style="color:#888888;">OpenGL command deletes named textures</span>
+* [[_glDepthFunc]] (statement) <span style="color:#888888;">OpenGL command specifies the value used for depth buffer comparisons</span>
+* [[_glDepthMask]] (statement) <span style="color:#888888;">OpenGL command enables or disables writing into the depth buffer</span>
+* [[_glDepthRange]] (statement) <span style="color:#888888;">OpenGL command specifies mapping of near clipping plane to window coordinates. Initial value 0.</span>
+* [[_glDisable]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glDisableClientState]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glDrawArrays]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glDrawBuffer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glDrawElements]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glDrawPixels]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+
+----
+<div id = "glE">_glE</div>
+* [[_glEdgeFlag]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEdgeFlagPointer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEdgeFlagv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEnable]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEnableClientState]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEnd]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEndList]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalCoord1d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalCoord1dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalCoord1f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalCoord1fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalCoord2d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalCoord2dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalCoord2f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalCoord2fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalMesh1]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalMesh2]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalPoint1]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glEvalPoint2]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glF">_glF</div>
+* [[_glFeedbackBuffer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glFinish]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glFlush]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glFogf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glFogfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glFogi]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glFogiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glFrontFace]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glFrustum]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glG">_glG</div>
+* [[_glGenLists]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGenTextures]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetBooleanv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetClipPlane]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetDoublev]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetError]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetFloatv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetIntegerv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetLightfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetLightiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetMapdv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetMapfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetMapiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetMaterialfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetMaterialiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetPixelMapfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetPixelMapuiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetPixelMapusv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetPointerv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetPolygonStipple]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetString]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexEnvfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexEnviv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexGendv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexGenfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexGeniv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexImage]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexLevelParameterfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexLevelParameteriv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexParameterfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glGetTexParameteriv]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glH">_glH</div>
+* [[_glHint]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+
+----
+<div id = "glI">_glI</div>
+* [[_glIndexMask]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexPointer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexd]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexdv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexi]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexs]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexsv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexub]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIndexubv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glInitNames]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glInterleavedArrays]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIsEnabled]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIsList]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glIsTexture]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glL">_glL</div>
+* [[_glLightModelf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLightModelfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLightModeli]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLightModeliv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLightf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLightfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLighti]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLightiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLineStipple]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLineWidth]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glListBase]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLoadIdentity]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLoadMatrixd]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLoadMatrixf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLoadName]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glLogicOp]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glM">_glM</div>
+* [[_glMap1d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMap1f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMap2d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMap2f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMapGrid1d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMapGrid1f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMapGrid2d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMapGrid2f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMaterialf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMaterialfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMateriali]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMaterialiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMatrixMode]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMultMatrixd]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glMultMatrixf]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+
+----
+<div id = "glN">_glN</div>
+* [[_glNewList]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3b]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3bv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormal3sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glNormalPointer]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glO">_glO</div>
+* [[_glOrtho]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+
+----
+<div id = "glP">_glP</div>
+* [[_glPassThrough]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPixelMapfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPixelMapuiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPixelMapusv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPixelStoref]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPixelStorei]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPixelTransferf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPixelTransferi]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPixelZoom]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPointSize]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPolygonMode]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPolygonOffset]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPolygonStipple]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPopAttrib]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPopClientAttrib]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPopMatrix]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPopName]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPrioritizeTextures]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPushAttrib]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPushClientAttrib]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPushMatrix]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glPushName]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glR">_glR</div>
+* [[_glRasterPos2d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos2dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos2f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos2fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos2i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos2iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos2s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos2sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos3d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos3dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos3f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos3fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos3i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos3iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos3s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos3sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos4d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos4dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+* [[_glRasterPos4f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos4fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos4i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos4iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos4s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRasterPos4sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glReadBuffer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glReadPixels]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRectd]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRectdv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRectf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRectfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRecti]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRectiv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRects]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRectsv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRenderMode]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRotated]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glRotatef]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glS">_glS</div>
+* [[_glScaled]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glScalef]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glScissor]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glSelectBuffer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glShadeModel]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glStencilFunc]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glStencilMask]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glStencilOp]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+
+----
+<div id = "glT">_glT</div>
+* [[_glTexCoord1d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord1dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord1f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord1fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord1i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord1iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord1s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord1sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord2d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord2dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord2f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord2fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord2i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord2iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord2s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord2sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord3d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord3dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord3f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord3fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord3i]] (statement) <span style="color:#888888;">OpenGL command</span>
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+* [[_glTexCoord3iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord3s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord3sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord4d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord4dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord4f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord4fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord4i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord4iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord4s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoord4sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexCoordPointer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexEnvf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexEnvfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexEnvi]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexEnviv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexGend]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexGendv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexGenf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexGenfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexGeni]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexGeniv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexImage1D]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexImage2D]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexParameterf]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexParameterfv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexParameteri]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexParameteriv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexSubImage1D]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTexSubImage2D]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTranslated]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glTranslatef]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+----
+<div id = "glV">_glV</div>
+* [[_glVertex2d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex2dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex2f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex2fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex2i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex2iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex2s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex2sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex3d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex3dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex3f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex3fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex3i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex3iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex3s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex3sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex4d]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex4dv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex4f]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex4fv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex4i]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex4iv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex4s]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertex4sv]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glVertexPointer]] (statement) <span style="color:#888888;">OpenGL command</span>
+* [[_glViewport]] (statement) <span style="color:#888888;">OpenGL command</span>
+
+
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+
+<div id = "symbols"></div>
+
+==Symbols:==
+<center>'''QB64 and QB Symbols:'''</center>
+
+<center>''[Note: All symbols below can also be used inside of literal quoted strings except for quotation marks.]''</center>
+
+
+:'''Print, Input or File Formatting'''
+* [[Semicolon|; Semicolon]] after a [[PRINT]] stops invisible cursor at end of printed value. Can prevent screen rolling. A [[Semicolon]] after the [[INPUT]] prompt text will display a question mark after the text. 
+* [[Comma|, Comma]] after a [[PRINT]] tabs invisible cursor past end of printed value. After the [[INPUT]] prompt text a [[comma]] displays no [[Question mark]].
+* [[Quotation mark|" Quotation mark]] delimits the ends of a literal [[STRING]] value in a [[PRINT]], [[INPUT]] or [[LINE INPUT]] statement. 
+* [[Question mark|? Question mark]] is a shortcut substitute for the [[PRINT]] keyword. Will change to PRINT when cursor leaves the code line.
+
+
+:'''Program Code Markers'''
+* [[Apostrophe|' Apostrophe]] ignores a line of code or program comment and MUST be used before a [[Metacommand]]. Same as using [[REM]].
+* [[Comma|, Comma]] is used to separate [[DATA]], [[SUB]] or [[FUNCTION]] parameter variables. 
+* [[Colon|: Colon]]s can be used to separate two procedure statements on one code line.
+* [[Dollar_Sign|$ Dollar sign]] prefix denotes a QBasic [[Metacommand]].
+* [[Parenthesis|( ) Parenthesis]] enclose a math or conditional procedure order, [[SUB]] or [[FUNCTION]] parameters or to pass by value.
+* [[+|+ Plus]] [[concatenation]] operator MUST be used to combine literal string values in a variable definition.
+* [[Quotation mark|" Quotation mark]] designates the ends of a literal [[STRING]] value. Use [[CHR$]](34) to insert quotes in a text [[STRING]].
+* [[Underscore|_ Underscore]] can be used to continue a line of code to the next program line in '''QB64'''.
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+:'''Variable Name Type Suffixes'''
+* [[STRING|$ STRING]] text character type: 1 byte
+* [[SINGLE|! SINGLE]] floating decimal point numerical type (4 bytes)
+* [[DOUBLE|# DOUBLE]] floating decimal point numerical type (8 bytes)
+* [[_FLOAT|## _FLOAT]] '''QB64''' decimal point numerical type (32 bytes)
+* [[_UNSIGNED|~ _UNSIGNED]] '''QB64''' [[INTEGER|whole]] positive numerical type when it precedes the 6 numerical suffixes below:
+* [[INTEGER|% INTEGER]] [[INTEGER|whole]] numerical type (2 bytes)
+* [[LONG|& LONG]] [[INTEGER|whole]] numerical type (4 bytes}
+* [[_INTEGER64|&& _INTEGER64]] '''QB64''' [[INTEGER|whole]] numerical type (8 bytes) 
+* [[_BIT|` _BIT]] '''QB64''' [[INTEGER|whole]] numerical type (1 bit) (Key below tilde (~) or [[CHR$]](96))
+* [[_BYTE|%% _BYTE]] '''QB64''' [[INTEGER|whole]] numerical type (1 byte)
+* [[_OFFSET|%& _OFFSET]] '''QB64''' [[INTEGER|whole]] numerical pointer address type (any byte size required)
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+:'''Numerical Base Prefixes'''
+* [[&B|&B Binary]]           Base 2:    Digits 0 or 1 ['''QB64''']
+* [[&O|&O Octal]]            Base 8:    Digits 0 to 7
+* [[&H|&H Hexadecimal]] Base 16: Digits 0 to F
+
+
+:'''[[Mathematical Operations]]'''
+*[[+|+ Addition]] operator or sign
+*[[-|- Subtraction]] operator or sign
+*[[*|* Multiplication]] operator
+*[[/|/ Division]] (floating decimal point) operator
+*[[\|\ Integer division]] operator
+*[[^|^ Exponential]] operator
+*[[MOD|MOD Integer Remainder division]] operator
+
+
+:'''[[Relational Operations]]'''
+* [[Equal|=]] Equal to condition
+* [[Not_Equal|<>]] Not equal condition
+* [[Greater_Than|>]] Greater than condition
+* [[Less_Than|<]] Less than condition
+* [[Greater_Than_Or_Equal|>=]] Greater than or equal to condition
+* [[Less_Than_Or_Equal|<=]] Less than or equal to condition
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
+
+==References:==
+<div id = "references"></div>
+
+<center>'''WIKI Pages'''
+
+[[Keyword Reference - Alphabetical#QB64 specific keywords:|Go to QB64 specific keywords]]
+
+[[Keyword Reference - Alphabetical#Original QBasic keywords:|Go to Top of Original QB keywords]]
+
+[[Keyword Reference - By usage|Go to keywords by Usage]]
+
+[[Main_Page#Appendix:|Main Page with Appendix and Tutorials]]  
+
+
+'''Got a question about something?''' 
+
+[[QB64 FAQ|Visit the QB64 FAQ]]
+
+[http://qb64phoenix.com Visit the QB64 Main Site]
+
+[http://qb64phoenix.com/forum/index.php Visit QB64 Community Forum]
+
+
+'''Links to other QBasic Sites:'''
+
+[http://qbasicstation.com/index.php?c=p_member Member programs at QBasic Station]
+
+[http://www.network54.com/Index/10167 QBasic Forum at Network 54]
+
+[http://www.petesqbsite.com/forum/ Pete's QBasic Forum]
+
+[http://www.petesqbsite.com/downloads/downloads.shtml Pete's QBasic Downloads]</center>
+
+
+<p style="text-align: center">([[#toc|Return to Table of Contents]])</p>

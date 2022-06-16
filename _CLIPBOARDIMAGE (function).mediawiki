@@ -1,0 +1,64 @@
+
+The [[_CLIPBOARDIMAGE (function)|_CLIPBOARDIMAGE]] function pastes an image from the clipboard into a new 32-bit image in memory.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''newImageHandle&'' = [[_CLIPBOARDIMAGE (function)|_CLIPBOARDIMAGE]]
+
+
+== Description ==
+* When the paste operation is successful, ''newImageHandle&'' will be < -1. Handle values of -1 or 0 indicate that there wasn't an image in the clipboard or that the format wasn't accepted.
+* Use [[_FREEIMAGE]] to free the memory used by ''newImageHandle&'' when it's no longer needed by your program.
+* [[Keywords_currently_not_supported_by_QB64#Keywords_Not_Supported_in_Linux_or_MAC_OSX_versions|Not available in Linux or macOS]].
+
+
+==Availability==
+* '''Build 20170906/64''' onward.
+
+
+== Examples ==
+''Example:'' Monitoring the clipboard for new images copied from other programs:
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">SCREEN _NEWIMAGE(800, 600, 32)
+DO
+    CLS
+    COLOR _RGB32(177, 177, 177)
+    PRINT "Monitoring clipboard..."
+    IF img& < -1 THEN _FREEIMAGE img&
+    img& = _CLIPBOARDIMAGE
+    IF img& < -1 THEN
+        PRINT "Image found:"
+        COLOR _RGB32(255, 255, 255)
+        PRINT "Width :"; _WIDTH (function)(img&)
+        PRINT "Height:"; _HEIGHT(img&)
+        w = _WIDTH (function) / 2 - _WIDTH (function)(img&) / 2
+        IF w < 0 THEN w = 0
+        _PUTIMAGE (w, CSRLIN * _FONTHEIGHT), img&
+    ELSE
+        PRINT "No image found."
+    END IF
+    _DISPLAY
+    _LIMIT 10
+LOOP
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Fellippe Heitor</span></center>
+
+
+== See also ==
+* [[_CLIPBOARDIMAGE]] <span style="color:#888888;">(statement - used to copy an image to the clipboard)</span>
+* [[_CLIPBOARD$]], [[_CLIPBOARD$ (statement)]] <span style="color:#888888;">(used to copy/paste text)</span>
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
