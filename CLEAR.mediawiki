@@ -1,0 +1,51 @@
+The [[CLEAR]] statement clears all variable and array element values in a program.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[CLEAR]] [, ''ignored&'' , ''ignored&'']
+
+
+== Description ==
+* All parameters are optional and ignored by '''QB64'''.
+* Normally used to clear all program variable and [[Arrays|array]] values where numerical values become zero and string values become empty ("").
+* It does not clear [[CONST|constant]] values.
+* Closes all opened files.
+* [[$DYNAMIC]] or [[REDIM]] arrays will need to be [[REDIM|redimensioned]] or an [[ERROR Codes|error]] will occur when referenced because they are removed.
+
+
+== Examples ==
+''Example:'' Using CLEAR to clear array elements from [[STATIC|static]] arrays or arrays created using [[DIM]].
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+CLS
+DIM array(10)   'create a $STATIC array
+array(5) = 23
+
+PRINT array(5)
+
+CLEAR
+
+PRINT array(5) '' ''
+</pre>
+|}
+:''Note:'' If you change DIM to REDIM a "Subscript out of range" error will occur because a [[$DYNAMIC]] array is removed by CLEAR.
+
+
+== See also ==
+* [[ERASE]]
+* [[REDIM]], [[_PRESERVE]]
+* [[Arrays]], [[&B|_BIT arrays]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

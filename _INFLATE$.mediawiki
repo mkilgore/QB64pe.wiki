@@ -1,0 +1,64 @@
+
+The [[_INFLATE$]] function decompresses a [[STRING|string]] compressed by the [[_DEFLATE$]] function.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''result$'' = [[_INFLATE$]](''stringToDecompress$[, originalSize&]'')
+
+
+== Description ==
+* ''result$'' will contain the original version of ''stringToDecompress$''.
+* Optional parameter ''originalSize&'' can be used if the original size of the uncompressed data is known beforehand, which makes the decompression routine run more efficiently.
+** If unspecified, decompression still works as expected, but may use more steps and need to allocate more memory internally.
+
+
+==Availability==
+* '''Version 1.4 and up'''.
+
+
+== Examples ==
+''Example 1:'' Compressing a long string of text.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+a$ = "The quick brown fox jumps over the lazy dog. "
+PRINT "Original string (a$): "; a$
+FOR i = 1 TO 15
+    a$ = a$ + a$
+NEXT
+ 
+PRINT "After concatenating it into itself several times, LEN(a$) ="; LEN(a$)
+ 
+b$ = _DEFLATE$(a$)
+PRINT "After using _DEFLATE$ to compress it, LEN ="; LEN(b$)
+PRINT USING "(compressed size is #.###% of the original)"; ((LEN(b$) * 100) / LEN(a$))
+c$ = _INFLATE$(b$)
+PRINT "After using _INFLATE$ to decompress it, LEN ="; LEN(c$)
+ </pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
+Original string (a$): The quick brown fox jumps over the lazy dog
+After concatenating it into itself several times, LEN(a$) = 1474560
+After using _DEFLATE$ to compress it, LEN = 4335
+(compressed size is 0.295% of the original)
+After using _INFLATE$ to decompress it, LEN = 1474560
+</pre>
+|}
+
+== See also ==
+* [[_DEFLATE$]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

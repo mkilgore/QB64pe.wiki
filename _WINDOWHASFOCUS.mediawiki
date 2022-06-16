@@ -1,0 +1,55 @@
+
+The [[_WINDOWHASFOCUS]] function returns true (-1) if the current program's window has focus. Windows-only.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''hasFocus%%'' = [[_WINDOWHASFOCUS]]
+
+
+== Description ==
+* The function returns true (-1) if the current program is the topmost window on the user's desktop and has focus. If the current program is running behind another window, the function returns false (0).
+* [[Keywords_currently_not_supported_by_QB64#Keywords_Not_Supported_in_Linux_or_MAC_OSX_versions|Not available in macOS]].
+
+
+==Availability==
+* '''Build 20170924/68'''.
+
+
+== Examples ==
+''Example:'' Detecting if the current program has focus. Windows and Linux-only.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+DO
+    IF _WINDOWHASFOCUS THEN
+        COLOR 15, 6
+        CLS
+        PRINT "*** Hi there! ***"
+    ELSE
+        COLOR 0, 7
+        CLS
+        PRINT "(ain't nobody looking...)"
+    END IF
+    _DISPLAY
+    _LIMIT 30
+LOOP
+</pre>
+|}
+: ''Explanation:'' The program will display ''"*** Hi There! ***"'' while the window is the topmost and is being manipulated by the user. If another window, the taskbar or the desktop are clicked, the program window loses focus and the message ''"(ain't nobody looking...)"'' is displayed.
+
+
+== See also ==
+* [[_SCREENEXISTS]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

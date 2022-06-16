@@ -1,0 +1,115 @@
+
+
+The [[_MOUSEPIPEOPEN]] function creates a pipe handle value for a mouse when using a virtual keyboard.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: vkMousePipe = [[_MOUSEPIPEOPEN]]
+
+
+== Description ==
+* The pipe handle value can be used optionally with [[_MOUSEINPUT]], [[_MOUSEX]], [[_MOUSEY]], and [[_MOUSEBUTTON]] when required.
+
+
+== Examples ==
+''Snippet:'' The following snippet isn't runnable/compilable, but it showcases the use of the [[_MOUSEPIPEOPEN]] function.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+    mDown = 0
+    mUp = 0
+    mEvent = 0
+
+IF...THEN VkMousePipe = 0 THEN	
+	VkMousePipe = _MOUSEPIPEOPEN 'create new pipe
+END IF
+
+        DO...LOOP WHILE _MOUSEINPUT(VkMousePipe)
+            mb = _MOUSEBUTTON(1, VkMousePipe)
+
+            mx = _MOUSEX(VkMousePipe)
+            my = _MOUSEY(VkMousePipe)
+
+            IF...THEN _PIXELSIZE = 0 THEN 'screen 0 adjustment
+                mx = mx * 8 - 4
+                my = my * 16 - 8
+            END IF
+            IF...THEN mb = -1 AND (boolean) omb = 0 THEN mDown = -1: mEvent = 1: EXIT DO
+
+	    if VkMousePipeCapture=0 then
+                _MOUSEINPUTPIPE VkMousePipe
+	    end if
+
+            IF...THEN mb = 0 AND (boolean) omb = -1 THEN
+		VkMousePipeCapture=0
+		mUp = -1
+		mEvent = 1
+		EXIT DO
+	    end if
+
+        LOOP
+        omb = mb
+
+
+    rootId = VkByRole("ROOT")
+    editMode = VK(rootId).locked
+
+    IF...THEN mDown THEN	
+        mDownX = mx
+        mDownY = my
+        i2 = 0
+
+        FOR...NEXT internal = 1 TO 0 STEP -1
+            FOR...NEXT i = VkLast TO 1 STEP -1
+                IF...THEN VK(i).active THEN
+                    IF...THEN VK(i).internal = internal THEN
+                        x = VK(i).x * VkUnitSize
+                        y = VK(i).y * VkUnitSize
+                        w = VK(i).w
+                        h = VK(i).h
+                        x1 = INT(x)
+                        x2 = INT(x + VkUnitSize * w) - 1
+                        y1 = sy - 1 - INT(y)
+                        y2 = sy - 1 - INT(y + VkUnitSize * h) + 1
+                        IF...THEN mx >= x1 AND (boolean) mx <= x2 AND (boolean) my >= y2 AND (boolean) my <= y1 THEN
+                            i2 = i
+                            EXIT FOR...NEXT
+                        END IF
+                    END IF
+                END IF
+            NEXT
+            IF...THEN i2 THEN EXIT FOR...NEXT
+        NEXT
+        IF...THEN i2 THEN
+            VkI = i2
+            VKoldX = VK(i2).x
+            VKoldY = VK(i2).y
+            VKdragging = 0
+            VKstart = TIMER (statement)(0.001)
+            'VK(i2).held = -1
+            VkKeyDown i2
+	    VkMousePipeCapture=1
+        END IF
+        IF VkMousePipeCapture = 0 THEN _MOUSEINPUTPIPE VkMousePipe
+    END I
+
+</pre>
+|}
+: When using the [[$VIRTUALKEYBOARD|virtual keyboard]], the keyboard captures mouse input appropriately whilst selectively letting presses originating on non-key areas of the screen filter through to the default mouse queue.
+
+
+== See also ==
+* [[$VIRTUALKEYBOARD]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

@@ -1,0 +1,43 @@
+'''REM''' or an apostrophe is used for programmer remarks, comments or to stop the execution of program code.
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:: REM program comment or ignore code
+
+
+== Description ==
+* Comments cannot be read by QBasic correctly and may cause syntax and other errors without REM!
+* Instead of REM you can use the [[REM]] symbol which can be put anywhere.
+* Code can also be commented out for program testing purposes.
+* QBasic Metacommands such as [[$DYNAMIC]] and [[$INCLUDE]] require the use of REM or the apostrophe.  
+
+
+''Example:'' Avoiding an END IF error.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+REM This is a remark...
+' This is also a remark...
+IF...THEN a = 0 THEN REM (REM follows syntax rules)
+IF...THEN a = 0 THEN '(apostrophe doesn't follow syntax rules, so use END IF after this)
+END IF '' ''
+</pre>
+|}
+
+
+== See also == 
+* [[Apostrophe]]
+* [[$DYNAMIC]], [[$STATIC]], [[$INCLUDE]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

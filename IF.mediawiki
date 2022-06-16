@@ -1,0 +1,259 @@
+[[IF...THEN]] statements make boolean (true or false) evaluations to automate program decision making.
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+===Single-line===
+: [[IF]] ''conditionStatement'' [[THEN]] ''{code}'' [[ELSE]] ''{alternativeCode}''
+: [[IF]] ''conditionStatement'' [[GOTO]] ''lineLabel''
+
+
+===Block===
+: [[IF]] ''conditionStatement'' [[THEN]]
+:: ''{code}''
+:: ⋮
+: [[ELSEIF]] ''conditionStatement2'' [[THEN]]
+:: ''{code}''
+:: ⋮
+: [[ELSE]]
+:: ''{code}''
+:: ⋮
+: [[END IF]]
+
+
+== Description ==
+* The ''conditionStatement'' evaluation by [[IF]] must be true (-1) or a '''non-zero numerical value''' for the [[THEN]] ''{code}'' to be executed.
+* Multiple conditional evaluations can be made using inclusive [[AND (boolean)|AND]] or alternative [[OR (boolean)|OR]] conditional expressions.
+* [[THEN]] is not required when [[GOTO]] is used to send program flow to a line number or label.
+* [[IF]] statements can also have alternative evaluations using [[ELSEIF]] and [[ELSE]] conditions. 
+* When the [[IF]] statement and/or code to be run is more than code line, an [[END IF]] statement must be used.
+* With multiple code lines to run, end the IF statement with THEN and place all of the code on lines below that line.
+* Multiple code line block statements require that the [[IF...THEN]], [[ELSEIF]], [[ELSE]] and [[END IF]] be on separate lines.
+* '''The IDE may return an error of ''[[NEXT]] without [[FOR]]'' or ''[[LOOP]] without [[DO...LOOP|DO]]'' when [[END IF]] does not end a statement block.'''
+* The '''QB64''' IDE will indicate an error in the IF statement line until END IF closes the statement block.
+* Use [[colon]]s to execute multiple statements in a single-line IF statement.
+* An '''[[underscore]]''' can be used anywhere after the code on a single-line to continue it to the next line in '''QB64'''.
+* '''NOTE:''' [[STRING]] values can only be evaluated in an IF statement if a value is compared to a literal or [[CHR$]] string value. '''QB64 may not compile literal IF string statements or indicate an IDE coding error.''' Use [[LEN]] or [[ASC]] to compare strings numerically.
+
+
+
+<center><b>Relational Operators:</b></center>
+<table align="center" border="1">
+<tr>
+<th>Symbol
+</th>
+<th>Condition
+</th>
+<th>Example Usage
+</th></tr>
+<tr>
+<td align="center">&lt;</td>
+<td>&#160;Less than</td>
+<td>&#160;IF a &lt; b THEN
+</td></tr>
+<tr>
+<td align="center">&gt;</td>
+<td>&#160;Greater than</td>
+<td>&#160;IF a &gt; b THEN
+</td></tr>
+<tr>
+<td align="center">=</td>
+<td>&#160;Equal</td>
+<td>&#160;IF a = b THEN
+</td></tr>
+<tr>
+<td align="center">&lt;=</td>
+<td>&#160;Less than or equal</td>
+<td>&#160;IF a &lt;= b THEN
+</td></tr>
+<tr>
+<td align="center">&gt;=</td>
+<td>&#160;Greater than or equal</td>
+<td>&#160;IF a &gt;= b THEN
+</td></tr>
+<tr>
+<td align="center">&lt;&gt;</td>
+<td>&#160;[[NOT]] equal</td>
+<td>&#160;IF a &lt;&gt; b THEN
+</td></tr></table>
+
+
+<center> When evaluating a number value, no IF value > 0 operation is necessary for values not 0. Use: IF value THEN </center>
+
+
+<center>'''Boolean Conditional Operators:'''</center>
+
+
+:::::* [[AND (boolean)]] can be used to add extra conditions to a boolean statement evaluation.
+:::::* [[OR (boolean)]] can be used to add alternate conditions to a boolean statement evaluation.
+:::::* Parenthesis are allowed inside of boolean statements to clarify an evaluation.
+
+
+<center>'''Mathematical Logical operators:'''</center>
+<center>* Truth table of the 6 BASIC Logical Operators:</center>
+
+
+{| border="0" cellpadding="0" cellspacing="0" width="100%"
+|-
+| align="center" | The results of the bitwise logical operations, where '''A''' and '''B''' are operands, and '''true''' or '''false''' indicate whether a bit is set or not set:
+{| class="wikitable" width="100%"
+|-
+! colspan="2" | Operands
+! colspan="6" | Logical operations
+|-
+! align="center" | A
+! align="center" | B
+! align="center" | [[NOT]] B
+! align="center" | A [[AND]] B
+! align="center" | A [[OR]] B
+! align="center" | A [[XOR]] B
+! align="center" | A [[EQV]] B
+! align="center" | A [[IMP]] B
+|-
+! align="center" | true
+! align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+|-
+! align="center" | true
+! align="center" | false
+| align="center" | true
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | false
+|-
+! align="center" | false
+! align="center" | true
+| align="center" | false
+| align="center" | false
+| align="center" | true
+| align="center" | true
+| align="center" | false
+| align="center" | true
+|-
+! align="center" | false
+! align="center" | false
+| align="center" | true
+| align="center" | false
+| align="center" | false
+| align="center" | false
+| align="center" | true
+| align="center" | true
+|}
+|-
+| align="center" | [[Relational Operations]] return '''negative one''' (-1, all bits set) and '''zero''' (0, no bits set) for '''true''' and '''false''', respectively.<br>This allows relational tests to be inverted and combined using the bitwise logical operations.
+|}
+
+<center>* '''Note that Basic returns -1 for True and 0 for False.'''</center>
+
+
+== Examples ==
+''Example 1:'' In a one line IF statement, only [[REM]] can be used to comment out the action without an [[END IF]] error:
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+INPUT "Enter a number over or under 100: ", x
+IF...THEN x > 100 THEN PRINT x 
+IF...THEN x > 100 THEN REM PRINT x '' '
+</pre>
+|}
+
+
+''Example 2:'' IF statement blocks require that the IF THEN and END IF statements be separate from the code executed.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+INPUT "Enter a number over or under 100: ", x
+IF...THEN x > 100 THEN
+  y = 200
+  PRINT y
+  PRINT x
+END IF '' ''
+</pre>
+|}
+
+
+''Example 3:'' True or False evaluation of a numerical value executes only when the value is not 0. '''Cannot evaluate [[STRING]] values.'''
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+INPUT "Enter a number or just hit Enter: ", x
+IF...THEN x THEN PRINT x '' ''
+</pre>
+|}
+:Example will only print if a numerical value is True (positive or negative). (Equivalent to: IF x > 0 OR x < 0 THEN evaluation)
+
+
+''Example 4:'' Multiple evaluations using parenthesis to determine the order.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+INPUT "Enter a number over or under 100 or 50: ", value
+IF...THEN (value% > 100 AND (boolean) value% < 200) OR (boolean) value% = 50 THEN PRINT "OK" '' ''
+</pre>
+|}
+
+
+''Example 5:'' Using multiple IF options in a one line statement.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+INPUT "Enter a number over or under 200: ", x
+IF...THEN x > 200 THEN PRINT "High" [[ELSEIF|<span style="color:#87cefa;">ELSEIF</span>]] x < 0 THEN PRINT "Low" [[ELSE|<span style="color:#87cefa;">ELSE</span>]] PRINT "OK"
+'' ''
+</pre>
+|}
+
+
+''Example 6:'' [[STRING]] values can be compared using greater than, less than, not equal to or equal to operators only.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+PRINT "Press a letter key: ";
+Key$ = INPUT$(1)
+PRINT Key$ 
+IF Key$ >= CHR$(65) AND Key$ <= CHR$(90) THEN PRINT "A to Z"
+</pre>
+|}
+: ''Explanation:'' Long [[STRING]] expression values are compared by their cumulative [[ASCII]] code values.
+
+
+<center>'''QBasic decimal point value comparison errors'''</center>
+* Floating decimal point numerical values may not be compared as exactly the same value. QB64 will compare them the same.
+:''Example:'' QBasic would print ''unequal'' in the IF comparison code below even though it is exactly the same value printed.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+x# = 5 / 10
+y# = 6 / 10
+z# = x# + y#
+PRINT x#, y#, z#
+IF...THEN x# + y# = z# THEN PRINT "equal" ELSE PRINT "unequal" '' ''
+</pre>
+|}
+: Note: QB64 will make the calculation correctly and print ''equal''. Change older program code that relies on the error accordingly.
+
+
+== See also ==
+* [[ELSEIF]], [[ELSE]]
+* [[AND (boolean)]], [[OR (boolean)]] 
+* [[NOT]], [[GOTO]]
+* [[SELECT CASE]]
+* [[Boolean]] <span style="color:#888888;">(numerical comparisons return a true or false value)</span>
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

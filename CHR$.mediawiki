@@ -1,0 +1,114 @@
+The [[CHR$]] function returns the character associated with a certain [[ASCII|character code]] as a [[STRING]].
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''result$'' = [[CHR$]](''code%'')
+
+
+== Description ==
+* Valid ASCII ''code%'' numbers range from 0 to 255.
+* The character code of a character can be found using [[ASC]].
+* Some control codes below 32 will not [[PRINT]] or will move the screen cursor, unless [[_CONTROLCHR|_CONTROLCHR OFF]] is used.
+
+
+== Examples ==
+''Example 1:'' Outputs the characters of several character codes:
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">PRINT CHR$(65); CHR$(65 + 32)
+PRINT CHR$(66); CHR$(66 + 32)
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">Aa
+Bb
+</pre>
+|}
+:Explanation: 65 is the ASCII code for "A" and 65 + 32 is the ASCII code for "a". 66 is the ASCII code for "B" and 66 + 32 is the ASCII code for "b"
+
+
+''Example 2:'' To cut down on typing CHR$(???) all day, define often used characters as variables such as Q$ = CHR$(34) as shown.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+
+DIM Q AS STRING * 1   'define as one byte string(get rid of $ type suffix too)
+Q = CHR$(34)          'Q will now represent the elusive quotation mark in a string
+
+PRINT "This text uses "; Q; "quotation marks"; Q; " that could have caused a syntax error!"
+
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
+This text uses "quotation marks" that could have caused a syntax error!
+</pre>
+|}
+
+
+''Example 3:'' Using [[ASC]] and [[CHR$]] to ''encrypt'' a text file size up to 32K bytes
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">OPEN FileName$ FOR INPUT (file mode) AS #1 ' FileName to be encrypted
+IF...THEN LOF(1) <= 32000 THEN Text$ = INPUT$(LOF(1), 1) ' get Text as one string
+CLOSE #1
+Send$ = "" ' clear value
+FOR...NEXT i = 1 TO LEN(Text$)
+    Letter$ = MID$(Text$, i, 1) ' get each character in the text
+    Code = ASC(Letter$)
+    IF...THEN (Code > 64 AND (boolean) Code < 91) OR (boolean) (Code > 96 AND (boolean) Code < 123) THEN
+        Letter$ = CHR$(Code + 130) ' change letter's ASCII character by 130
+    END IF
+    Send$ = Send$ + Letter$ ' reassemble string with just letters encrypted
+NEXT i
+OPEN FileName$ FOR OUTPUT AS #1 ' erase FileName to be encrypted
+PRINT (file statement) #1, Send$   ' Text as one string
+CLOSE #1
+</pre>
+|}
+:''Warning: The routine above will change an original text file to be unreadable. Use a second file name to preserve the original file.''
+
+
+''Example 4:'' '''Decrypting''' the above encrypted text file (32K byte file size limit). 
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">OPEN FileName$ FOR INPUT (file mode) AS #1       ' FileName to be decrypted
+    Text$ = INPUT$(LOF(1), 1)         ' open Text as one string
+CLOSE #1
+Send$ = ""
+FOR...NEXT i = 1 TO LEN(Text$)
+    Letter$ = MID$(Text$, i, 1)
+    Code = ASC(Letter$)
+    IF...THEN (Code > 194 AND (boolean) Code < 221) OR (boolean) (Code > 226 AND (boolean) Code < 253) THEN
+        Letter$ = CHR$(Code - 130)  ' change back to a Letter character
+    END IF
+    Send$ = Send$ + Letter$ ' reassemble string as normal letters
+    NEXT i
+OPEN FileName$ FOR OUTPUT AS #1 ' Erase file for decrypted text
+    PRINT (file statement) #1, Send$ ' place Text as one string
+CLOSE #1 '' ''
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Ted Weissgerber</span></center>
+:''Explanation:'' Examples 3 and 4 encrypt and decrypt a file up to 32 thousand bytes. [[INPUT$]] can only get strings less than 32767 characters. The upper and lower case letter characters are the only ones altered, but the encryption and decryption rely on the fact that most text files do not use the code characters above 193. You could alter any character from ASCII 32 to 125 without problems using the 130 adder. No [[ASCII]] code above 255 is allowed. Don't alter the codes below code 32 as they are control characters. Specifically, characters 13 and 10 (CrLf) may be used for line returns in text files.
+
+
+== See also ==
+* [[ASC]], [[ASC (statement)]]
+* [[INKEY$]]
+* [[ASCII|ASCII character codes]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

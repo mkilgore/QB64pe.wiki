@@ -1,0 +1,303 @@
+This screen mode selector shows a list of common video modes found on desktop and laptops graphics cards, and some square modes. It has full mouse support. It also has the ability to filter video modes for a specific aspect ratio.
+
+Some of you might have seen this in my previous graphics program. I'm now releasing it as a library.
+
+It's a two-part library that can be plugged into any program (using [[$INCLUDE]]). It's two-part because it contains definitions at the start of the program, and subroutines. Originally, [[$INCLUDE]] was made for compiled libraries, so there's no default support to include QuickBASIC code inside them, which is just what I've done. Therefore you need two '''text''' files included at different locations in a graphics program.
+
+
+
+''Example BAS Code:'' SelectResolution.BAS Demo example should be compiled by QB64 only.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+
+DEFINT A-Z
+
+'$INCLUDE: 'selectResolution.bi'
+
+
+PRINT "This is screen mode 0. Select another screen mode after pressing a key."
+PRINT "Press any key..."
+i$ = INPUT (file mode)$(1)
+
+selectResolution 4, width, height
+IF width = 0 THEN
+    PRINT
+    PRINT "ESC pressed. Exiting."
+    END
+END IF
+
+SCREEN (statement) _NEWIMAGE(width, height, 32) ' '
+PRINT "This is your selected screen"
+PRINT "mode. Press any key to select"
+PRINT "another mode. To demonstrate"
+PRINT "that it keeps your screen mode"
+PRINT "in case you cancel, press ESC"
+PRINT "when selecting a mode."
+i$ = INPUT (file mode)$(1)
+
+selectResolution 4, width, height
+IF width = 0 THEN
+    PRINT
+    PRINT "ESC pressed. Exiting."
+    END
+END IF
+
+SCREEN (statement) _NEWIMAGE(width, height, 32)
+PRINT "This is your selected screen mode."
+PRINT "Press any key to end."
+i$ = INPUT (file mode)$(1)
+
+
+'$INCLUDE: 'selectResolution.bm'
+
+</pre>
+|}
+
+<center>[[$INCLUDE]] the .bi file on top of your program and the .bm file at the bottom, after your own SUBs.</center>
+
+
+
+'''To create the BI and BM files, copy them to Notepad and Save as ''ALL FILES'' with appropriate filename extensions!'''
+
+''SelectResolution.bi Code:''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext">
+
+'#########################################################################################
+'# Resolution selector v1.2 (include at top of program code)
+'# By Zom-B
+'#########################################################################################
+
+videoaspect:
+[[DATA|<span style="color:blue;">DATA</span>]] "all aspect",15
+[[DATA|<span style="color:blue;">DATA</span>]] "4:3",11
+[[DATA|<span style="color:blue;">DATA</span>]] "16:10",10
+[[DATA|<span style="color:blue;">DATA</span>]] "16:9",14
+[[DATA|<span style="color:blue;">DATA</span>]] "5:4",13
+[[DATA|<span style="color:blue;">DATA</span>]] "3:2",12
+[[DATA|<span style="color:blue;">DATA</span>]] "5:3",9
+[[DATA|<span style="color:blue;">DATA</span>]] "1:1",7
+[[DATA|<span style="color:blue;">DATA</span>]] "other",8
+[[DATA|<span style="color:blue;">DATA</span>]] ,
+
+videomodes:
+[[DATA|<span style="color:blue;">DATA</span>]] 256,256,7
+[[DATA|<span style="color:blue;">DATA</span>]] 320,240,1
+[[DATA|<span style="color:blue;">DATA</span>]] 400,300,1
+[[DATA|<span style="color:blue;">DATA</span>]] 512,384,1
+[[DATA|<span style="color:blue;">DATA</span>]] 512,512,7
+[[DATA|<span style="color:blue;">DATA</span>]] 640,480,1
+[[DATA|<span style="color:blue;">DATA</span>]] 720,540,1
+[[DATA|<span style="color:blue;">DATA</span>]] 768,576,1
+[[DATA|<span style="color:blue;">DATA</span>]] 800,480,2
+[[DATA|<span style="color:blue;">DATA</span>]] 800,600,1
+[[DATA|<span style="color:blue;">DATA</span>]] 854,480,3
+[[DATA|<span style="color:blue;">DATA</span>]] 1024,600,8
+[[DATA|<span style="color:blue;">DATA</span>]] 1024,640,2
+[[DATA|<span style="color:blue;">DATA</span>]] 1024,768,1
+[[DATA|<span style="color:blue;">DATA</span>]] 1024,1024,7
+[[DATA|<span style="color:blue;">DATA</span>]] 1152,768,5
+[[DATA|<span style="color:blue;">DATA</span>]] 1152,864,1
+[[DATA|<span style="color:blue;">DATA</span>]] 1280,720,3
+[[DATA|<span style="color:blue;">DATA</span>]] 1280,768,6
+[[DATA|<span style="color:blue;">DATA</span>]] 1280,800,2
+[[DATA|<span style="color:blue;">DATA</span>]] 1280,854,5
+[[DATA|<span style="color:blue;">DATA</span>]] 1280,960,1
+[[DATA|<span style="color:blue;">DATA</span>]] 1280,1024,4
+[[DATA|<span style="color:blue;">DATA</span>]] 1366,768,3
+[[DATA|<span style="color:blue;">DATA</span>]] 1400,1050,1
+[[DATA|<span style="color:blue;">DATA</span>]] 1440,900,2
+[[DATA|<span style="color:blue;">DATA</span>]] 1440,960,5
+[[DATA|<span style="color:blue;">DATA</span>]] 1600,900,3
+[[DATA|<span style="color:blue;">DATA</span>]] 1600,1200,1
+[[DATA|<span style="color:blue;">DATA</span>]] 1680,1050,2
+[[DATA|<span style="color:blue;">DATA</span>]] 1920,1080,3
+[[DATA|<span style="color:blue;">DATA</span>]] 1920,1200,2
+[[DATA|<span style="color:blue;">DATA</span>]] 2048,1152,3
+[[DATA|<span style="color:blue;">DATA</span>]] 2048,1536,1
+[[DATA|<span style="color:blue;">DATA</span>]] 2048,2048,7
+[[DATA|<span style="color:blue;">DATA</span>]] ,,
+
+</pre>
+|}
+
+
+<center>The [[$INCLUDE]] of the function should be after your main program! </center>
+<center>Otherwise you would get the error "Statement cannot be placed between SUB/FUNCTIONs"</center>
+
+''SelectResolution.bm Code:''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext">
+'####################################################################################################################
+'# Resolution selector v1.3 (routines)
+'# By Zom-B
+'# 'Start in any mode' feature by codeguy.
+'####################################################################################################################
+
+[[SUB|<span style="color:blue;">SUB</span>]] selectResolution (row%, width%, height%)
+    backupScreen& = [[_COPYIMAGE|<span style="color:blue;">_COPYIMAGE</span>]]
+    [[SCREEN (statement)|<span style="color:blue;">SCREEN</span>]] 0
+
+    ' Start neatly.
+    [[COLOR|<span style="color:blue;">COLOR</span>]] 7
+
+    yOffset% = row% - 1
+
+    '[[READ|<span style="color:blue;">READ</span>]] the [[DATA|<span style="color:blue;">DATA</span>]] from the include file, while storing it in local arrays.
+    [[DIM|<span style="color:blue;">DIM</span>]] aspectName$(0 to 9), aspectCol%(0 to 9)
+    [[RESTORE|<span style="color:blue;">RESTORE</span>]] videoaspect
+    [[FOR|<span style="color:blue;">FOR</span>]] y% = 0 [[TO|<span style="color:blue;">TO</span>]] 10
+        [[READ|<span style="color:blue;">READ</span>]] aspectName$(y%), aspectCol%(y%)
+        [[IF|<span style="color:blue;">IF</span>]] aspectCol%(y%) = 0 [[THEN|<span style="color:blue;">THEN</span>]] numAspect% = y% - 1: [[EXIT|<span style="color:blue;">EXIT</span>]] [[FOR|<span style="color:blue;">FOR</span>]]
+    [[NEXT|<span style="color:blue;">NEXT</span>]]
+
+    [[DIM|<span style="color:blue;">DIM</span>]] vidX%(1 to 100), vidY%(1 to 100), vidA%(1 to 100)
+    [[RESTORE|<span style="color:blue;">RESTORE</span>]] videomodes
+    [[FOR|<span style="color:blue;">FOR</span>]] y% = 1 [[TO|<span style="color:blue;">TO</span>]] 100
+        [[READ|<span style="color:blue;">READ</span>]] vidX%(y%), vidY%(y%), vidA%(y%)
+        [[IF|<span style="color:blue;">IF</span>]] vidX%(y%) <= 0 [[THEN|<span style="color:blue;">THEN</span>]] numModes% = y% - 1: [[EXIT|<span style="color:blue;">EXIT</span>]] [[FOR|<span style="color:blue;">FOR</span>]]
+    [[NEXT|<span style="color:blue;">NEXT</span>]]
+
+    ' If not called from [[SCREEN (statement)|<span style="color:blue;">SCREEN</span>]] 0, set the number of screen rows to maximum.
+    ' Otherwise, the height of the old screen is re-used.
+    [[IF|<span style="color:blue;">IF</span>]] [[_PIXELSIZE|<span style="color:blue;">_PIXELSIZE</span>]](backupScreen&) [[THEN|<span style="color:blue;">THEN</span>]] [[WIDTH|<span style="color:blue;">WIDTH</span>]] , numModes% + row%: [[_FONT|<span style="color:blue;">_FONT </span>]]16
+
+    ' Clip the number of modes to the height of the screen.
+    [[IF|<span style="color:blue;">IF</span>]] numModes% > [[_HEIGHT|<span style="color:blue;">_HEIGHT</span>]] - yOffset% - 1 [[THEN|<span style="color:blue;">THEN</span>]] numModes% = [[_HEIGHT|<span style="color:blue;">_HEIGHT</span>]] - yOffset% - 1
+
+    ' Select the text mode's segment for later [[SCREEN (statement)|<span style="color:blue;">SCREEN</span>]] 0 [[POKE|<span style="color:blue;">POKE</span>]]ing.
+    [[DEF SEG|<span style="color:blue;">DEF SEG</span>]] = [[&H|<span style="color:blue;">&H</span>]]B800
+
+    [[LOCATE|<span style="color:blue;">LOCATE</span>]] yOffset% + 1, 1
+    [[PRINT|<span style="color:blue;">PRINT</span>]] "Select video mode:"; [[TAB|<span style="color:blue;">TAB</span>]](61); "Click"
+
+    ' Print the down-pointing triangle (which isn't a [[PRINT|<span style="color:blue;">PRINT</span>]]able character! (try it))
+    [[POKE|<span style="color:blue;">POKE</span>]] (yOffset% * 80 + 66) * 2, 31
+
+    'Initialize some things before entering the loop.
+    selectedAspect% = 0 ' The selected aspect ratio item
+    lastY% = 0 ' The screen Y coordinate of the previously highlighted item
+    reprint% = -1 ' Used to signal that a reprint of the screen is needed
+    lastButton% = 0 ' memory variable to detect a 'depress' of the mouse button
+    [[DO|<span style="color:blue;">DO</span>]]
+        ' Cancel on ESC.
+        [[IF|<span style="color:blue;">IF</span>]] [[INKEY$|<span style="color:blue;">INKEY$</span>]] = [[CHR$|<span style="color:blue;">CHR$</span>]](27) [[THEN|<span style="color:blue;">THEN</span>]]
+            width% = 0
+            height% = 0
+            [[EXIT DO|<span style="color:blue;">EXIT DO</span>]]
+        [[END IF|<span style="color:blue;">END IF</span>]]
+
+        ' Don't reprint every iteration, only when something changed.
+        [[IF|<span style="color:blue;">IF</span>]] reprint% [[THEN|<span style="color:blue;">THEN</span>]]
+            reprint% = 0
+
+            [[FOR|<span style="color:blue;">FOR</span>]] x% = 1 [[TO|<span style="color:blue;">TO</span>]] numModes%
+                [[LOCATE|<span style="color:blue;">LOCATE</span>]] yOffset% + x% + 1, 1
+
+                ' Print the video mode number in gray.
+                [[COLOR|<span style="color:blue;">COLOR</span>]] 7, 0
+                [[PRINT USING|<span style="color:blue;">PRINT USING</span>]] "##:"; x%;
+
+                ' Print the video mode data in it's assigned aspect ratio color (if no aspect ratio is selected),
+                ' otherwise, make matching video modes white and others dark gray.
+                [[IF|<span style="color:blue;">IF</span>]] selectedAspect% = 0 [[THEN|<span style="color:blue;">THEN</span>]]
+                    [[COLOR|<span style="color:blue;">COLOR</span>]] aspectCol%(vidA%(x%))
+                [[ELSEIF|<span style="color:blue;">ELSEIF</span>]] selectedAspect% = vidA%(x%) [[THEN|<span style="color:blue;">THEN</span>]]
+                    [[COLOR|<span style="color:blue;">COLOR</span>]] 15
+                [[ELSE|<span style="color:blue;">ELSE</span>]]
+                    [[COLOR|<span style="color:blue;">COLOR</span>]] 8
+                [[END IF|<span style="color:blue;">END IF</span>]]
+                [[PRINT|<span style="color:blue;">PRINT</span>]] [[STR$|<span style="color:blue;">STR$</span>]](vidX%(x%)); ","; vidY%(x%);
+            [[NEXT|<span style="color:blue;">NEXT</span>]]
+
+            [[FOR|<span style="color:blue;">FOR</span>]] x% = 0 [[TO|<span style="color:blue;">TO</span>]] numAspect%
+                ' Print the aspect ratios. The selected one (if any) with dark cyan background.
+                [[IF|<span style="color:blue;">IF</span>]] x% > 0 [[AND (boolean)|<span style="color:blue;">AND</span>]] selectedAspect% = x% [[THEN|<span style="color:blue;">THEN</span>]]
+                    [[COLOR|<span style="color:blue;">COLOR</span>]] aspectCol%(x%), 3
+                [[ELSE|<span style="color:blue;">ELSE</span>]]
+                    [[COLOR|<span style="color:blue;">COLOR</span>]] aspectCol%(x%), 0
+                [[END IF|<span style="color:blue;">END IF</span>]]
+                [[LOCATE|<span style="color:blue;">LOCATE</span>]] yOffset% + x% + 2, 64
+                [[PRINT|<span style="color:blue;">PRINT</span>]] "<"; aspectName$(x%); ">"
+            [[NEXT|<span style="color:blue;">NEXT</span>]]
+        [[END IF|<span style="color:blue;">END IF</span>]]
+
+        [[IF|<span style="color:blue;">IF</span>]] [[_MOUSEINPUT|<span style="color:blue;">_MOUSEINPUT</span>]] [[THEN|<span style="color:blue;">THEN</span>]]
+            [[IF|<span style="color:blue;">IF</span>]] lastY% > 0 [[THEN|<span style="color:blue;">THEN</span>]]
+                ' Un-highlight any selected item by reverting the color of the entire screen row (while leaving text intact).
+                [[FOR|<span style="color:blue;">FOR</span>]] x% = 0 [[TO|<span style="color:blue;">TO</span>]] 159 [[STEP|<span style="color:blue;">STEP</span>]] 2
+                    [[POKE|<span style="color:blue;">POKE</span>]] lastY% + x%, [[PEEK|<span style="color:blue;">PEEK</span>]](lastY% + x%) [[AND (boolean)|<span style="color:blue;">AND</span>]] [[&H|<span style="color:blue;">&H</span>]]EF
+                [[NEXT|<span style="color:blue;">NEXT</span>]]
+            [[END IF|<span style="color:blue;">END IF</span>]]
+
+            x% = [[_MOUSEX|<span style="color:blue;">_MOUSEX</span>]]
+            y% = [[_MOUSEY|<span style="color:blue;">_MOUSEY</span>]] - yOffset% - 1
+
+            ' Check if we should highlight a video mode or aspect ratio.
+            [[IF|<span style="color:blue;">IF</span>]] x% <= 60 [[THEN|<span style="color:blue;">THEN</span>]]
+                [[IF|<span style="color:blue;">IF</span>]] y% > 0 [[AND (boolean)|<span style="color:blue;">AND</span>]] y% <= numModes% [[THEN|<span style="color:blue;">THEN</span>]]
+                    ' Exit if the highlighted video mode has been 'clicked' (ie. when the mouse button is depressed).
+                    [[IF|<span style="color:blue;">IF</span>]] [[_MOUSEBUTTON|<span style="color:blue;">_MOUSEBUTTON</span>]](1) = 0 [[AND (boolean)|<span style="color:blue;">AND</span>]] lastButton% [[THEN|<span style="color:blue;">THEN</span>]]
+                        width% = vidX%(y%)
+                        height% = vidY%(y%)
+                        [[EXIT DO|<span style="color:blue;">EXIT DO</span>]]
+                    [[END IF|<span style="color:blue;">END IF</span>]]
+
+                    ' Highlight selected video mode by changing the color of the entire item (while leaving text intact).
+                    y% = (yOffset% + y%) * 160 + 1
+                    [[FOR|<span style="color:blue;">FOR</span>]] x% = 0 [[TO|<span style="color:blue;">TO</span>]] 119 [[STEP|<span style="color:blue;">STEP</span>]] 2
+                        [[POKE|<span style="color:blue;">POKE</span>]] y% + x%, [[PEEK|<span style="color:blue;">PEEK</span>]](y% + x%) [[OR|<span style="color:blue;">OR</span>]] [[&H|<span style="color:blue;">&H</span>]]10
+                    [[NEXT|<span style="color:blue;">NEXT</span>]]
+                [[ELSE|<span style="color:blue;">ELSE</span>]]
+                    y% = 0
+                [[END IF|<span style="color:blue;">END IF</span>]]
+            [[ELSE|<span style="color:blue;">ELSE</span>]]
+                [[IF|<span style="color:blue;">IF</span>]] y% > 0 [[AND (boolean)|<span style="color:blue;">AND</span>]] y% - 1 <= numAspect% [[THEN|<span style="color:blue;">THEN</span>]]
+                    [[IF|<span style="color:blue;">IF</span>]] [[_MOUSEBUTTON|<span style="color:blue;">_MOUSEBUTTON</span>]](1) [[THEN|<span style="color:blue;">THEN</span>]]
+                        selectedAspect% = y% - 1
+                        reprint% = -1
+                    [[END IF|<span style="color:blue;">END IF</span>]]
+
+                    ' Highlight selected aspect ratio by changing the color of the entire item (while leaving text intact).
+                    y% = (yOffset% + y%) * 160 + 1
+                    [[FOR|<span style="color:blue;">FOR</span>]] x% = 120 [[TO|<span style="color:blue;">TO</span>]] 159 [[STEP|<span style="color:blue;">STEP</span>]] 2
+                        [[POKE|<span style="color:blue;">POKE</span>]] y% + x%, [[PEEK|<span style="color:blue;">PEEK</span>]](y% + x%) [[OR|<span style="color:blue;">OR</span>]] [[&H|<span style="color:blue;">&H</span>]]10
+                    [[NEXT|<span style="color:blue;">NEXT</span>]]
+                [[ELSE|<span style="color:blue;">ELSE</span>]]
+                    y% = 0
+                [[END IF|<span style="color:blue;">END IF</span>]]
+            [[END IF|<span style="color:blue;">END IF</span>]]
+            lastY% = y%
+            lastButton% = [[_MOUSEBUTTON|<span style="color:blue;">_MOUSEBUTTON</span>]](1)
+        [[END IF|<span style="color:blue;">END IF</span>]]
+    [[LOOP|<span style="color:blue;">LOOP</span>]]
+
+    ' Exit neatly.
+    [[SCREEN (statement)|<span style="color:blue;">SCREEN</span>]] backupScreen&
+[[END SUB|<span style="color:blue;">END SUB</span>]]
+
+</pre>
+|}
+
+
+
+''See also:''
+
+[[$INCLUDE]] ([[Metacommand]])
+
+[[PEEK]], [[POKE]]
+
+[[SCREEN (statement)]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

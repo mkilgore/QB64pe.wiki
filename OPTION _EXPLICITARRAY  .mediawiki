@@ -1,0 +1,52 @@
+  
+[[OPTION _EXPLICITARRAY]] instructs the compiler to require arrays be declared with [[DIM]], [[REDIM]] or equivalent.
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[OPTION _EXPLICITARRAY]]
+
+
+== Description ==
+* Normally statements like <span style="border: 2px solid #87cefa; border-radius: 4px; padding: 4px; font-family: Courier New, monospace, Courier; font-size: 16px; white-space: nowrap; background: #082080; color: #c8c8c8;">x(2) = 3</span> will implicitly create an array x(). [[OPTION _EXPLICITARRAY]] requires a preceding declaration for the array, helping to catch mistyped array and function names.
+* Unlike [[OPTION _EXPLICIT]], simple variables can still be used without a declaration. Example: <span style="border: 2px solid #87cefa; border-radius: 4px; padding: 4px; font-family: Courier New, monospace, Courier; font-size: 16px; white-space: nowrap; background: #082080; color: #c8c8c8;">i = 1</span>
+
+=== Errors ===
+* If used, [[OPTION _EXPLICITARRAY]] must be the very first statement in your program. No other statements can precede it (except for [[$NOPREFIX]] or comment lines started with an [[Apostrophe|apostrophe]] or [[REM]]).
+* Do not use [[OPTION _EXPLICITARRAY]] in [[$INCLUDE]]d modules.
+
+
+== Examples ==
+''Example:'' Avoiding simple typos with [[OPTION _EXPLICITARRAY]] results shown in the QB64 IDE Status area.
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">OPTION _EXPLICITARRAY
+x = 1 'This is fine, it's not an array so not affected
+
+DIM z(5)
+z(2) = 3 'All good here, we've explicitly DIMmed our array
+
+y(2) = 3 'This now generates an error
+</pre>
+|}
+
+''QB64 IDE Status will show:''
+'''Array 'y' (SINGLE) not defined on line 7'''
+
+
+== See also ==
+* [[OPTION _EXPLICIT]]
+* [[DIM]], [[REDIM]]
+* [[SHARED]]
+* [[STATIC]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
