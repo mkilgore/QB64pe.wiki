@@ -1,0 +1,204 @@
+:'''HTTP/1.1''' protocol downloads can be done using a '''GET''' request using the following format without HTTP:// in the url:
+{{TextStart}}CRLF$ = CHR$(13) + CHR$(10)
+Request$ = "GET " + File_Path + " HTTP/1.1" + CRLF$ + "Host:" + Web_Address + CRLF$ + CRLF$
+{{TextEnd}}
+: Two carriage returns end the request to the [[_OPENCLIENT|client]] URL. The header that is returned from the site also ends with two carriage returns when there are no errors. The header will also include the requested file's byte size after "content-length:" as below:
+{{TextStart}}HTTP/1.1 200 OK
+Server: dbws
+Date: Tue, 25 Oct 2011 04:41:03 GMT
+Content-Type: text/plain; charset=ascii
+Connection: keep-alive
+{{text|content-length: 4087|blue}}
+x-robots-tag: noindex,nofollow
+accept-ranges: bytes
+etag: 365n
+pragma: public
+cache-control: max-age=0 '' ''
+{{TextEnd}}
+: Each row of text response sent is ended with a carriage return with the end of header having two. After that comes the file data.
+: It is recommended that data be loaded immediately by using a [[GET (TCP/IP statement)|GET]] loop so that connections are not dropped during a [[_DELAY|delay]].
+
+
+: '''A "raw" Download function that downloads an image directly off of a web page using the image name on that page.'''
+{{CodeStart}}
+'' ''
+{{Cl|IF...THEN|IF}} Download("www.qb64.net/qb64.png", "qb64logo.png", 10) {{Cl|THEN}} ' timelimit = 10 seconds
+ {{Cl|SCREEN}} {{Cl|_LOADIMAGE}}("qb64logo.png",32)
+{{Cl|ELSE}}: {{Cl|PRINT}} "Couldn't download QB64 logo."
+{{Cl|END IF}}
+{{Cl|SLEEP}}
+{{Cl|SYSTEM}}
+' ---------- program end -----------
+
+{{Cl|FUNCTION}} Download (url$, file$, timelimit) ' returns -1 if successful, 0 if not
+url2$ = url$
+x = {{Cl|INSTR}}(url2$, "/")
+{{Cl|IF...THEN|IF}} x {{Cl|THEN}} url2$ = {{Cl|LEFT$}}(url$, x - 1)
+client = {{Cl|_OPENCLIENT}}("TCP/IP:80:" + url2$)
+{{Cl|IF...THEN|IF}} client = 0 {{Cl|THEN}} {{Cl|EXIT FUNCTION}}
+e$ = {{Cl|CHR$}}(13) + {{Cl|CHR$}}(10) ' end of line characters
+url3$ = {{Cl|RIGHT$}}(url$, {{Cl|LEN}}(url$) - x + 1)
+x$ = "GET " + url3$ + " HTTP/1.1" + e$
+x$ = x$ + "Host: " + url2$ + e$ + e$
+{{Cl|PUT (TCP/IP statement)|PUT}} #client, , x$
+t! = {{Cl|TIMER}} ' start time
+{{Cl|DO}}
+    {{Cl|_DELAY}} 0.05 ' 50ms delay (20 checks per second)
+    {{Cl|GET (TCP/IP statement)|GET}} #client, , a2$
+    a$ = a$ + a2$
+    i = {{Cl|INSTR}}(a$, "Content-Length:")
+    {{Cl|IF...THEN|IF}} i {{Cl|THEN}}
+      i2 = {{Cl|INSTR}}(i, a$, e$)
+      {{Cl|IF...THEN|IF}} i2 {{Cl|THEN}}
+      l = {{Cl|VAL}}({{Cl|MID$}}(a$, i + 15, i2 - i -14))
+      i3 = {{Cl|INSTR}}(i2, a$, e$ + e$)
+        {{Cl|IF...THEN|IF}} i3 {{Cl|THEN}}
+          i3 = i3 + 4 'move i3 to start of data
+          {{Cl|IF...THEN|IF}} ({{Cl|LEN}}(a$) - i3 + 1) = l {{Cl|THEN}}
+            {{Cl|CLOSE}} client ' CLOSE CLIENT
+            d$ = {{Cl|MID$}}(a$, i3, l)
+            fh = {{Cl|FREEFILE}}
+            {{Cl|OPEN}} file$ {{Cl|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} #fh: {{Cl|CLOSE}} #fh 'Warning! Clears data from existing file
+            {{Cl|OPEN}} file$ {{Cl|FOR}} {{Cl|BINARY}} {{Cl|AS}} #fh
+            {{Cl|PUT}} #fh, , d$
+            {{Cl|CLOSE}} #fh
+            Download = -1 'indicates download was successfull
+            {{Cl|EXIT FUNCTION}}
+          {{Cl|END IF}} ' availabledata = l
+        {{Cl|END IF}} ' i3
+      {{Cl|END IF}} ' i2
+    {{Cl|END IF}} ' i
+{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|TIMER}} > t! + timelimit ' (in seconds)
+{{Cl|CLOSE}} client
+{{Cl|END FUNCTION}} '' ''
+{{CodeEnd}} 
+{{small|Code by Galleon}}
+
+
+: '''Downloading a [[BINARY]] image file from a download link using [[GET|GET #]] which requires the "content-length" in header.'''
+{{CodeStart}} '' ''
+{{Cl|DEFINT}} A-Z
+
+CR$ = {{Cl|CHR$}}(13) + {{Cl|CHR$}}(10) 'crlf carriage return line feed characters
+' Change this to the file's public link
+<nowiki>DownFile$ = "http://a5.sphotos.ak.fbcdn.net/hphotos-ak-snc7/293944_10150358253659788_151813304787_8043392_486717139_n.jpg?dl=1"</nowiki>
+
+' Get base URL
+BaseURL$ = DownFile$
+{{Cl|IF...THEN|IF}} {{Cl|INSTR}}(BaseURL$, "http://") {{Cl|THEN}} BaseURL$ = {{Cl|RIGHT$}}(BaseURL$, {{Cl|LEN}}(BaseURL$) - 7) 'trim http://
+Path$ = {{Cl|MID$}}(BaseURL$, {{Cl|INSTR}}(BaseURL$, "/")) 'path to file
+BaseURL$ = {{Cl|LEFT$}}(BaseURL$, {{Cl|INSTR}}(BaseURL$, "/") - 1) 'site URL
+
+
+' Connect to base URL
+{{Cl|PRINT}} "Connecting to "; BaseURL$; "...";
+Client& = {{Cl|_OPENCLIENT}}("TCP/IP:80:" + BaseURL$)
+{{Cl|IF...THEN|IF}} Client& = 0 {{Cl|THEN}} {{Cl|PRINT}} "Failed to connect...": {{Cl|END}}
+{{Cl|PRINT}} "Done."
+
+' Send download request
+{{Cl|PRINT}} "Sending download request...";
+Request$ = "GET " + Path$ + " HTTP/1.1" + CR$ + "Host:" + BaseURL$ + CR$ + CR$
+{{Cl|PUT}} #Client&, , Request$
+{{Cl|PRINT}} "Done."
+
+' Download the header
+{{Cl|PRINT}} "Getting HTML header...";
+Dat$ = ""
+DO
+   {{Cl|_LIMIT}} 20
+   {{Cl|GET}} #Client&, , gDat$
+   Dat$ = Dat$ + gDat$
+{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|INSTR}}(Dat$, CR$ + CR$) ' Loop until 2 CRLFs (end of HTML header) are found
+{{Cl|PRINT}} "Done."
+
+' Get file size
+FileSizePos = {{Cl|INSTR}}({{Cl|UCASE$}}(Dat$), "CONTENT-LENGTH: ") + 16
+FileSizeEnd = {{Cl|INSTR}}(FileSizePos, Dat$, CR$)
+FileSize& = {{Cl|VAL}}({{Cl|MID$}}(Dat$, FileSizePos, (FileSizeEnd - FileSizePos) + 1))
+
+{{Cl|PRINT}} "File size:"; FileSize&
+{{Cl|PRINT}} "Downloading file...";
+
+' Trim off HTML header
+EndHeaderPos = {{Cl|INSTR}}(Dat$, CR$ + CR$) + 4
+Dat$ = {{Cl|RIGHT$}}(Dat$, ({{Cl|LEN}}(Dat$) - EndHeaderPos) + 1)
+
+' Get the file name tucked at the end of the URL if necessary
+{{Cl|FOR...NEXT|FOR}} S = {{Cl|LEN}}(DownFile$) {{Cl|TO}} 1 {{Cl|STEP}} -1
+   {{Cl|IF...THEN|IF}} {{Cl|MID$}}(DownFile$, S, 1) = "/" {{Cl|THEN}}
+      OutFile$ = {{Cl|RIGHT$}}(DownFile$, ({{Cl|LEN}}(DownFile$) - S))
+      {{Cl|EXIT}} {{Cl|FOR...NEXT|FOR}}
+   {{Cl|END IF}}
+{{Cl|NEXT}} S
+' Remove some kind of tag at the end of the file name in some URLs
+{{Cl|IF...THEN|IF}} {{Cl|INSTR}}(OutFile$, "?") {{Cl|THEN}} OutFile$ = {{Cl|LEFT$}}(OutFile$, {{Cl|INSTR}}(OutFile$, "?") - 1)
+
+' Download the rest of the data
+{{Cl|OPEN}} OutFile$ {{Cl|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} #1: {{Cl|CLOSE}} #1 'Warning! Clears data from an existing file
+{{Cl|OPEN}} OutFile$ {{Cl|FOR}} {{Cl|BINARY}} {{Cl|AS}} #1 'write data to binary image file
+DO
+   {{Cl|_LIMIT}} 20
+   {{Cl|PUT}} #1, , Dat$
+   {{Cl|GET}} #Client&, , Dat$
+{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|LOF}}(1) >= FileSize&
+{{Cl|CLOSE}} #1, #Client&
+{{Cl|PRINT}} "Done!" '' ''
+{{CodeEnd}}
+{{small|Adapted from code by Jobert14}}
+: '''Note:''' Some download links require that a '''tag''' be added after the file name. Remove that tag if it will be used as the file name.
+
+
+: '''Downloading a sequencial text file from a Drop Box download link using HTTP GET and the  [[GET (TCP/IP statement)|TCP/IP GET]] statement.'''
+{{CodeStart}} '' ''
+CrLf$ = {{Cl|CHR$}}(13) + {{Cl|CHR$}}(10) ' carriage return + line feed ASCII characters
+
+Host = {{Cl|_OPENHOST}}("TCP/IP:319")
+{{Cl|IF...THEN|IF}} Host {{Cl|THEN}}
+  {{Cl|PRINT}} "> Server started succesfully."
+
+  '// Change this to the file's public link
+  IP_File$ = "dl.dropbox.com/u/8440706/QB64.INI" 'a Drop Box link
+  URL$ = {{Cl|LEFT$}}(IP_File$, {{Cl|INSTR}}(IP_File$, "/") - 1)
+  Path$ = {{Cl|MID$}}(IP_File$, {{Cl|INSTR}}(IP_File$, "/"))
+  Client& = {{Cl|_OPENCLIENT}}("TCP/IP:80:" + URL$)
+  {{Cl|IF...THEN|IF}} Client& {{Cl|THEN}}
+    Request$ = "GET " + Path$ + " HTTP/1.1" + CrLf$ + "Host:" + URL$ + CrLf$ + CrLf$
+    {{Cl|PUT}} #Client&, , Request$
+    DO: {{Cl|_LIMIT}} 20 '              load response header
+      {{Cl|GET}} #Client&, , Dat$
+      Header$ = Header$ + Dat$
+    {{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|INSTR}}(Header$, CrLf$ + CrLf$) ' Loop until 2 CRLFs (end of HTML header) are found
+    {{Cl|PRINT}} "Header Done."
+
+    ' Get file size from header
+    SizePos = {{Cl|INSTR}}({{Cl|UCASE$}}(Header$), "CONTENT-LENGTH:") + 16
+    SizeEnd = {{Cl|INSTR}}(SizePos, Header$, CrLf$)
+    FileSize& = {{Cl|VAL}}({{Cl|MID$}}(Header$, SizePos, (SizeEnd - SizePos) + 1))
+    {{Cl|PRINT}} "File size is"; FileSize&; "bytes"
+    EndPos = {{Cl|INSTR}}(Header$, CrLf$ + CrLf$) + 4
+    Response$ = {{Cl|MID$}}(Header$, EndPos) ' get data after header already downloaded
+
+    start = 1  '// Get file name from original URL path if necessary
+    {{Cl|DO...LOOP|DO}} '// Change this to destination local file name and path...
+      posit = {{Cl|INSTR}}(start, IP_File$, "/")
+      {{Cl|IF...THEN|IF}} posit {{Cl|THEN}} lastpos = posit: start = posit + 1
+    {{Cl|LOOP}} {{Cl|UNTIL}} posit = 0
+    File$ = {{Cl|MID$}}(IP_File$, lastpos + 1) 'beware of tag suffixes
+    {{Cl|OPEN}} File$ {{Cl|FOR...NEXT|FOR}} {{Cl|BINARY}} {{Cl|AS}} #1
+    DO: {{Cl|_LIMIT}} 20
+      {{Cl|PUT}} #1, , Response$
+      {{Cl|GET}} #Client&, , Response$
+    {{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|LOF}}(1) >= FileSize&
+    {{Cl|PRINT}} "File download completed!"
+    {{Cl|CLOSE}} #1
+  {{Cl|ELSE}}
+    {{Cl|PRINT}} "Failed to connect."
+  {{Cl|END IF}}
+{{Cl|ELSE}}
+  {{Cl|PRINT}} "Failed to create server connection..."
+{{Cl|END IF}} '' ''
+{{CodeEnd}}
+{{small|Code suggested by Matt Kilgore}}
+
+{{PageNavigation}}
