@@ -1,45 +1,53 @@
-QB64 has console window support using the following QB64 [[Metacommand]] or keyword:
+The [[$ASSERTS]] [[metacommand]] enables debug tests with the [[_ASSERT]] macro.
+
 
 {{PageSyntax}}
-::: [[$CONSOLE]]
-
-::: [[_CONSOLE]] [{ON|OFF}]
-
-
-* _CONSOLE OFF turns the console window off once a console has been established using the [[$CONSOLE]] [[Metacommand]].
-* _CONSOLE ON should only be used AFTER the console window has been turned OFF previously.
-* [[_DEST]] CONSOLE can be used to send screen output to the console window using QB64 commands such as [[PRINT]].
-* [[_SCREENHIDE]] or [[_SCREENSHOW]](after window is hidden) can be used to hide or display the main program window.
-* The [[$SCREENHIDE]] [[Metacommand]] can hide the main program window throughout a program when only the console is used.
-* The [[$SCREENSHOW]] [[Metacommand]] can be used to display the main program window in a section of code after being hidden.
-* When the program ends in the console window, a "Press Enter to continue" message will appear using QB64.
+: [[$ASSERTS]]
+: [[$ASSERTS]]''':CONSOLE'''
 
 
-<center>'''Copying console screen text'''</center>
-Console Window text can be copied by highlighting the text holding down the left mouse button. Once text is highlighted, right click the console window title bar to open the ''Edit >'' menu and click ''Copy''. ''Paste'' and ''Select All'' are also available in the menu.
+{{PageDescription}}
+* This metacommand does not require a comment or [[REM]] before it. There is no space between the metacommand name, the colon and the CONSOLE parameter.
+* If this metacommand is used in a program and any of the set [[_ASSERT]] checkpoints will fail, then the program will stop with an '''{{Text|_ASSERT failed|red}}''' error.
+* Detailed error messages passed to the [[_ASSERT]] statement will be displayed in the console window, but only if [[$ASSERTS|$ASSERTS:CONSOLE]] is used.
 
-''Example:'' Copying console window text is as simple as a right click on highlighted text areas. Another right click will close console.
-{{CodeStart}} '' ''
-{{Cl|$SCREENHIDE}}
-{{Cl|$CONSOLE}}
-{{Cl|_DEST}} {{Cl|_CONSOLE}}
+;Note: This metacommand is the main switch to enable debug tests during development. Later just remove this metacommand to compile the program without debugging code, all the [[_ASSERT]] statements may remain in the code for later debugging sessions, they are simply ignored without this metacommand.
 
-{{Cl|PRINT}}
-{{Cl|PRINT}} "Copy this text by highlighting and right clicking!" '' ''
+
+{{PageAvailability}}
+* '''QB64 1.4 and up''' (QB64 Team)
+* '''QBPE 0.5 and up''' (QB64 Phoenix Edition)
+
+
+{{PageExamples}}
+;Example:Adding test checks for parameter inputs in a function.
+{{CodeStart}}
+{{Cl|$ASSERTS}}:CONSOLE
+
+{{Cl|DO}}
+    a = {{Cl|INT}}({{Cl|RND}} * 10)
+    b$ = myFunc$(a)
+    {{Cl|PRINT}} a, , b$
+    {{Cl|_LIMIT}} 3
+{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|_KEYHIT}}
+
+{{Cl|FUNCTION}} myFunc$ (value {{Cl|AS}} {{Cl|SINGLE}})
+    {{Cl|_ASSERT}} value > 0, "Value cannot be zero"
+    {{Cl|_ASSERT}} value <= 10, "Value cannot exceed 10"
+
+    {{Cl|IF}} value > 1 {{Cl|THEN}} plural$ = "s"
+    myFunc$ = {{Cl|STRING$}}(value, "*") + {{Cl|STR$}}(value) + " star" + plural$ + " :-)"
+{{Cl|END}} {{Cl|FUNCTION}}
 {{CodeEnd}}
-: ''Note:'' You may have to right click the title bar and select ''Edit > Select All'' to start a copy. Then re-highlight text area desired and right click ''Edit > Copy'' or press the ''Enter'' key. Right click in the title bar area only, not in the program window area!
 
 
-: The copy procedure will also work in '''CMD.EXE''' console windows Run from the Start Menu or the '''Command Prompt''' shortcut. 
-
-<center>''Note:'' A second right click may Paste the clipboard text to the DOS command line instead of closing console.</center>
-
-
-''See also:''
-* [[$SCREENHIDE]], [[$SCREENSHOW]]
-* [[$CONSOLE]], [[_CONSOLE]], [[_DEST]]
-* [[C_Libraries#Console_Window|Console Library]]
-
+{{PageSeeAlso}}
+* [[_ASSERT]]
+* [[$CHECKING]]
+* [[Relational Operations]]
+* [[ERROR Codes]]
 
 
 {{PageNavigation}}
+
+[[Category:Final]]

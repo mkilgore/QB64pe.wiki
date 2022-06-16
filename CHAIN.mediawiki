@@ -1,71 +1,47 @@
-{{DISPLAYTITLE:_TITLE}}
-The [[_TITLE]] statement provides the program name in the title bar of the program window.
+[[CHAIN]] is used to change seamlessly from one module to another one in a program.
 
 
 {{PageSyntax}}
-: [[_TITLE]] {{Parameter|text$}}
+: [[CHAIN]] {{Parameter|moduleName$}}
+
+
+{{PageLegacySupport}}
+* The multi-modular technique goes back to when '''QBasic''' and '''QuickBASIC''' had module size constraints. In '''QB64''' the [[CHAIN]] statement has been implemented so that that older code can still be compiled, though it is advisable to use single modules for a single project (not counting [[$INCLUDE]] libraries), for ease of sharing and also because the module size constraints no longer exist.
 
 
 {{Parameters}}
-* {{Parameter|text$}} can be any literal or variable [[STRING]] or [[ASCII]] character value.
+* {{Parameter|moduleName$}} is a variable or a literal [[STRING]] value in quotation marks with the optional EXE or BAS file name extension.
 
 
 {{PageDescription}}
-* The title can be changed anywhere in a program procedure.
-* The title bar will say "Untitled" if a title is not set.
-* Change the title of the [[$CONSOLE]] windows created using [[_CONSOLETITLE]]
-* '''Note: A [[_DELAY|delay]] may be required before the title can be set.''' See [[_SCREENEXISTS]].
+* CHAIN requires that both the invoking and called modules are of either .BAS or .EXE file types.
+* In Windows, '''QB64''' will automatically compile a CHAIN referenced BAS file if there is no EXE file found.
+* CHAIN looks for a file extension that is the same as the invoking module's extension.
+* The module's filename extension is not required. To save editing at compile time just omit the extensions in the calls.
+* To pass data from one module to the other use [[COMMON SHARED]]. The COMMON list should match [[type]]s and names.
+* '''QB64 does not retain the [[SCREEN]] mode like QBasic did.''' 
+* Variable data can be passed in files instead of using [[COMMON SHARED]] values. '''QB64''' uses files to pass [[COMMON]] lists.
+* [[Keywords_currently_not_supported_by_QB64#Keywords_Not_Supported_in_Linux_or_MAC_OSX_versions|Not available in Linux or macOS]]'''.
+
+
+''QBasic/QuickBASIC:''
+* Compiled EXE files had to include BRUN45.EXE in QuickBASIC 4.5 when CHAIN was used with [[COMMON SHARED]].
 
 
 {{PageExamples}}
-''Example 1:'' How to create the window title bar.
+''Example:'' CHAIN looks for same file type extension as program module (BAS or EXE).
 {{CodeStart}} '' ''
-{{Cl|_TITLE}} "My New Program" '' ''
+ {{Cl|CHAIN}} "Level1" '' ''
 {{CodeEnd}}
 
-
-''Example 2:'' How to find the currently running program module name and current path using a Windows API Library.
-{{CodeStart}} '' ''
-{{Cl|_TITLE}} "My program"
-{{Cl|_DELAY}} 5             '5 second delay
-
-{{Cl|_TITLE}} {{Cl|MID$}}(TITLE$, 1, {{Cl|INSTR}}(TITLE$, ".") - 1)
-
-{{Cl|PRINT}} PATH$
+''Explanation:'' The file referred to is "Level1.BAS" if the program module using the call is a BAS file. If the program was compiled, it would look for "Level1.EXE".
 
 
-{{Cl|FUNCTION}} TITLE$ '=== SHOW CURRENT PROGRAM
-{{Cl|SHARED}} PATH$
-{{Cl|DECLARE LIBRARY}} 'Directory Information using KERNEL32 provided by Dav
-  {{Cl|FUNCTION}} GetModuleFileNameA ({{Cl|BYVAL}} Module {{Cl|AS}} {{Cl|LONG}}, FileName {{Cl|AS}} {{Cl|STRING}}, {{Cl|BYVAL}} nSize {{Cl|AS}} {{Cl|LONG}})
-{{Cl|DECLARE LIBRARY|END DECLARE}}
-
-FileName$ = {{Cl|SPACE$}}(256)
-Result = GetModuleFileNameA(0, FileName$, {{Cl|LEN}}(FileName$))
-{{Cl|IF...THEN|IF}} Result {{Cl|THEN}}
-  PATH$ = {{Cl|LEFT$}}(FileName$, Result)
-  start = 1
-  DO
-    posit = {{Cl|INSTR}}(start, PATH$, "\")
-    {{Cl|IF...THEN|IF}} posit {{Cl|THEN}} last = posit
-    start = posit + 1
-  {{Cl|LOOP}} {{Cl|UNTIL}} posit = 0
-  TITLE$ = {{Cl|MID$}}(PATH$, last + 1)
-  PATH$ = {{Cl|LEFT$}}(PATH$, last)
-{{Cl|ELSE}} TITLE$ = "": PATH$ = ""
-{{Cl|END IF}}
-{{Cl|END FUNCTION}} '' ''
-{{CodeEnd}}
-: ''Note:'' The actual module file name is returned. Not necessarily the Title value. The value returned can be used however.
-
-
-{{PageSeeAlso}}
-* [[_TITLE$]] (function)
-* [[_ICON]]
-* [[_DELAY]]
-* [[ASCII]]
-* [[_CONSOLETITLE]]
-* [[_SCREENEXISTS]]
+{{PageSeeAlso}} 
+* [[RUN]]
+* [[COMMON]], [[COMMON SHARED]]
+* [[SHARED]]
+* [[LINKed or Merged Modules]]
 
 
 {{PageNavigation}}

@@ -1,33 +1,35 @@
-{{DISPLAYTITLE:_R2G}}
-The [[_R2G]] function converts a '''radian''' value into a '''gradient''' value. 
+{{DISPLAYTITLE:_CONSOLETITLE}}
+The [[_CONSOLETITLE]] statement creates the title of the console window using a literal or variable [[STRING|string]].
 
 
 {{PageSyntax}}
-: {{Parameter|result!}} = [[_R2G]]({{Parameter|num}})
+: [[_CONSOLETITLE]] {{Parameter|text$}}
 
 
-==Availability==
-* '''Version 1.000 and up.'''
+{{PageDescription}}
+* The ''text$'' used can be a literal or variable [[STRING]] value.
 
 
 {{PageExamples}}
-''Example:'' Coverting Radian into Gradient.
-{{CodeStart}}
-INPUT "Give me an angle in Radians ", D
-R = _R2G(D)
-PRINT "That angle in Gradient is "; R
+''Example:'' Hiding the main program window while displaying the console window with a title.
+{{CodeStart}} '' ''
+{{Cl|$SCREENHIDE}}
+{{Cl|_DELAY}} 4
+{{Cl|$CONSOLE}}
+{{Cl|_CONSOLETITLE}} "Error Log"
+
+{{Cl|_DEST}} {{Cl|_CONSOLE}}
+{{Cl|PRINT}} "Errors go here! (fyi, this line is not an error)"
+{{Cl|END}}
 {{CodeEnd}}
-{{OutputStart}}
-Give me an angle in Radians 0.5
-That angle in Gradient is   31.83099
-{{OutputEnd}}
+
+:''Note:'' You can also use [[SHELL]] "title consoletitle" to set the title of the console window. However, '''the recommended practice is to use [[_CONSOLETITLE]]'''.
 
 
-{{PageSeeAlso}} 
-* [[_D2G]], [[_D2R]]
-* [[_G2D]], [[_G2R]]
-* [[_R2D]]
-
+''See also:''
+* [[$CONSOLE]], [[_CONSOLE]]
+* [[$SCREENHIDE]], [[$SCREENSHOW]]
+* [[_SCREENHIDE]], [[_SCREENSHOW]]
 
 
 {{PageNavigation}}

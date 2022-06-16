@@ -1,50 +1,92 @@
-The [[OPTION BASE]] statement is used to set the default lower bound of arrays.
+The following program can create a single icon from square bitmaps up to 128 X 128. Best to use sizes 32 X 32 or 64 X 64.
 
 
-{{PageSyntax}}
-: [[OPTION BASE]] {0|1}
-
-
-{{PageDescription}}
-* This statement affects array declarations where the lower bound of a dimension is not specified.
-* When used, [[OPTION BASE]] must come before any array declarations ([[DIM]]) to be affected.
-* By default, the lower bound for arrays is zero, and may be changed to one using the statement.
-* Otherwise, arrays will be dimensioned from element 0 if you DIM just the upper bounds.
-* You can also set other array boundaries by using [[TO]] in the DIM declaration such as {{InlineCode}}DIM array(5 TO 10){{InlineCodeEnd}}
-
-
-{{PageExamples}}
-''Example 1:'' Set the default lower bound for array declarations to one.
-{{CodeStart}}
-{{Cl|OPTION BASE}} 1
-
-' Declare a 5-element one-dimensional array with element indexes of one through five.
-{{Cl|DIM}} array(5) {{Cl|AS}} {{Cl|INTEGER}}
-
-{{Cl|PRINT}} {{Cl|LBOUND}}(array)
-{{CodeEnd}}
-{{OutputStart}} 1{{OutputEnd}}
-
-
-''Example 2:'' Set the default lower bound for array declarations to zero.
 {{CodeStart}} '' ''
-{{Cl|OPTION BASE}} 0
+{{Cl|CONST}} dat = 14~&
+{{Cl|DIM}} Dword {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
+{{Cl|DIM}} size {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
+{{Cl|DIM}} wide {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
+{{Cl|DIM}} high {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
+{{Cl|DIM}} Word {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|INTEGER}}
+{{Cl|DIM}} Byte {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|_BYTE}}
+DO
+  {{Cl|LINE INPUT}} "Enter existing BMP file name to convert to icon: ", BMP$
+{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|_FILEEXISTS}}(BMP$)
+DO
+  {{Cl|LINE INPUT}} "Enter ICO file name to create (must not exist): ", ICO$
+{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|_FILEEXISTS}}(ICO$) = 0
 
-' Declare an 18-element two-dimensional array with element indexes of zero through two 
-' for the first dimension, and 10 through 15 for the second dimension.
-{{Cl|DIM}} array(2, 10 to 15) {{Cl|AS}} {{Cl|INTEGER}}
+{{Cl|OPEN}} BMP$ {{Cl|FOR...NEXT|FOR}} {{Cl|BINARY}} {{Cl|ACCESS}} {{Cl|READ}} {{Cl|AS}} 1 'BITMAP name
+{{Cl|OPEN}} ICO$ {{Cl|FOR...NEXT|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} 2 'destination icon name
+{{Cl|CLOSE}} 2
+{{Cl|OPEN}} ICO$ {{Cl|FOR...NEXT|FOR}} {{Cl|BINARY}} {{Cl|AS}} 2
+{{Cl|GET}} 1, 1 + 2, size 'skip "BM" in bitmap
+size = size - 14 '14 bytes not used
 
-{{Cl|PRINT}} {{Cl|LBOUND}}(array, 1)
-{{Cl|PRINT}} {{Cl|LBOUND}}(array, 2)
+Word = 0
+{{Cl|PUT}} 2, 1, Word 'reserved
+Word = 1
+{{Cl|PUT}} 2, , Word 'resource id 1 as icon, 2 as cursor
+{{Cl|PUT}} 2, , Word 'icon count in resource
+{{Cl|GET}} 1, 1 + dat + 4, wide 'skip header size in BMP
+{{Cl|SELECT CASE}} wide
+  {{Cl|CASE}} {{Cl|IS}} < {{Cl|&H}}100: Byte = wide '< 256
+  {{Cl|CASE}} {{Cl|&H}}100: Byte = 0
+  {{Cl|CASE ELSE}}: {{Cl|PRINT}} "bitmap is larger than 256 pixels.": {{Cl|END}}
+{{Cl|END SELECT}}
+{{Cl|PUT}} 2, , Byte 'width
+{{Cl|GET}} 1, , high
+{{Cl|SELECT CASE}} high
+  {{Cl|CASE}} {{Cl|IS}} < {{Cl|&H}}100: Byte = high '< 256
+  {{Cl|CASE}} {{Cl|&H}}100: Byte = 0 '256 = 0
+  {{Cl|CASE ELSE}}: {{Cl|PRINT}} "bitmap is larger than 256 pixels.": {{Cl|END}}
+{{Cl|END SELECT}}
+{{Cl|PUT}} 2, , Byte 'height
+Byte = 0
+{{Cl|GET}} 1, 1 + dat + 14, Word 'number of colors from BPP
+{{Cl|IF...THEN|IF}} Word < 8 {{Cl|THEN}} Byte = 2 ^ Word {{Cl|ELSE}} Byte = 0 '256 colors = 0, 4BPP = 16
+{{Cl|PUT}} 2, , Byte 'num of colors
+Byte = 0
+Dword = 0
+{{Cl|PUT}} 2, , Byte 'reserved as byte
+{{Cl|PUT}} 2, , Dword 'reserved 2 hotspots = 0
+Dword = size + (((wide * high) + 7) \ 8)
+{{Cl|PUT}} 2, , Dword 'size of data
+Dword = 22 '6 byte header + 16
+{{Cl|PUT}} 2, , Dword 'offset
+
+'copy bitmap header down 14 bytes, palette and image info, but double height
+{{Cl|SEEK}} 1, 1 + dat 'BMP info header size
+{{Cl|FOR...NEXT|FOR}} Dword = 1 {{Cl|TO}} size 'actual BMP data from Header size on
+  {{Cl|GET}} 1, , Byte
+  {{Cl|IF...THEN|IF}} Dword = 1 + 8 {{Cl|THEN}}
+    Word = high * 2 ' 2 times height
+    PUT 2, , Word
+    Dword = Dword + 1
+    {{Cl|GET}} 1, , Byte
+  {{Cl|ELSE}}
+    {{Cl|PUT}} 2, , Byte
+  {{Cl|END IF}}
+{{Cl|NEXT}}
+
+'add null {{Cl|AND}} bitmask for full square image
+Byte = 0
+BitsOver& = wide {{Cl|MOD}} 32  'pad the AND mask for minimum of 4 byte width
+{{Cl|IF...THEN|IF}} BitsOver& {{Cl|THEN}} ANDpad& = (32 - BitsOver&) {{Cl|ELSE}} ANDpad& = 0
+{{Cl|FOR...NEXT|FOR}} Dword = 1 {{Cl|TO}} high * (wide + ANDpad&) \ 8
+  {{Cl|PUT}} 2, , Byte
+{{Cl|NEXT}}
+{{Cl|CLOSE}}
+{{Cl|SYSTEM}}
 {{CodeEnd}}
-{{OutputStart}} 0
- 10
-{{OutputEnd}}
+{{small|Adapted from code by Michael Calkins, Public domain, November 2011}}
 
 
-{{PageSeeAlso}}
-* [[Arrays]], [[LBOUND]], [[UBOUND]]
-* [[DIM]], [[REDIM]], [[STATIC]], [[COMMON]]
+''See also:''
+* [[_ICON]], [[$EXEICON]]
+* [[SaveIcon32]] {{text|(saves any image to icon)}}
+* [[Icons and Cursors]]
+* [[Bitmaps]]
 
 
 {{PageNavigation}}

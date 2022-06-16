@@ -1,109 +1,82 @@
-The [[MID$]] function returns a portion of a [[STRING|string]].
+{{DISPLAYTITLE:_BIN$}}
+This function returns the binary (base 2) representation of any numeric value.
 
 
 {{PageSyntax}}
-: {{Parameter|portion$}} = [[MID$]]({{Parameter|stringValue$}}, {{Parameter|startPosition%}}[, {{Parameter|bytes%}}])
+: {{Parameter|binvalue$}} = [[_BIN$]]({{Parameter|number}})
 
 
-{{Parameters}}
-* {{Parameter|stringValue$}} can be any literal or variable non-empty [[STRING]] value. Use [[LEN]] to check the length of a string.
-* {{Parameter|startPosition%}} designates the non-zero position of the first character to be returned by the function.
-* {{Parameter|bytes%}} (optional) tells the function how many characters to return including the first character at {{Parameter|startPosition%}}. 
+{{PageParameters}}
+* {{Parameter|number}} can be any [[INTEGER]], [[LONG]] or [[_INTEGER64]] value, positive or negative.
+* {{Parameter|number}} can also be any [[SINGLE]], [[DOUBLE]] or [[_FLOAT]] value, but only the integer part of the value is converted in that case. That is, from the value ''-123.45'' the function would convert the ''-123'' only.
 
 
 {{PageDescription}}
-* When the {{Parameter|bytes%}} value is not passed, the function returns the remainder of the string from the starting character position.
-* Number of character {{Parameter|bytes%}} should be within the string's [[LEN|length]] from the start position, but will only return the string's remainder when exceeded.
-* If the {{Parameter|bytes%}} value is 0 or the {{Parameter|startPosition%}} is 0 or greater than the [[LEN|length]] of the string, an empty string is returned (no error is triggered).
-* In '''QB64''', [[ASC]] string byte position reads are about '''5 times faster''' than MID$ when parsing strings. See ''Example 2'' below.
+* The function returns the base 2 (binary) representation of the given {{Parameter|number}} as [[STRING]].
+* Different from [[STR$]], this function does not return a leading sign placeholder space, so no [[LTRIM$]] to strip that space from positive numbers is necessary.
+* [[VAL]] can convert the returned bin string value back to a decimal value by prefixing the string with "[[&B]]".
+** Eg. {{InlineCode}}decimal = {{Cl|VAL}}("&B" + binvalue$){{InlineCodeEnd}}.
 
 
-==QBasic/QuickBASIC==
-* In QBasic the {{Parameter|startPosition%}} could not be zero (0) or an [[ERROR Codes|Illegal function call error]] would occur.
+{{PageAvailability}}
+* '''QB64 2.1 and up''' (QB64 Team)
+* '''QBPE 0.5 and up''' (QB64 Phoenix Edition)
 
 
 {{PageExamples}}
-''Example 1:'' Getting the hour and minutes from [[TIME$]]
-{{CodeStart}} '' ''
-{{Cl|PRINT}} {{Cl|TIME$}}
+;Example 1:Comparing decimal, hexadecimal, octal and binary string values from 0 to 15.
+{{CodeStart}}
+tabletop$ = " Decimal | Hexadecimal | Octal | Binary "
+tablesep$ = "---------+-------------+-------+--------"
+tableout$ = "  \ \    |      \\     |   \\  |  \  \  " 'the PRINT USING template
 
-hour$ = {{Cl|LEFT$}}({{Cl|TIME$}}, 2)
-minutes$ = {{Cl|MID$}}({{Cl|TIME$}}, 4, 2) ' skip hours and the colon (first 3 characters)
-
-{{Cl|PRINT}} "hour = "; hour$; ": minutes = "; minutes$ '' ''
-{{CodeEnd}} 
-{{OutputStart}}11:23:30
-hour = 11: minutes = 23
+{{Cl|LOCATE}} 2, 10: {{Cl|PRINT}} tabletop$
+{{Cl|LOCATE}} 3, 10: {{Cl|PRINT}} tablesep$
+{{Cl|FOR...NEXT|FOR}} n% = 0 {{Cl|TO}} 15
+    {{Cl|LOCATE}} 4 + n%, 10: {{Cl|PRINT USING}} tableout$; {{Cl|STR$}}(n%); {{Cl|HEX$}}(n%); {{Cl|OCT$}}(n%); {{Cl|_BIN$}}(n%)
+{{Cl|NEXT}} n%
+{{CodeEnd}}
+;Note:Although the decimal numbers 0-15 have a maximum width of 2 digits only, an extra space in the ''tableout$'' template is needed when using the (fixed width string) slash output format, as [[STR$]] values contain a leading sign placeholder space.
+{{OutputStart}}
+          Decimal | Hexadecimal | Octal | Binary
+         ---------+-------------+-------+--------
+            0     |      0      |   0   |  0
+            1     |      1      |   1   |  1
+            2     |      2      |   2   |  10
+            3     |      3      |   3   |  11
+            4     |      4      |   4   |  100
+            5     |      5      |   5   |  101
+            6     |      6      |   6   |  110
+            7     |      7      |   7   |  111
+            8     |      8      |   10  |  1000
+            9     |      9      |   11  |  1001
+            10    |      A      |   12  |  1010
+            11    |      B      |   13  |  1011
+            12    |      C      |   14  |  1100
+            13    |      D      |   15  |  1101
+            14    |      E      |   16  |  1110
+            15    |      F      |   17  |  1111
 {{OutputEnd}}
 
 
-''Example 2:'' Comparing MID$, the '''QB64''' byte position version of [[ASC]] and [[_MEMGET]] speeds parsing string characters:
-{{CodeStart}} '' ''
-{{Cl|_TITLE}} "String Speed Test"
-{{Cl|DEFLNG}} A-Z
-
-'First let's build a string for testing.
-Limit = 100000 'the size of the string
-LoopCount = 1000 'the number of times we want to deconstruct it
-
-{{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} Limit
-  t$ = t$ + {{Cl|CHR$}}({{Cl|RND}} * 255)
-{{Cl|NEXT}}
-
-'now for some times
-
-t1# = {{Cl|TIMER}}
-{{Cl|FOR...NEXT|FOR}} j = 1 {{Cl|TO}} LoopCount
-  {{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} Limit
-    m$ = {{Cl|MID$}}(t$, i, 1)
-  {{Cl|NEXT}}
-{{Cl|NEXT}}
-t2# = {{Cl|TIMER}}
-{{Cl|FOR...NEXT|FOR}} j = 1 {{Cl|TO}} LoopCount
-  {{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} Limit
-    m = {{Cl|ASC}}(t$, i)
-  {{Cl|NEXT}}
-{{Cl|NEXT}}
-
-t3# = {{Cl|TIMER}}
-{{Cl|$CHECKING}}:OFF
-{{Cl|DIM}} m {{Cl|AS}} {{Cl|_MEM}}, m1 {{Cl|AS}} {{Cl|STRING}} * 1, m2 {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|_BYTE}}
-m = {{Cl|_MEMNEW}}(Limit) 'create new memory space for string
-{{Cl|_MEMPUT}} m, m.OFFSET, t$ 'put string t$ into memory space
-{{Cl|FOR...NEXT|FOR}} j = 1 {{Cl|TO}} LoopCount
-  {{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} Limit
-    {{Cl|_MEMGET}} m, m.OFFSET + i - 1, m1
-  {{Cl|NEXT}}
-{{Cl|NEXT}}
-t4# = {{Cl|TIMER}}
-{{Cl|FOR...NEXT|FOR}} j = 1 {{Cl|TO}} LoopCount
-  {{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} Limit
-    {{Cl|_MEMGET}} m, m.OFFSET + i - 1, m2
-  {{Cl|NEXT}}
-{{Cl|NEXT}}
-t5# = {{Cl|TIMER}}
-
-'results
-
-{{Cl|PRINT USING}} "##.###### seconds for MID$"; t2# - t1#
-{{Cl|PRINT USING}} "##.###### seconds for ASC"; t3# - t2#
-{{Cl|PRINT USING}} "##.###### seconds for _MEMGET String"; t4# - t3#
-{{Cl|PRINT USING}} "##.###### seconds for _MEMGET Byte"; t5# - t4# '' ''
-{{CodeEnd}} {{small|Code by Steve McNeill}}
-{{OutputStart}}6.593750 seconds for MID$
-1.044922 seconds for ASC
-0.494141 seconds for _MEMGET String
-0.494141 seconds for _MEMGET Byte
+;Example 2:Converting a binary value to decimal.
+{{CodeStart}}
+binvalue$ = {{Cl|_BIN$}}(255)
+{{Cl|PRINT}} "Bin: "; binvalue$
+{{Cl|PRINT}} "Converting Bin value to Decimal:"; {{Cl|VAL}}("&B" + binvalue$)
+{{CodeEnd}}
+{{OutputStart}}
+Bin: 11111111
+Converting Bin value to Decimal: 255
 {{OutputEnd}}
-: ''Note:'' [[_MEMGET]] can be used with [[$CHECKING]]:OFF to cut the parsing speed even more. [[STRING]] * 1 or [[_BYTE]] are similar speeds.
 
 
-''See also:''
-* [[MID$ (statement)]], [[ASC]]
-* [[LEFT$]], [[RIGHT$]]
-* [[LTRIM$]], [[RTRIM$]] 
-* [[INSTR]], [[LEN]]
-* [[_MEMPUT]], [[_MEMGET]] 
+{{PageSeeAlso}}
+* [[HEX$]], [[OCT$]], [[STR$]]
+* [[&B]] (binary), [[&H]] (hexadecimal), [[&O]] (octal), [[VAL]]
+* [[Base Comparisons]]
 
 
 {{PageNavigation}}
+
+[[Category:Final]]

@@ -1,44 +1,26 @@
-{{DISPLAYTITLE:_SNDPLAYCOPY}}
-The [[_SNDPLAYCOPY]] statement copies a sound, plays it, and automatically closes the copy using a handle parameter passed from [[_SNDOPEN]] or [[_SNDCOPY]]
+[[CALL ABSOLUTE]] is used to access interrupts on the computer or execute assembly type procedures.
 
 
 {{PageSyntax}}
-: [[_SNDPLAYCOPY]] {{Parameter|handle&}}[, {{Parameter|volume!}}]
+: [[CALL ABSOLUTE]]([{{Parameter|argumentList}},] {{Parameter|integerOffset}})
 
 
-{{Parameters}}
-* The [[LONG]] {{Parameter|handle&}} value is returned by [[_SNDOPEN]] using a specific sound file. 
-* The {{Parameter|volume!}} parameter can be any [[SINGLE]] value from 0 (no volume) to 1 (full volume).
+{{PageLegacySupport}}
+* [[CALL ABSOLUTE]] is implemented to support older code and is not recommended practice. To handle mouse input, use [[_MOUSEINPUT]] and related functions.
 
 
 {{PageDescription}}
-*Makes coding easier by doing all of the following automatically:
-:#Copies/duplicates the source handle (see [[_SNDCOPY]]).
-:#Changes the volume of the copy if volume is passed.
-:#Plays the copy.
-:#Closes the copy.
-* This statement is a better choice than [[_SNDPLAYFILE]] if the sound will be played often, reducing the burden on the computer. 
-
-
-{{PageExamples}}
-''Example 1:'' Playing a previously opened sound at half volume.
-{{CodeStart}} '' ''
-{{Cl|_SNDPLAYCOPY}} applause&, 0.5 '' ''
-{{CodeEnd}}
-
-
-''Example 2:'' Playing a song at random volumes.
-{{CodeStart}} '' '' 
-chomp& = _SNDOPEN("chomp.wav") 
-_SNDPLAYCOPY chomp&, 0.5 + RND * 0.49 '' ''     
-{{CodeEnd}}
-
+* [[CALL]] and parameter brackets are required in the statement.
+* {{Parameter|argumentList}} contains the list of arguments passed to the procedure.
+* {{Parameter|integerOffset}} contains the offset from the current code segment, set by [[DEF SEG]] and [[SADD]], to the starting location of the called procedure.
+* QBasic and '''QB64''' have the ABSOLUTE statement built in and require no library, like QuickBASIC did.
+* '''NOTE: QB64 does not support INT 33h mouse functions above 3 or [[BYVAL]] in an ABSOLUTE statement. Registers are emulated.'''
 
 
 {{PageSeeAlso}}
-* [[_SNDOPEN]]
-* [[_SNDCOPY]]
-* [[_SNDPLAYFILE]]
+* [[SADD]], [[INTERRUPT]]
+* [[DECLARE (non-BASIC statement)]]
+* [[_MOUSEINPUT]]
 
 
 {{PageNavigation}}

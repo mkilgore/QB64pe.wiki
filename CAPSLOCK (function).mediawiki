@@ -1,38 +1,20 @@
-{{DISPLAYTITLE:_ATAN2}}
-The [[_ATAN2]] function returns the radian angle between the positive x-axis of a plane and the point given by the coordinates (x, y).
+{{DISPLAYTITLE:_CAPSLOCK (function)}}
+The [[_CAPSLOCK (function)| _CAPSLOCK]] function returns the current state of the Caps Lock key as on (-1) or off (0).
 
 
 {{PageSyntax}}
-: {{Parameter|angle!}} = [[_ATAN2]]({{Parameter|y}}, {{Parameter|x}})
+: {{Parameter|keyStatus%%}} = [[_CAPSLOCK (function)| _CAPSLOCK]]
 
 
-{{Parameters}}
-* {{Parameter|y}} is the vertical axis position (row) as a positive, zero or negative floating point value.
-* {{Parameter|x}} is the horizontal axis position (column) as a positive, zero or negative floating point value. 
-
-
-{{PageDescription}}
-* The [[DOUBLE]] radian angle returned is '''positive''' for upper row values where y > 0.
-::* _ATAN2(y, x) = [[ATN]](y# / x#) when x > 0
-::* _ATAN2(y, x) = [[ATN]](y# / x#) + [[_PI]] when x < 0
-::* _ATAN2(y, x) = [[_PI]] / 2 when x = 0
-* The [[DOUBLE]] radian angle returned is 0 when x > 0 and [[_PI]] when x < 0 where y = 0 
-* The [[DOUBLE]] radian angle returned is '''negative''' for lower row values where y < 0.
-::* _ATAN2(y, x) = [[ATN]](y# / x#) when x > 0
-::* _ATAN2(y, x) = [[ATN]](y# / x#) - [[_PI]] when x < 0
-::* _ATAN2(y, x) = -[[_PI]] / 2 when x = 0
-* _ATAN2(0, 0) is undefined and the function returns 0 instead of a division error.
-
-
-{{PageErrors}}
-* With [[ATN]](y / x), x can never be 0 as that would create a Division by Zero [[ERROR Codes|error]] 11 or #IND.
+{{PageAvailability}}
+* '''QB64 1.4 and up''' (QB64 Team)
+* '''QBPE 0.5 and up''' (QB64 Phoenix Edition)
+* [[Keywords_currently_not_supported_by_QB64#Keywords_Not_Supported_in_Linux_or_MAC_OSX_versions|Not available in Linux or macOS]].
 
 
 {{PageSeeAlso}}
-* [[ATN]] {{text|(arctangent)}}
-* [[_PI]] {{text|(QB64 function)}}
-* [[Mathematical Operations]]
-* [https://en.wikipedia.org/wiki/Atan2 Atan2 reference]
+* [[_NUMLOCK (function)]], [[_SCROLLLOCK (function)]]
+* [[_CAPSLOCK]] (statement), [[_NUMLOCK]] (statement), [[_SCROLLLOCK]] (statement)
 
 
 {{PageNavigation}}

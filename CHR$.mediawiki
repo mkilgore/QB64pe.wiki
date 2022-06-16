@@ -1,101 +1,86 @@
-{{DISPLAYTITLE:_SNDBAL}}
-The [[_SNDBAL]] statement attempts to set the balance or 3D position of a sound.
+The [[CHR$]] function returns the character associated with a certain [[ASCII|character code]] as a [[STRING]].
 
 
 {{PageSyntax}}
-: [[_SNDBAL]] {{Parameter|handle&}}[, {{Parameter|x!}}][, {{Parameter|y!}}][, {{Parameter|z!}}][, {{Parameter|channel&}}]]
-
-
-{{Parameters}}
-* ''handle&'' is a valid sound handle created by the [[_SNDOPEN]] function.
-* {{Parameter|x!}} distance values go from left (negative) to right (positive).
-* {{Parameter|y!}} distance values go from below (negative) to above (positive).
-* {{Parameter|z!}} distance values go from behind (negative) to in front (positive).
-* {{Parameter|channel&}} value 1 denotes left (mono) and 2 denotes right (stereo) channel (beginning with '''build 20170811/60''')
+:{{Parameter|result$}} = [[CHR$]]({{Parameter|code%}})
 
 
 {{PageDescription}}
-*Attempts to position a sound in 3D space, or as close to it as the underlying software libraries allow. In some cases, this will be true 3D positioning, in others, a mere volume adjustment based on distance alone.
-*Omitted x!, y! or z! [[SINGLE]] values are set to 0 or not changed in '''build 20170811/60 onward'''.
-*By setting the x! value to -1 or 1 it plays the sound at full volume from the appropriate speaker.
-*Sounds at a distance of 1 or -1 are played at full volume. Sounds further than a distance of 1000 cannot be heard.
-*The volume decreases linearly (at a constant gradient) over distance. Half volume = 500.
-* An "'''Illegal Function Call'''" error can occur if another sound is using the primary or same channel position.
-* Opened sound files must have the [[_SNDOPEN|"VOL"]] capability to use this statement in versions '''before build 20170811/60.'''
+* Valid ASCII {{Parameter|code%}} numbers range from 0 to 255.
+* The character code of a character can be found using [[ASC]].
+* Some control codes below 32 will not [[PRINT]] or will move the screen cursor, unless [[_CONTROLCHR|_CONTROLCHR OFF]] is used.
 
 
 {{PageExamples}}
-''Example 1:''
-{{CodeStart}} '' ''
-h& = {{Cl|_SNDOPEN}}("LOL.wav", "SYNC,VOL")
-{{Cl|_SNDBAL}} h&, 1
-{{Cl|_SNDPLAY}} h& '' ''
+''Example 1:'' Outputs the characters of several character codes:
+{{CodeStart}}{{Cl|PRINT}} {{Cl|CHR$}}(65); {{Cl|CHR$}}(65 + 32)
+{{Cl|PRINT}} {{Cl|CHR$}}(66); {{Cl|CHR$}}(66 + 32)
 {{CodeEnd}}
+{{OutputStart}}Aa
+Bb
+{{OutputEnd}}
+:Explanation: 65 is the ASCII code for "A" and 65 + 32 is the ASCII code for "a". 66 is the ASCII code for "B" and 66 + 32 is the ASCII code for "b"
 
 
-''Example:'' Loading a sound after '''build 20170811/60''' - no need to specify "sound capabilities" in [[_SNDOPEN]]. 
+''Example 2:'' To cut down on typing CHR$(???) all day, define often used characters as variables such as Q$ = CHR$(34) as shown.
 {{CodeStart}}
-s& = {{Cl|_SNDOPEN}}("song.ogg")
-{{Cl|PRINT}} "{{Cl|READ}}Y"; s&
-{{Cl|_SNDPLAY}} s&
-{{Cl|_SNDLOOP}} s&
+
+{{Cl|DIM}} Q AS {{Cl|STRING}} * 1   'define as one byte string(get rid of $ type suffix too)
+Q = {{Cl|CHR$}}(34)          'Q will now represent the elusive quotation mark in a string
+
+PRINT "This text uses "; Q; "quotation marks"; Q; " that could have caused a syntax error!"
+
+{{CodeEnd}}
+{{OutputStart}}
+This text uses "quotation marks" that could have caused a syntax error!
+{{OutputEnd}}
 
 
-xleft = -1
-xright = 1
-DO
-    k$ = {{Cl|INKEY$}}
-    {{Cl|SELECT CASE}} k$
-        {{Cl|CASE}} "f"
-            xleft = xleft - 0.1
-            {{Cl|_SNDBAL}} s&, xleft, , , 1
-        {{Cl|CASE}} "g"
-            xleft = xleft + 0.1
-            {{Cl|_SNDBAL}} s&, xleft, , , 1
-        {{Cl|CASE}} "h"
-            xright = xright - 0.1
-            {{Cl|_SNDBAL}} s&, xright, , , 2
-        {{Cl|CASE}} "j"
-            xright = xright + 0.1
-            {{Cl|_SNDBAL}} s&, xright, , , 2
-        {{Cl|CASE}} "n"
-            volume = volume - 0.1
-            {{Cl|_SNDVOL}} s&, volume
-        {{Cl|CASE}} "m"
-            volume = volume + 0.1
-            {{Cl|_SNDVOL}} s&, volume
-        {{Cl|CASE}} "p"
-            {{Cl|_SNDPAUSE}} s&
-        {{Cl|CASE}} " "
-            {{Cl|_SNDPLAY}} s&
-        {{Cl|CASE}} "i"
-            {{Cl|PRINT}} {{Cl|_SNDPLAYING}}(s&)
-            {{Cl|PRINT}} {{Cl|_SNDPAUSED}}(s&)
-            {{Cl|SLEEP}}
-        {{Cl|CASE}} "b"
-            {{Cl|_SNDSETPOS}} s&, 110
-        {{Cl|CASE}} "l"
-            {{Cl|_SNDLIMIT}} s&, 10
-            {{Cl|PRINT}} "LIM"
-            {{Cl|SLEEP}}
-        {{Cl|CASE}} "k"
-            {{Cl|_SNDSTOP}} s&
-        {{Cl|CASE}} "c"
-            {{Cl|_SNDCLOSE}} s&
-            {{Cl|SLEEP}}
-            s2& = {{Cl|_SNDOPEN}}("song.ogg")
-        {{Cl|CASE}} "d"
-            s2& = {{Cl|_SNDCOPY}}(s&)
-            {{Cl|_SNDPLAY}} s2&
-    {{Cl|END SELECT}}
-    {{Cl|LOCATE}} 1, 1
-    {{Cl|PRINT}} xleft, xright, volume, {{Cl|_SNDGETPOS}}(s&); "   "
-LOOP
-{{CodeEnd}}{{small|Code by Johny B}}
+''Example 3:'' Using [[ASC]] and [[CHR$]] to ''encrypt'' a text file size up to 32K bytes
+{{CodeStart}}{{Cl|OPEN}} FileName$ {{Cl|FOR}} {{Cl|INPUT (file mode)|INPUT}} {{Cl|AS}} #1 ' FileName to be encrypted
+{{Cl|IF...THEN|IF}} {{Cl|LOF}}(1) <= 32000 {{Cl|THEN}} Text$ = {{Cl|INPUT$}}({{Cl|LOF}}(1), 1) ' get Text as one string
+{{Cl|CLOSE}} #1
+Send$ = "" ' clear value
+{{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} {{Cl|LEN}}(Text$)
+    Letter$ = {{Cl|MID$}}(Text$, i, 1) ' get each character in the text
+    Code = {{Cl|ASC}}(Letter$)
+    {{Cl|IF...THEN|IF}} (Code > 64 {{Cl|AND (boolean)|AND}} Code < 91) {{Cl|OR (boolean)|OR}} (Code > 96 {{Cl|AND (boolean)|AND}} Code < 123) {{Cl|THEN}}
+        Letter$ = {{Cl|CHR$}}(Code + 130) ' change letter's ASCII character by 130
+    {{Cl|END IF}}
+    Send$ = Send$ + Letter$ ' reassemble string with just letters encrypted
+{{Cl|NEXT}} i
+{{Cl|OPEN}} FileName$ {{Cl|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} #1 ' erase FileName to be encrypted
+{{Cl|PRINT (file statement)|PRINT}} #1, Send$   ' Text as one string
+{{Cl|CLOSE}} #1
+{{CodeEnd}}
+:''Warning: The routine above will change an original text file to be unreadable. Use a second file name to preserve the original file.''
+
+
+''Example 4:'' '''Decrypting''' the above encrypted text file (32K byte file size limit). 
+{{CodeStart}}{{Cl|OPEN}} FileName$ {{Cl|FOR}} {{Cl|INPUT (file mode)|INPUT}} {{Cl|AS}} #1       ' FileName to be decrypted
+    Text$ = {{Cl|INPUT$}}({{Cl|LOF}}(1), 1)         ' open Text as one string
+{{Cl|CLOSE}} #1
+Send$ = ""
+{{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} {{Cl|LEN}}(Text$)
+    Letter$ = {{Cl|MID$}}(Text$, i, 1)
+    Code = {{Cl|ASC}}(Letter$)
+    {{Cl|IF...THEN|IF}} (Code > 194 {{Cl|AND (boolean)|AND}} Code < 221) {{Cl|OR (boolean)|OR}} (Code > 226 {{Cl|AND (boolean)|AND}} Code < 253) {{Cl|THEN}}
+        Letter$ = {{Cl|CHR$}}(Code - 130)  ' change back to a Letter character
+    {{Cl|END IF}}
+    Send$ = Send$ + Letter$ ' reassemble string as normal letters
+    {{Cl|NEXT}} i
+{{Cl|OPEN}} FileName$ {{Cl|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} #1 ' Erase file for decrypted text
+    {{Cl|PRINT (file statement)|PRINT}} #1, Send$ ' place Text as one string
+{{Cl|CLOSE}} #1 '' ''
+{{CodeEnd}}
+{{small|Code by Ted Weissgerber}}
+:''Explanation:'' Examples 3 and 4 encrypt and decrypt a file up to 32 thousand bytes. [[INPUT$]] can only get strings less than 32767 characters. The upper and lower case letter characters are the only ones altered, but the encryption and decryption rely on the fact that most text files do not use the code characters above 193. You could alter any character from ASCII 32 to 125 without problems using the 130 adder. No [[ASCII]] code above 255 is allowed. Don't alter the codes below code 32 as they are control characters. Specifically, characters 13 and 10 (CrLf) may be used for line returns in text files.
 
 
 {{PageSeeAlso}}
-*[[_SNDOPEN]], [[_SNDVOL]], [[_SNDLIMIT]]
+* [[ASC]], [[ASC (statement)]]
+* [[INKEY$]]
+* [[ASCII|ASCII character codes]]
 
 
 {{PageNavigation}}

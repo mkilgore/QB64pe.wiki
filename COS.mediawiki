@@ -1,60 +1,106 @@
-<center><b>Template is a literal or variable <a href="STRING.html" title="STRING">string</a> using the following formatting characters:</b>
-<p><br />
-</p>
-<table border="1&#93;&#93;">
+The [[COS]] function returns the horizontal component or the cosine of an angle measured in radians.
 
-<tbody><tr>
-<td>&#160;&#160;<b>&amp;</b></td>
-<td>Prints an entire string value. <a href="STRING.html" title="STRING">STRING</a> length should be limited as template width will vary.
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>\ &#160;\</b></td>
-<td>Denotes the start and end point of a fixed string area with spaces between(<a href="LEN.html" title="LEN">LEN</a> = spaces + 2).
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>!</b></td>
-<td>Prints only the leading character of a string value. Exclamation points require underscore prefix.
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>#</b></td>
-<td>Denotes a numerical digit. An appropriate number of digits should be used for values received.
-</td></tr>
-<tr>
-<td><b>^^^^</b></td>
-<td>After # digits prints numerical value in exponential E+xx format. Use  <b>^^^^^</b> for E+xxx values.<span style="color:red">*</span>
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>.</b></td>
-<td>Period sets a number's decimal point position. Digits following determine <a href="CINT.html" title="CINT">rounded</a> value accuracy.
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>,.</b></td>
-<td><a href="Comma.html" title="Comma">Comma</a> to left of decimal point, prints a comma every 3 used # digit places left of the decimal point.
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>+</b></td>
-<td>Plus sign denotes the position of the number's sign. + or - will be displayed.
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>-</b></td>
-<td>Minus sign (dash) placed after the number, displays only a negative value's sign.
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>$$</b></td>
-<td>Prints a dollar sign immediately before the highest non-zero # digit position of the numerical value.
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>**</b></td>
-<td>Prints an asterisk in any leading empty spaces of a numerical value. Adds 2 extra digit positions.
-</td></tr>
-<tr>
-<td>&#160;<b>**$</b></td>
-<td>Combines ** and $$. Negative values will display minus sign to left of $.
-</td></tr>
-<tr>
-<td>&#160;&#160;<b>_</b></td>
-<td><a href="Underscore.html" title="Underscore">Underscore</a> preceding a format symbol prints those symbols as literal string characters.
-</td></tr></tbody></table>
-<p><b>Note: Any string character not listed above will be printed as a literal text character.</b>
-</p>
-<span style="color:red">*</span> Any # decimal point position may be specified. The exponent is adjusted with significant digits left-justified. </center>
+
+{{PageSyntax}} 
+: {{Parameter|value!}} = [[COS]]({{Parameter|radianAngle!}})
+
+
+{{Parameters}}
+* The {{Parameter|radianAngle!}} must be measured in radians. 
+
+
+{{PageDescription}}
+* To convert from degrees to radians, multiply degrees * &pi; / 180.
+* [[COS]]INE is the horizontal component of a unit vector in the direction theta (&theta;).
+* COS(x) can be calculated in either [[SINGLE]] or [[DOUBLE]] precision depending on its argument.  
+::: COS(4) = -.6536436 ...... COS(4#) = -.6536436208636119
+
+
+{{PageExamples}}
+''Example 1:'' Converting degree angles to radians for QBasic's trig functions and drawing the line at the angle.
+{{CodeStart}} '' ''
+{{Cl|SCREEN}} 12
+PI = 4 * {{Cl|ATN}}(1)
+{{Cl|PRINT}} "PI = 4 * {{Cl|ATN}}(1) ="; PI
+{{Cl|PRINT}} "COS(PI) = "; {{Cl|COS}}(PI)
+{{Cl|PRINT}} "SIN(PI) = "; {{Cl|SIN}}(PI)
+{{Cl|DO...LOOP|DO}}
+  {{Cl|PRINT}}
+  {{Cl|INPUT}} "Enter the degree angle (0 quits): ", DEGREES%
+  RADIANS = DEGREES% * PI / 180
+  {{Cl|PRINT}} "RADIANS = DEGREES% * PI / 180 = "; RADIANS
+  {{Cl|PRINT}} "X = COS(RADIANS) = "; {{Cl|COS}}(RADIANS)
+  {{Cl|PRINT}} "Y = SIN(RADIANS) = "; {{Cl|SIN}}(RADIANS)
+  {{Cl|CIRCLE}} (400, 240), 2, 12
+  {{Cl|LINE}} (400, 240)-(400 + (50 * {{Cl|SIN}}(RADIANS)), 240 + (50 * {{Cl|COS}}(RADIANS))), 11
+  DEGREES% = RADIANS * 180 / PI
+  {{Cl|PRINT}} "DEGREES% = RADIANS * 180 / PI ="; DEGREES%
+{{Cl|LOOP}} {{Cl|UNTIL}} DEGREES% = 0 '' ''
+{{CodeEnd}}
+{{OutputStart}}
+PI = 4 * ATN(1) = 3.141593
+COS(PI) = -1
+SIN(PI) = -8.742278E-08
+
+Enter the degree angle (0 quits): 45
+RADIANS = DEGREES% * PI / 180 = .7853982
+X = COS(RADIANS) = .7071068
+Y = SIN(RADIANS) = .7071068
+DEGREES% = RADIANS * 180 / PI = 45
+{{OutputEnd}}
+: ''Explanation:'' When 8.742278E-08(.00000008742278) is returned by [[SIN]] or COS the value  is essentially zero.
+
+
+''Example 2:'' Creating 12 analog clock hour points using [[CIRCLE]]s and [[PAINT]]
+{{CodeStart}} '' ''
+ PI2 = 8 * {{Cl|ATN}}(1)                  '2 * π
+ arc! = PI2 / 12                          'arc interval between hour circles
+ {{Cl|SCREEN (statement)|SCREEN}} 12
+ FOR t! = 0 TO PI2 STEP arc!
+   cx% = {{Cl|CINT}}({{Cl|COS}}(t!) * 70) ' pixel columns (circular radius = 70)
+   cy% = {{Cl|CINT}}({{Cl|SIN}}(t!) * 70) ' pixel rows
+   {{Cl|CIRCLE}} (cx% + 320, cy% + 240), 3, 12
+   {{Cl|PAINT}} {{Cl|STEP}}(0, 0), 9, 12
+ NEXT '' ''
+{{CodeEnd}}
+{{small|Code by Ted Weissgerber}}
+''Explanation:'' The 12 circles are placed at radian angles that are 1/12 of 6.28318 or .523598 radians apart.
+
+
+''Example 3:'' Creating a rotating spiral with COS and [[SIN]].
+{{CodeStart}} '' ''
+{{Cl|SCREEN}} {{Cl|_NEWIMAGE}}(640, 480, 32)
+
+{{Cl|DO...LOOP|DO}}
+  {{Cl|LINE}} (0, 0)-(640, 480), {{Cl|_RGB}}(0, 0, 0), BF
+  j = j + 1
+  {{Cl|PSET}} (320, 240)
+  {{Cl|FOR...NEXT|FOR}} i = 0 {{Cl|TO}} 100 {{Cl|STEP}} .1
+    {{Cl|LINE}} -(.05 * i * i * {{Cl|COS}}(j + i) + 320, .05 * i * i * {{Cl|SIN}}(j + i) + 240)
+  {{Cl|NEXT}}
+  {{Cl|PSET}} (320, 240)
+  {{Cl|FOR...NEXT|FOR}} i = 0 {{Cl|TO}} 100 {{Cl|STEP}} .1
+    {{Cl|LINE}} -(.05 * i * i * {{Cl|COS}}(j + i + 10) + 320, .05 * i * i * {{Cl|SIN}}(j + i + 10) + 240)
+  {{Cl|NEXT}}
+  {{Cl|PSET}} (320, 240)
+  {{Cl|FOR...NEXT|FOR}} i = 0 {{Cl|TO}} 100 {{Cl|STEP}} .1
+    {{Cl|PAINT}} (.05 * i * i * {{Cl|COS}}(j + i + 5) + 320, .05 * i * i * {{Cl|SIN}}(j + i + 5) + 240)
+  {{Cl|NEXT}}
+
+  {{Cl|_DISPLAY}}
+  {{Cl|_LIMIT}} 30
+{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|INP}}({{Cl|&H}}60) = 1 'escape exit '' ''
+{{CodeEnd}}
+{{small|Code by Ben}}
+ 
+
+{{PageSeeAlso}}
+* [[_PI]] {{text|(QB64 function)}}
+* [[SIN]] {{text|(sine)}}
+* [[ATN]] {{text|(arctangent)}}
+* [[TAN]] {{text|(tangent)}}
+*[[Mathematical Operations]]
+*[[Mathematical_Operations#Derived_Mathematical_Functions|Derived Mathematical Functions]]
+
+
+{{PageNavigation}}

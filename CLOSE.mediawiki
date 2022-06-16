@@ -1,38 +1,29 @@
-The {{KW|RTRIM$}} function removes trailing space characters from a {{KW|STRING}} value.
+[[CLOSE]] closes an open file or port using the number(s) assigned in an [[OPEN]] statement.
 
 
 {{PageSyntax}}
-:{{parameter|return$}} = {{KW|RTRIM$}}({{Parameter|value$}})
+: [[CLOSE]] [{{Parameter|fileNumber}}[, ...]]
+
+
+{{Parameters}}
+* {{Parameter|fileNumber}} indicates the file or list of file numbers to close. When not specified, all open files are closed.
 
 
 {{PageDescription}}
-* {{Parameter|value$}} is the {{KW|STRING}} value to trim.
-* If {{Parameter|value$}} contains no trailing space characters, {{Parameter|value$}} is returned unchanged.
-* Convert fixed length {{KW|STRING}} values by using a different {{parameter|return$}} variable.
-
-
-
-{{PageExamples}}
-Trimming a fixed length string value for use by another string variable:
-{{CodeStart}}
-name$ = {{Cl|RTRIM$}}(contact.name) ' trims spaces from end of fixed length {{Cl|TYPE}} value.
-{{CodeEnd}} 
-
-Trimming text string ends:
-{{CodeStart}}{{Cl|PRINT}} {{Cl|RTRIM$}}("some text") + "."
-{{Cl|PRINT}} {{Cl|RTRIM$}}("some text   ") + "."
-{{Cl|PRINT}} {{Cl|RTRIM$}}("Tommy    ")
-{{CodeEnd}}
-{{OutputStart}}some text.
-some text.
-Tommy
-{{OutputEnd}}
+* A file must be closed when changing to another file mode.
+* [[CLOSE]] files when they are no longer needed, in order to save memory.
+* Files cannot be opened in the same [[OPEN]] mode using another number until the first one is closed.
+* Use holding variables for each file number returned by [[FREEFILE]] so that the file reference is known.
+* Will not return an error if a filenumber is already closed or was never opened. It does not verify that a file was closed.
+* [[CLEAR]] can be used to close all open files.
+* [[CLOSE]] can also be used to close an open TCP/IP connection using a handle returned by '''QB64'''.
 
 
 {{PageSeeAlso}}
-* {{KW|LTRIM$}}, {{KW|STR$}}
-
-* {{KW|LSET}}, {{KW|RSET}}
+* [[OPEN]], [[OPEN COM]]
+* [[_OPENCLIENT]], [[_OPENHOST]]
+* [[_OPENCONNECTION]]
+* [[_SNDCLOSE]]
 
 
 {{PageNavigation}}

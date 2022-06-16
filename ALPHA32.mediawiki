@@ -1,45 +1,49 @@
-'''Boolean''' statements are numerical evaluations that return True (-1 or NOT 0) or False (0) values that can be used in other calculations.
+{{DISPLAYTITLE:_ALPHA32}}
+The [[_ALPHA32]] function returns the alpha transparency level of a 32 bit color value.
 
 
-:::::::''Basic Returns:''
-* True evaluations return -1. [[NOT]] 0 = -1 in Basic. Can be used to increment a value.
-* For positive True results, subtract it, multiply it by a negative value or use [[ABS]].
-* False evaluations return 0. Watch out for [[ERROR Codes|"Division by 0" errors]]!
+{{PageSyntax}}
+:{{Parameter|alpha&}} = [[_ALPHA32]]({{Parameter|color32~&}})'''
+
+{{Parameters}}
+* {{Parameter|color32&}} is the [[_UNSIGNED]] [[LONG]] 32 bit color value used to retrieve the alpha level.
+** Color values that are set as a [[_CLEARCOLOR]] always have an alpha level of 0 (transparent).
+** [[_SETALPHA]] can set any alpha level from 0 (or fully transparent) to 255 (or opaque).
+** Normal color values that are set by [[_RGB]] or [[_RGB32]] always have an alpha level of 255 (opaque).
 
 
-{{Template:RelationalTable}}
+{{PageDescription}}
+* In 4-bit (16 colors) or 8-bit (256 colors) palette screens the function will return 0.
+* [[_RED32]], [[_GREEN32]], [[_BLUE32]] and [[_ALPHA32]] are all equivalent to [[_RED]], [[_GREEN]], [[_BLUE]] and [[_ALPHA]] but they are highly optimized and only accept a 32-bit color (RGBA) value. Using these in your code (opposed to dividing then ANDing 32-bit color values) makes code easy to read.
+* '''NOTE: 32 bit [[_NEWIMAGE]] screen page backgrounds are transparent black or [[_ALPHA]] 0. Use [[_DONTBLEND]] or [[CLS]] for opaque!'''
 
 
-* When evaluating a True value, an IF value < 0 statement is NOT necessary for return values not 0.
-
-
-<center>''' Truth table of the BASIC Logical Operators:'''</center>
-
-{{Template:LogicalTruthTable}}
-
-
-<center>'''Boolean Conditional Operators:'''</center>
-* [[AND (boolean)|AND]] can be used to add extra conditions to a boolean statement evaluation. Both must be True.
-* [[OR (boolean)|OR]] can be used to add alternate conditions to a boolean statement evaluation. One must be True.
-* Parenthesis are allowed inside of boolean statements to clarify an evaluation.
-* '''Note that Basic returns -1 for True and 0 for False.'''
-
-
-
-''Example 1:'' Using 2 different boolean evaluations to determine a leap year.
-
+{{PageExamples}}
+''Example:'' Finding the alpha transparency level in a 32 bit screen using an [[_RGBA]]  [[_UNSIGNED]] [[LONG]] color value.
 {{CodeStart}} '' ''
- INPUT "Enter a year greater than 1583: ", annum$
- Y = {{Cl|VAL}}(annum$)
- leap1 = (Y {{Cl|MOD}} 4 = 0 AND Y {{Cl|MOD}} 100 <> 0) OR (Y {{Cl|MOD}} 400 = 0)
- leap2 = (Y {{Cl|MOD}} 4 = 0) - (Y {{Cl|MOD}} 100 = 0) + (Y {{Cl|MOD}} 400 = 0)
- PRINT "Year = "; annum$, "Leap1 = "; leap1, "Leap2 = "; leap2 '' ''
+{{Cl|SCREEN}} {{Cl|_NEWIMAGE}}(640, 480, 32)
+
+clr~& = {{Cl|_RGBA}}(255, 0, 255, 192)
+{{Cl|PRINT}} "Color:"; clr~&
+
+{{Cl|COLOR}} clr~&
+{{Cl|PRINT}} "Alpha32:"; {{Cl|_ALPHA32}}(clr~&)
+
+{{Cl|END}} '' ''
 {{CodeEnd}}
+{{OutputStart}}{{text|Color: 3237937407|#FFFFFF}}
+{{text|Alpha32: 192|#FF00FF}}
+{{OutputEnd}}
+: ''Notes:'' The color value is equivalent to [[&H|hexadecimal]] &HC0FF00FF where &HC0 equals 192. [[_RGB]] alphas are always &HFF(255).
 
-''Explanation:'' Both boolean evaluations will return -1 if the year is a leap year. It is not simply every four years as many people think. That is checked by the first evaluation (Y MOD 4 = 0) of each. In new century years like 1900 (which was not a leapyear) there is only one leap year every 400 years. 100 is used with [[MOD]] to see if there is a remainder. When that is true, the boolean return of that part of the first evaluation will be 0. The second returns -1 (which is actually added). In both evaluations the result of (Y MOD 400 = 0) indicates a century leap year. 
+
+{{PageSeeAlso}}
+* [[_ALPHA]], [[_SETALPHA]]
+* [[_RGBA]], [[_RGBA32]] {{text|(set color with alpha)}}
+* [[_RED]], [[_GREEN]], [[_BLUE]]
+* [[_RED32]], [[_GREEN32]]. [[_BLUE32]]
+* [[_CLEARCOLOR]], [[_CLEARCOLOR (function)]]
+* [[Images]]
 
 
-:Entry year = 2000:
-
-::leap1 = (-1 AND 0) OR -1 = -1 ' the AND evaluation returns False(0) so the OR value is used.
-::leap2 = (-1) - (-1) + (-1) = -1 + 1 + -1 = -1
+{{PageNavigation}}

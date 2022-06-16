@@ -1,76 +1,56 @@
-{{DISPLAYTITLE:_ALLOWFULLSCREEN}}
-The [[_ALLOWFULLSCREEN]] statement allows setting the behavior of the ALT+ENTER combo.
+{{DISPLAYTITLE:_BLEND}}
+The [[_BLEND]] statement turns on 32 bit alpha blending for an image or screen mode and is on by default.
 
 
 {{PageSyntax}}
-: [[_ALLOWFULLSCREEN]] [{_STRETCH|_SQUAREPIXELS|OFF|_ALL}][, {_SMOOTH|OFF|_ALL}]
+: [[_BLEND]] [{{Parameter|imageHandle&}}]
+
+===Parameters===
+* {{Parameter|imageHandle&}} refers to an image in memory. If not specified, the current destination page (See [[_DEST]]) is affected.
 
 
 {{PageDescription}}
-* Calling the statement with no parameters enables all four possible full screen modes (and is the default state when a program is started): both [[_STRETCH]] ([[_SMOOTH]] and [[_OFF]]) and [[_SQUAREPIXELS]] ([[_SMOOTH]] and [[_OFF]]).
-** Using [[_ALLOWFULLSCREEN]] [[_ALL]], [[_ALL]] has the same effect.
-* [[_ALLOWFULLSCREEN]] only affects the behavior of ALT+ENTER. The [[_FULLSCREEN]] statement is not bound by [[_ALLOWFULLSCREEN]]'s settings so all modes can be accessed programmatically.
-* To limit just the mode but allow both _SMOOTH + _OFF antialiasing modes, pass just the first parameter: ''Example:'' [[_ALLOWFULLSCREEN]] _SQUAREPIXELS
-* To allow multiple modes with _SMOOTH or _OFF as default, pass just the second parameter. ''Example:'' [[_ALLOWFULLSCREEN]] , _SMOOTH
-* Any possible permutation of the parameters is allowed.
-* With [[_ALLOWFULLSCREEN]] _OFF you can trap Alt+Enter manually in your program and reassign it. See example 2 below.
-
-
-==Availability==
-* '''Version 1.3 and up'''.
+* Alpha blending is on by default when loading a .PNG image to a 32-bit surface.
+* Normally it is used to turn blending on after a previous [[_DONTBLEND]] call.
+* [[_BLEND]] can only be used on 32-bit surfaces, otherwise it will produce the error [[ERROR Codes|Illegal Function Call]].
+* '''Note: [[_DONTBLEND]] is faster than the default [[_BLEND]] unless you really need to use it in 32 bit.'''
+* '''32 bit screen surface backgrounds (black) have zero [[_ALPHA]] so that they are transparent when placed over other surfaces.'''
 
 
 {{PageExamples}}
-''Example 1:'' Allowing only one fullscreen mode with square pixels and no antialiasing:
+''Example:''
 {{CodeStart}}
-{{Cl|_ALLOWFULLSCREEN}} {{Cl|_SQUAREPIXELS}}, {{Cl|OFF}}
+{{Cl|SCREEN (statement)|SCREEN}} {{Cl|_NEWIMAGE}}(640, 480, 32)
+
+'{{Cl|CLS}} , {{Cl|_RGB}}(128, 128, 128) 'change background color for other results
+
+{{Cl|_DONTBLEND}}
+
+bg& = {{Cl|POINT}}(0, 0)
+{{Cl|PRINT}} {{Cl|_RED}}(bg&), {{Cl|_GREEN}}(bg&), {{Cl|_BLUE}}(bg&), {{Cl|_ALPHA}}(bg&)
+
+{{Cl|LINE}} (100, 100)-(200, 200), {{Cl|_RGBA32}}(255, 128, 0, 128), BF
+
+{{Cl|LINE}} (440, 100)-(540, 200), {{Cl|_RGBA32}}(0, 0, 255, 64), BF
+
+K$ = {{Cl|INPUT$}}(1)
+
+{{Cl|_BLEND}}
+
+{{Cl|LINE}} (270, 300)-(370, 400), {{Cl|_RGBA32}}(255, 128, 0, 128), BF
+m& = {{Cl|POINT}}(303, 302)
+{{Cl|PRINT}} {{Cl|_RED}}(m&), {{Cl|_GREEN}}(m&), {{Cl|_BLUE}}(m&), {{Cl|_ALPHA}}(m&)
+K$ = {{Cl|INPUT$}}(1)
+
+{{Cl|LINE}} (270, 300)-(370, 400), {{Cl|_RGBA32}}(0, 0, 255, 64), BF
+m& = {{Cl|POINT}}(303, 302)
+{{Cl|PRINT}} {{Cl|_RED}}(m&), {{Cl|_GREEN}}(m&), {{Cl|_BLUE}}(m&), {{Cl|_ALPHA}}(m&)
 {{CodeEnd}}
 
-
-''Example 2:'' Disabling _FULLSCREEN with Alt+ENTER so the combo can be manually trapped:
-{{CodeStart}}
-{{Cl|DO}}
-    {{Cl|CLS}}
-
-    {{Cl|LOCATE}} 7
-    {{Cl|PRINT}} "    - Press ALT+ENTER to test trapping the combo..."
-    {{Cl|PRINT}} "    _ Press SPACEBAR to allow fullscreen again..."
-
-    k& = {{Cl|_KEYHIT}}
-
-    {{Cl|IF}} k& = 13 {{Cl|THEN}}
-        {{Cl|IF}} {{Cl|_KEYDOWN}}(100307) {{Cl|OR}} {{Cl|_KEYDOWN}}(100308) {{Cl|THEN}}
-            altEnter = altEnter + 1
-        {{Cl|END IF}}
-    {{Cl|ELSEIF}} k& = 32 {{Cl|THEN}}
-        fullscreenEnabled = {{Cl|NOT}} fullscreenEnabled
-    {{Cl|END IF}}
-
-    {{Cl|LOCATE}} 14
-    {{Cl|IF}} fullscreenEnabled {{Cl|THEN}}
-        {{Cl|_ALLOWFULLSCREEN}} {{Cl|_ALL}}, {{Cl|_ALL}}
-        altEnter = 0
-        {{Cl|PRINT}} "_ALLOWFULLSCREEN _ALL, _ALL"
-
-        {{Cl|LOCATE}} 18
-        {{Cl|PRINT}} "ALT+ENTER will trigger all four fullscreen modes now."
-    {{Cl|ELSE}}
-        {{Cl|_ALLOWFULLSCREEN}} {{Cl|OFF}}
-        {{Cl|PRINT}} "_ALLOWFULLSCREEN OFF"
-    {{Cl|END IF}}
-
-    {{Cl|IF}} altEnter {{Cl|THEN}}
-        {{Cl|LOCATE}} 18
-        {{Cl|PRINT}} "ALT+ENTER manually trapped"; altEnter; "times."
-    {{Cl|END IF}}
-
-    {{Cl|_DISPLAY}}
-    {{Cl|_LIMIT}} 30
-{{Cl|LOOP}}
-{{CodeEnd}}
 
 {{PageSeeAlso}}
-* [[_FULLSCREEN]], [[_SMOOTH (function)]]
+* [[_DONTBLEND]], [[_BLEND (function)]]
+* [[Images]]
 
 
 {{PageNavigation}}

@@ -1,41 +1,53 @@
-The [[DEFLNG]] statement defines all variables with names starting with the specified letter (or letter range) AS [[LONG]] variables instead of the [[SINGLE]] type default.
+'''Concatenation''' is a process where literal or variable [[STRING]] values are combined using the [[+]] operator.
 
 
-==Legacy support==
-* '''DEF''' statements ([[DEFDBL]], [[DEFSNG]], [[DEFLNG]], [[DEFINT]], [[DEFSTR]]) were used when storage space was a concern in older computers, as their usage could save up typing. Instead of {{InlineCode}}'''DIM a AS LONG, a2 AS LONG, a3 AS LONG'''{{InlineCodeEnd}}, simply having {{InlineCode}}'''DEFLNG A'''{{InlineCodeEnd}} in the code before using variables starting with letter '''A''' would do the same job.
-* '''For clarity, it is recommended to declare variables with meaningful names'''.
+''Usage:'' value$ = "Literal text" + string_variable$ + "more text."
 
 
-{{PageSyntax}}
-: [[DEFLNG]] {{Parameter|letter}}[-{{Parameter|range}}], {{Parameter|letter2}}[-{{Parameter|range2}}], [...]
+* The [[STRING]] values added can be literal or string variable values or a string [[FUNCTION]] value.
+* When combining string values in a variable definition, concatenation MUST be used!
+* Literal or variable numerical values cannot be used in string concatenation. 
+* A numerical value can be changed to a string value using the [[STR$]](number), [[CHR$]](code), [[HEX$]], [[OCT$]], [[MKI$]], [[MKS$]], [[MKD$]], [[MKL$]], [[_MK$]] or [[VARPTR$]] functions.
+* [[PRINT]] does not require any concatenation, but it can be used instead of using [[semicolon]]s where strings are combined ONLY.
+* String values CANNOT be subtracted from a value! Use [[LEFT$]], [[RIGHT$]] or [[MID$]] to get portions of a string value.
 
 
-{{PageDescription}}
-* {{Parameter|letter}} (or {{Parameter|range}}) can be from A-Z or any other range, like '''G-M'''.
-* You can also use commas for specific undefined variable first letters.
-* Variables [[DIM]]ensioned as another variable type or that use type suffixes are not affected by [[DEFLNG]].
-* [[DEFLNG]] sets the [[type]] of all variable names with the starting letter(s) or letter ranges when encountered in the progression of the program (even in conditional statement blocks not executed and subsequent [[SUB]] procedures).
-* For [[_UNSIGNED]] [[LONG]], use [[_DEFINE]]
-* '''Warning: QBasic keyword names cannot be used as numerical variable names with or without the type suffix.'''
-
-
-==QBasic/QuickBASIC==
-* QBasic's IDE would add DEF statements before any [[SUB]] or [[FUNCTION]]. QB64 (like QBasic) will change all variable types in subsequent sub-procedures to that default variable type without giving a [[ERROR Codes|"Parameter Type Mismatch"]] warning or adding DEF statement to subsequent procedures. If you do not want that to occur, either remove that DEF statement or add the proper DEF type statements to subsequent procedures. May also affect [[$INCLUDE]] procedures.
-
-
-{{PageExamples}}
+''Example 1:'' Adding quotation marks to a string value using concatenation. Variables cannot be defined using semicolons! 
 {{CodeStart}}
-{{Cl|DEFLNG}} A, F-H, M
+quote$ = {{Cl|CHR$}}(34) + "Hello World!" + {{Cl|CHR$}}(34)
 
-'With the above, all variables with names starting with A, F, G, H and M
-'will be of type LONG, unless they have a type suffix
-'indicating another type or they are {{Cl|DIM|dimensioned}} differently
+{{Cl|PRINT}} "Bill Gates never said "; quote$; " when he answered the telephone!"
 {{CodeEnd}}
+{{OutputStart}}
+Bill Gates never said "Hello World!" when he answered the telephone!
+{{OutputEnd}}
 
 
-{{PageSeeAlso}} 
-* [[DEFSNG]], [[DEFDBL]], [[DEFINT]], [[DEFSTR]]
-* [[_DEFINE]]
+''Example 2:'' Inserting numerical values in a PRINT string with semicolons, PRINT USING and PRINT with concatenation.
+{{CodeStart}} '' ''
+name$ = "Billy"
+boxes% = 102
+sales! = 306.00
+template$ = "& sold ### boxes for $$####,.##."
+
+{{Cl|PRINT}} name$; " sold"; boxes%; "boxes for $"; sales!; "."
+{{Cl|PRINT USING}} template$; name$; boxes%; sales!
+{{Cl|PRINT}} name$ + " sold" + {{Cl|STR$}}(boxes%) + " boxes for $" + {{Cl|LTRIM$}}({{Cl|STR$}}(sales!)) + "." 
+{{CodeEnd}} '' ''
+{{OutputStart}}
+Billy sold 102 boxes for $ 306 .
+Billy sold 102 boxes for $306.00.
+Billy sold 102 boxes for $306.
+{{OutputEnd}}
+:''Explanation:'' Printed numerical values using semicolons have a space on each side. [[PRINT USING]] properly formats the string and displays the cent values when they are zero. [[STR$]] converts the number to a string and excludes the right number space, but leaves the sign space. [[LTRIM$]] eliminates the leading sign space between the string number and the $ dollar sign.
+
+
+
+''See also:''
+
+* [[PRINT]], [[PRINT USING]]
+* [[CHR$]], [[STR$]], [[VARPTR$]]
+* [[Semicolon]], [[Comma]]
 
 
 {{PageNavigation}}

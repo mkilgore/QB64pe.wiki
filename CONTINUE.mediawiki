@@ -1,32 +1,34 @@
-{{DISPLAYTITLE:_G2D}}
-The [[_G2D]] function converts a '''gradient''' value into a '''degree''' value. 
+{{DISPLAYTITLE:_CONTINUE}}
+
+The [[_CONTINUE]] statement is used in a [[DO...LOOP]], [[WHILE...WEND]] or [[FOR...NEXT]] block to skip the remaining lines of code in a block (without exiting it) and start the next iteration. It works as a shortcut to a [[GOTO]], but without the need for a [[line numbers|line label]]. 
 
 
 {{PageSyntax}}
-: {{Parameter|result}} = [[_G2D]]({{Parameter|num}})
+: [[_CONTINUE]]
 
 
-==Availability==
-* '''Version 1.000 and up.'''
+{{PageAvailability}}
+* '''QB64 1.2 and up''' (QB64 Team)
+* '''QBPE 0.5 and up''' (QB64 Phoenix Edition)
 
 
 {{PageExamples}}
-''Example:'' Coverting Gradients into Degree.
+''Example:''
 {{CodeStart}}
-INPUT "Give me an angle in Gradients ", D
-R = _G2D(D)
-PRINT "That angle in Degrees is "; R
+{{Cl|FOR}} i = 1 {{Cl|TO}} 10
+    {{Cl|IF}} i = 5 {{Cl|THEN}} {{Cl|_CONTINUE}}
+    {{Cl|PRINT}} i;
+{{Cl|NEXT}}
 {{CodeEnd}}
 {{OutputStart}}
-Give me an angle in Gradients 60
-That angle in Degrees is     54
+ 1  2  3  4  6  7  8  9  10
 {{OutputEnd}}
 
 
-{{PageSeeAlso}} 
-* [[_D2G]], [[_D2R]]
-* [[_G2R]]
-* [[_R2D]], [[_R2G]]
-
+{{PageSeeAlso}}
+* [[DO...LOOP]]
+* [[WHILE...WEND]]
+* [[FOR...NEXT]]
+* [[GOTO]]
 
 {{PageNavigation}}

@@ -1,24 +1,37 @@
-{{DISPLAYTITLE:_SNDPLAY}}
-The [[_SNDPLAY]] statement plays a sound designated by a file handle created by [[_SNDOPEN]].
+The [[ABS]] function returns the unsigned numerical value of a variable or literal value.
 
 
 {{PageSyntax}}
-: [[_SNDPLAY]] {{Parameter|handle&}}
+:{{Parameter|positive}} = [[ABS]]({{Parameter|numericalValue}})
 
 
 {{PageDescription}}
-* Make sure that the {{Parameter|handle&}} value is not 0 before attempting to play it.
+* [[ABS]] always returns positive numerical values. The value can be any numerical type.
+* Often used to keep a value positive when necessary in a program. 
+* Use [[SGN]] to determine a value's sign when necessary.
+* '''QB64''' allows programs to return only positive [[_UNSIGNED]] variable values using a [[DIM]] or [[_DEFINE]] statement.
 
 
 {{PageExamples}}
-''Example:'' Checking a handle value before playing
+''Example:'' Finding the absolute value of positive and negative numerical values.
 {{CodeStart}} '' ''
- {{Cl|IF...THEN|IF}} h& {{Cl|THEN}} {{Cl|_SNDPLAY}} h& '' ''
+a = -6
+b = -7
+c = 8
+{{Cl|IF...THEN|IF}} a < 0 {{Cl|THEN}} a = {{Cl|ABS}}(a)
+b = {{Cl|ABS}}(b)
+c = {{Cl|ABS}}(c)
+{{Cl|PRINT}} a, b, c '' ''
 {{CodeEnd}}
+{{OutputStart}} 6        7        8
+{{OutputEnd}}
 
 
 {{PageSeeAlso}}
-* [[_SNDOPEN]], [[_SNDPAUSE]], [[_SNDPLAYING]]
+* [[SGN]], [[DIM]]
+* [[_UNSIGNED]]
+* [[_DEFINE]]
+* [[Mathematical Operations]]
 
 
 {{PageNavigation}}

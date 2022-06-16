@@ -1,49 +1,73 @@
-{{DISPLAYTITLE:_WIDTH (function)}}
-The [[_WIDTH (function)|_WIDTH]] function returns the width of an image handle or of the current write page.
+The '''COMMAND$''' function returns the command line argument(s) passed when a program is run.
 
 
-{{PageSyntax}}
-: {{Parameter|columns&}} = [[_WIDTH (function)|_WIDTH]][({{Parameter|imageHandle&}})]
+{{PageSyntax}} 
+: {{Parameter|commandLine$}} = [[COMMAND$]][(count%)]
 
 
 {{PageDescription}}
-* If {{Parameter|imageHandle&}} is omitted, it's assumed to be the handle of the current [[SCREEN]] or write page.
-* To get the width of the current program [[SCREEN|screen]] window use zero for the handle value or nothing: {{Parameter|columns&}} = [[_WIDTH (function)|_WIDTH]](0) ''or'' {{Parameter|columns&}} = [[_WIDTH (function)|_WIDTH]]
-* If the image specified by {{Parameter|imageHandle&}} is in text only([[SCREEN]] 0) mode, the number of characters per row is returned.
-* If the image specified by {{Parameter|imageHandle&}} is in graphics mode, the number of pixels per row is returned. 
-* If {{Parameter|imageHandle&}} is an invalid handle, then an [[ERROR Codes|invalid handle error]] is returned.
-* The last visible pixel coordinate of a program [[SCREEN|screen]] is '''[[_WIDTH (function)|_WIDTH]] - 1'''.
+* The [[STRING]] return value is anything typed after a program's executable file name in command line (or using the [[RUN]] statement).
+* Unlike QuickBASIC, '''QB64''' does not return all [[UCASE$|uppercase]] values so keep that in mind when checking parameters.
+* In '''QB64''', COMMAND$ works as an array to return specific elements passed to the command line. COMMAND$(2) would return the second parameter passed at the command line. Arguments can contain spaces if they are passed inside quotation marks. This can be used to properly retrieve file names and arguments which contain spaces.
+* Use the [[_COMMANDCOUNT]] function to find the number of parameters passed to a program via the command line. See ''Example 2'' below.
 
 
 {{PageExamples}}
-''Example:'' A SUB program that centers text in any graphic screen mode except text mode [[SCREEN (statement)|SCREEN]] 0.
-
+''Example 1:'' Compile both programs. ProgramA [[RUN]]s ProgramB with a parameter passed following the filename: 
 {{CodeStart}}
+{{Cl|LOCATE}} 12, 36: {{Cl|PRINT}} "ProgramA"
 
- s& = {{Cl|_NEWIMAGE}}(800, 600, 256)
- SCREEN s&
- Align 15, 5, s&, "This text is centered on the screen!"
+{{Cl|LOCATE}} 23, 25: {{Cl|PRINT}} "Press any key to run ProgramB"
+K$ = {{Cl|INPUT$}}(1)
+{{Cl|RUN}} "ProgramB FS"  'pass FS parameter to ProgramB in QB64 or QB4.5
 
- SUB Align (Tcolor, Trow, mode&, txt$)    
-   center& = {{Cl|_WIDTH (function)|_WIDTH}} (mode&) \ 2     'returns pixels in graphic modes 
-   MaxCol = (center& \ 8) + 1              'screen text width = 8 pixels
-   Tcol = MaxCol - ({{Cl|LEN}}(txt$) \ 2)
-   {{Cl|COLOR}} Tcolor: {{Cl|LOCATE}} Trow, Tcol: {{Cl|PRINT}} txt$;  
- END SUB
-
+{{Cl|SYSTEM}}
 {{CodeEnd}}
+: ''ProgramB'' checks for fullscreen parameter pass in QB64 and goes full screen. 
+{{CodeStart}} '' ''
+{{Cl|LOCATE}} 17, 36: {{Cl|PRINT}} "ProgramB"
+parameter$ = {{Cl|UCASE$}}({{Cl|COMMAND$}}) 'UCASE$ is needed in QB64 only, as QB4.5 will always return upper case
+{{Cl|LOCATE}} 20, 33: {{Cl|PRINT}} "Parameter = " + parameter$
+{{Cl|IF...THEN|IF}} {{Cl|LEFT$}}(parameter$, 2) = "FS" {{Cl|THEN}} {{Cl|_FULLSCREEN}} 'parameter changes to full screen
 
-: ''Explanation:'' [[_NEWIMAGE]] enlarges a screen to 800 pixels wide which is what [[_WIDTH (function)|_WIDTH]] function will return. The center is 800 \ 2 or 400. Since the text width is 8 pixels, that is divided by 8 to get 50 as the center text column. Then half of the text length is subtracted to find the starting text print [[LOCATE]] column.
+{{Cl|END}} '' ''
+{{CodeEnd}}
+{{OutputStart}}
+                                    ProgramB
 
 
-: ''Note:'' The screen handle parameter is required because using no handle could assume other page handles created by functions like [[_NEWIMAGE]] or [[_PUTIMAGE]]. Use the correct handle in the SUB call! When using SCREEN 0, the MaxCol variable is not needed because _WIDTH returns the number of text columns, not pixels. Use the center value and add 1. '''Tcol = (center& + 1) - LEN(txt$) \ 2'''
 
+                                 Parameter = FS.EXE
+{{OutputEnd}}
+
+
+''Example 2:'' Program gets the number of parameters passed to the program, and then prints those parameters to the screen one at a time. 
+{{CodeStart}}count = {{Cl|_COMMANDCOUNT}}
+{{Cl|FOR...NEXT|FOR}} c = 1 {{Cl|TO}} count
+    {{Cl|PRINT}} {{Cl|COMMAND$}}(c) 'or process commands sent
+{{Cl|NEXT}}
+{{CodeEnd}}
+{{OutputStart}}-1
+a data file
+{{OutputEnd}}
+: ''Explanation: If we start ''ThisProgram.exe'' with the command line '''ThisProgram -l "a data file"''', COMMAND$ will return a single string of "-1 a data file" which might be hard to process and interpret properly, but COMMAND$(1) would return "-l" and COMMAND$(2) would return the quoted "a data file" option as separate entries for easier parsing and processing.
+
+
+''Example 3:'' As part of the command array syntax, you can also just read the array to see how many commands were sent (or simply check [[_COMMANDCOUNT]]): 
+{{CodeStart}}DO
+    count = count + 1
+    cmd$ = {{Cl|COMMAND$}}(count)
+    {{Cl|IF...THEN|IF}} cmd$ = "" {{Cl|THEN}} {{Cl|EXIT DO}} 'read until an empty return
+    {{Cl|PRINT}} cmd$ 'or process commands sent
+{{Cl|LOOP}}
+count = count - 1 'save the number of parameters sent to this program when run
+{{CodeEnd}}
 
 
 {{PageSeeAlso}}
-* [[_HEIGHT]], [[_LOADIMAGE]], [[_NEWIMAGE]]
-* [[WIDTH]]
-* [[Bitmaps]]
+* [[SHELL]], [[RUN]]
+* [[UCASE$]], [[LCASE$]]
+* [[_COMMANDCOUNT]]
 
 
 {{PageNavigation}}

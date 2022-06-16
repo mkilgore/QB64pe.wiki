@@ -1,10 +1,23 @@
-'''Boolean''' statements are numerical evaluations that return True (-1 or NOT 0) or False (0) values that can be used in other calculations.
+{{DISPLAYTITLE:_ACOSH}}
+The [[_ACOSH]] returns the nonnegative arc hyperbolic cosine of {{Parameter|x!}}, expressed in radians.
 
 
-:::::::''Basic Returns:''
-* True evaluations return -1. [[NOT]] 0 = -1 in Basic. Can be used to increment a value.
-* For positive True results, subtract it, multiply it by a negative value or use [[ABS]].
-* False evaluations return 0. Watch out for [[ERROR Codes|"Division by 0" errors]]!
+{{PageSyntax}}
+: {{Parameter|return_value!}} = [[_ACOSH]]({{Parameter|x!}})
+
+{{PageSeeAlso}}
+* [[_D2G]] {{text|(degree to gradient}}, [[_D2R]] {{text|(degree to radian)}}
+* [[_G2D]] {{text|(gradient to degree)}}, [[_G2R]] {{text|(gradient to degree)}}
+* [[_R2D]] {{text|(radian to degree)}}, [[_R2G]] {{text|(radian to gradient)}}
+* [[COS]] {{text|(cosine)}}, [[SIN]] {{text|(sine)}}, [[TAN]] {{text|(tangent)}}
+* [[_ACOS]] {{text|(arc cosine)}}, [[_ASIN]] {{text|(arc sine)}}, [[ATN]] {{text|(arc tangent)}}
+* [[_ASINH]] {{text|(arc hyperbolic  sine)}}, [[_ATANH]] {{text|(arc hyperbolic  tangent)}}
+* [[_ATAN2]] {{text|(Compute arc tangent with two parameters)}}
+* [[_HYPOT]] {{text|(hypotenuse)}}
+*[[Mathematical Operations]]
+*[[Mathematical_Operations#Derived_Mathematical_Functions|Derived Mathematical Functions]]
 
 
-{{Template:RelationalTable}}
+{{PageNavigation}}
+
+[[Category:Latest]]

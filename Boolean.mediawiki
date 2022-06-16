@@ -1,143 +1,89 @@
-{{DISPLAYTITLE:_CLIPBOARD$}}
-The [[_CLIPBOARD$]] function returns the current Operating System's clipboard contents as a [[STRING]].
+'''Boolean''' statements are numerical evaluations that return True (-1 or NOT 0) or False (0) values that can be used in other calculations.
 
 
-{{PageSyntax}}
-:{{Parameter|result$}} = [[_CLIPBOARD$]]
+;''Basic Returns:''
+* True evaluations return -1. [[NOT]] 0 = -1 in Basic. Can be used to increment a value.
+* For positive True results, subtract it, multiply it by a negative value or use [[ABS]].
+* False evaluations return 0. Watch out for [[ERROR Codes|"Division by 0" errors]]!
 
 
-{{PageDescription}}
-* Text returned can contain the entire contents of a copied file or web page or text from a previous [[_CLIPBOARD$ (statement)|_CLIPBOARD$]] statement.
-* The string returned can also contain formatting like CRLF ([[CHR$]](13) + [[CHR$]](10)) end of line characters.
-* The clipboard can be used to copy, paste and communicate between running programs.
+{{Template:RelationalTable}}
 
 
-{{PageExamples}}
-''Example 1:'' Passing a string value between two running programs no matter where they are located.
-: ''Program1:''
+* When evaluating a True value, an IF value < 0 statement is NOT necessary for return values not 0.
+
+
+<center>''' Truth table of the BASIC Logical Operators:'''</center>
+
+{{Template:LogicalTruthTable}}
+
+
+<center>'''Boolean Conditional Operators:'''</center>
+* [[AND (boolean)|AND]] can be used to add extra conditions to a boolean statement evaluation. Both must be True.
+* [[OR (boolean)|OR]] can be used to add alternate conditions to a boolean statement evaluation. One must be True.
+* Parenthesis are allowed inside of boolean statements to clarify an evaluation.
+* '''Note that Basic returns -1 for True and 0 for False.'''
+
+
+
+''Example 1:'' Using 2 different boolean evaluations to determine a leap year.
+
 {{CodeStart}} '' ''
-{{Cl|PRINT}} "Start Program2 to read your text entries! Empty entry quits!"
-{{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "Entry program started!"            'set clipboard initially
-
-DO
-  {{Cl|LINE INPUT}} "Enter some text to send to other program: ", text$
-  {{Cl|IF...THEN|IF}} text$ = "" {{Cl|THEN}} {{Cl|EXIT DO}}
-  {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = text$
-{{Cl|LOOP}}
-
-{{Cl|SYSTEM}} '' ''
+ INPUT "Enter a year greater than 1583: ", annum$
+ Y = {{Cl|VAL}}(annum$)
+ leap1 = (Y {{Cl|MOD}} 4 = 0 AND Y {{Cl|MOD}} 100 <> 0) OR (Y {{Cl|MOD}} 400 = 0)
+ leap2 = (Y {{Cl|MOD}} 4 = 0) - (Y {{Cl|MOD}} 100 = 0) + (Y {{Cl|MOD}} 400 = 0)
+ PRINT "Year = "; annum$, "Leap1 = "; leap1, "Leap2 = "; leap2 '' ''
 {{CodeEnd}}
-:''Program2:''
-{{CodeStart}}
-{{Cl|PRINT}} "Enter text in Program1 and this program will read it. Esc key quits!"
 
-DO: {{Cl|_LIMIT}} 100
-  text$ = {{Cl|_CLIPBOARD$}}                       'function returns clipboard contents
-  {{Cl|IF...THEN|IF}} {{Cl|LEN}}(text$) {{Cl|THEN}} 
-     {{Cl|PRINT}} text$
-     {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = ""                       'clear clipboard after a read
-  {{Cl|END IF}}
-{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|INKEY$}} = {{Cl|CHR$}}(27)
-
-{{Cl|END}}  '' ''
-{{CodeEnd}}
-:''Explanation:'' Compile and run both programs at once to see the interaction. You could also run them on different paths.
+''Explanation:'' Both boolean evaluations will return -1 if the year is a leap year. It is not simply every four years as many people think. That is checked by the first evaluation (Y MOD 4 = 0) of each. In new century years like 1900 (which was not a leapyear) there is only one leap year every 400 years. 100 is used with [[MOD]] to see if there is a remainder. When that is true, the boolean return of that part of the first evaluation will be 0. The second returns -1 (which is actually added). In both evaluations the result of (Y MOD 400 = 0) indicates a century leap year. 
 
 
-''Example 2: A minimized program that pops up when Ctrl + Shift is entered anytime in '''Windows''' and adds clipboard text to be Pasted:
+;Entry year = 2000
+:leap1 = (-1 AND 0) OR -1 = -1 ' the AND evaluation returns False(0) so the OR value is used.
+:leap2 = (-1) - (-1) + (-1) = -1 + 1 + -1 = -1
+
+;Entry year = 1900
+: leap1 = (-1 AND 0) OR 0 = 0 OR 0 = 0
+: leap2 = (-1) - (-1) + (0) = -1 + 1 + 0 = 0
+
+
+
+''Example 2:'' Moving an [[ASCII]] character using the arrow keys and boolean statements to determine the new coordinate.
 {{CodeStart}} '' ''
-'"ClippyBoard" program uses GetKeyState Win API to monitor a specific key combination.
-'This demo will maximize the window and focus on program when Shift+A is pressed.
+{{Cl|SCREEN}} 12
+{{Cl|COLOR}} 7
+{{Cl|LOCATE}} 11, 20: {{Cl|PRINT}} "Using Screen 12 here to be in 80 X 30 coordinates mode"
+{{Cl|LOCATE}} 13, 6: {{Cl|PRINT}} "Simple Example of Alternative programming without IF-{{Cl|THEN}}-{{Cl|ELSE}} Statements"
+{{Cl|LOCATE}} 15, 1: {{Cl|PRINT}} "Use the four Cursor keys to move the yellow cursor, text will not be disturbed"
+{{Cl|LOCATE}} 17, 12: {{Cl|PRINT}} "When you {{Cl|END}} the program with the ESC key, cursor will disappear"
 
-{{Cl|DECLARE DYNAMIC LIBRARY}} "user32"
-  {{Cl|FUNCTION}} FindWindowA%& ({{Cl|BYVAL}} ClassName {{Cl|AS}} {{Cl|_OFFSET}}, WindowName$) 'find process handle by title
-  {{Cl|FUNCTION}} GetKeyState% ({{Cl|BYVAL}} nVirtKey {{Cl|AS}} {{Cl|LONG}}) 'Windows virtual key presses
-  {{Cl|FUNCTION}} ShowWindow& ({{Cl|BYVAL}} hwnd {{Cl|AS}} {{Cl|_OFFSET}}, {{Cl|BYVAL}} nCmdShow {{Cl|AS}} {{Cl|LONG}}) 'maximize process
-  {{Cl|FUNCTION}} GetForegroundWindow%& 'find currently focused process handle
-  {{Cl|FUNCTION}} SetForegroundWindow& ({{Cl|BYVAL}} hwnd {{Cl|AS}} {{Cl|_OFFSET}}) 'set foreground window process(focus)
-{{Cl|DECLARE LIBRARY|END DECLARE}}
+cordx% = 40
+cordy% = 15
 
-title$ = "Clippy Clipboard (Ctrl+Shift)" 'title of program window
-{{Cl|_TITLE}} title$ 'set program title
-hwnd%& = FindWindowA(0, title$ + {{Cl|CHR$}}(0)) 'find this program's process handle
+{{Cl|DO...LOOP|DO}}
+oldcordx% = cordx%
+oldcordy% = cordy%
+p% = {{Cl|SCREEN (function)|SCREEN}}(cordy%, cordx%) 'get ASCII character code at present position
+{{Cl|COLOR}} 14: {{Cl|LOCATE}} cordy%, cordx%: {{Cl|PRINT}} {{Cl|CHR$}}(178); 'print cursor character to position
 
-{{Cl|SCREEN}} 13
-{{Cl|_SCREENMOVE}} {{Cl|_SCREENMOVE|_MIDDLE}}
+{{Cl|WHILE}} cordx% = oldcordx% {{Cl|AND (boolean)|AND}} cordy% = oldcordy% {{Cl|AND (boolean)|AND}} k$ <> {{Cl|CHR$}}(27)
+k$ = {{Cl|INKEY$}}
+cordx% = cordx% + (k$ = ({{Cl|CHR$}}(0) + "K") {{Cl|AND (boolean)|AND}} cordx% > 1) + {{Cl|ABS}}(k$ = ({{Cl|CHR$}}(0) + "M") {{Cl|AND (boolean)|AND}} cordx% < 80)
+cordy% = cordy% + (k$ = ({{Cl|CHR$}}(0) + "H") {{Cl|AND (boolean)|AND}} cordy% > 1) + {{Cl|ABS}}(k$ = ({{Cl|CHR$}}(0) + "P") {{Cl|AND (boolean)|AND}} cordy% < 30)
+{{Cl|WEND}}
 
-{{Cl|COLOR}} 10: {{Cl|PRINT}}
-{{Cl|PRINT}} " Press Ctrl+Shift to see clipboard menu."
+{{Cl|COLOR}} 7: {{Cl|LOCATE}} oldcordy%, oldcordx%: {{Cl|PRINT}} {{Cl|CHR$}}(p%); 'replace overwritten screen characters
 
-{{Cl|_DELAY}} 4
-x& = ShowWindow&(hwnd%&, 2) 'minimize
-
-{{Cl|DO...LOOP|DO}}: {{Cl|_LIMIT}} 30 'save CPU usage while waiting for key press
-
-  {{Cl|IF...THEN|IF}} GetKeyState(16) < 0 {{Cl|AND (boolean)|AND}} GetKeyState(17) < 0 {{Cl|THEN}} '<==== Shift+A
-    FGwin%& = GetForegroundWindow%& 'get current process in focus
-    y& = ShowWindow&(hwnd%&, 1) 'maximize minimized program
-
-    {{Cl|IF...THEN|IF}} FGwin%& <> hwnd%& {{Cl|THEN}} z& = SetForegroundWindow&(hwnd%&) 'set focus when necessary
-    {{Cl|_DELAY}} 1
-    GetKey
-    x& = ShowWindow&(hwnd%&, 2) 'minimize after letter key entry
-    {{Cl|COLOR}} 10: {{Cl|PRINT}}
-    {{Cl|PRINT}} " Press Ctrl+Shift to see clipboard menu."
-  {{Cl|END IF}}
-{{Cl|LOOP}}
+{{Cl|LOOP}} {{Cl|UNTIL}} k$ = {{Cl|CHR$}}(27) '' ''
+{{CodeEnd}}
+{{small|Code by AlgoreIthm}}
 
 
-{{Cl|SUB}} GetKey
-{{Cl|CLS}}
-{{Cl|COLOR}} 12: {{Cl|PRINT}}: {{Cl|PRINT}} {{Cl|_CLIPBOARD$}}
-{{Cl|DO...LOOP|DO}}: {{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|INKEY$}} = ""
-{{Cl|_DELAY}} 1
-{{Cl|CLS}}
-{{Cl|COLOR}} 11: {{Cl|PRINT}} "Select a letter clipboard option:"
-{{Cl|PRINT}}
-{{Cl|PRINT}} "A = Address"
-{{Cl|PRINT}} "C = Cell phone"
-{{Cl|PRINT}} "E = Email"
-{{Cl|PRINT}} "F = First Name"
-{{Cl|PRINT}} "H = Home phone"
-{{Cl|PRINT}} "L = Last Name"
-{{Cl|PRINT}} "N = Name"
-{{Cl|PRINT}} "M = MAC address"
-{{Cl|PRINT}} "P = Password"
-{{Cl|PRINT}} "W = Work name"
-{{Cl|PRINT}} "X = QUIT!"
-{{Cl|PRINT}} "Z = Zip code"
-{{Cl|COLOR}} 14: {{Cl|PRINT}}
-{{Cl|PRINT}} "Another letter will skip or X = {{Cl|EXIT}}!"
-
-K$ = {{Cl|UCASE$}}({{Cl|INPUT$}}(1))
-
-{{Cl|SELECT CASE}} K$  'The following text should be your personal user info:
-  {{Cl|CASE}} "A": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "my address"
-  {{Cl|CASE}} "C": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "cell number"
-  {{Cl|CASE}} "E": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "myemail"
-  {{Cl|CASE}} "F": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "formal name"
-  {{Cl|CASE}} "H": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "home number"
-  {{Cl|CASE}} "L": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "lastname"
-  {{Cl|CASE}} "M": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "modempassword"
-  {{Cl|CASE}} "N": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "name"
-  {{Cl|CASE}} "P": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "password"
-  {{Cl|CASE}} "X": {{Cl|END}}
-  {{Cl|CASE}} "Z": {{Cl|_CLIPBOARD$ (statement)|_CLIPBOARD$}} = "zipcode"
-{{Cl|END SELECT}}
-{{Cl|CLS}}
-{{Cl|PRINT}}
-{{Cl|PRINT}}
-{{Cl|COLOR}} 14: {{Cl|PRINT}} {{Cl|_CLIPBOARD$}}
-{{Cl|BEEP}}
-{{Cl|_DELAY}} 2
-{{Cl|END SUB}} '' ''
-{{CodeEnd}}{{small|Code by Ted Weissgerber}}
-: ''Explanation:'' The program will run minimized until Ctrl + Shift is entered and will pop up to ask for a letter choice that contains the text you want in the clipboard. More letter choices can be added. Text can be pasted into a web page or entry box and the program will minimize until it is needed later. The program uses very little resources!
-
-
-{{PageSeeAlso}}
-* [[_CLIPBOARD$ (statement)]]
-* [[_CLIPBOARDIMAGE (function)]], [[_CLIPBOARDIMAGE]] (statement)
+''See also:'' 
+* [[IF...THEN]], [[SELECT CASE]]
+* [[Binary]], [[ABS]], [[SGN]]
+* [[AND]], [[OR]], [[XOR]]
 
 
 {{PageNavigation}}

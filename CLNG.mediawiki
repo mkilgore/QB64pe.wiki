@@ -1,46 +1,36 @@
-{{DISPLAYTITLE:_TOGLEBIT}}
-The [[_TOGGLEBIT]] function is used to toggle a specified bit of a numerical value.
+The [[CLNG]] function rounds decimal point numbers up or down to the nearest [[LONG]] integer value. 
 
 
 {{PageSyntax}}
-:{{Parameter|result}} = [[_TOGGLEBIT]]({{Parameter|numericalVariable}}, {{Parameter|numericalValue}})
+: {{Parameter|value&}} = [[CLNG]]({{Parameter|expression}})
 
 
 {{Parameters}}
-* {{Parameter|numericalVariable}} is the variable to toggle the bit of and can be of the following types: [[_BYTE]], [[INTEGER]], [[LONG]], or [[_INTEGER64]].
-* Integer values can be signed or [[_UNSIGNED]].
-* {{Parameter|numericalValue}} the number of the bit to be set.
+* {{Parameter|expression}} is any [[TYPE]] of literal or variable numerical value or mathematical calculation.
 
 
 {{PageDescription}}
-* Can be used to manually manipulate individual bits of an integer value by toggling their state.
-* A bit set to 1 is changed to 0 and a bit set to 0 is changed to 1.
-* Bits start at 0 (so a [[_BYTE]] has bits 0 to 7, [[INTEGER]] 0 to 15, and so on)
-
-==Availability==
-* '''Version 1.4 and up'''.
+* Used when integer values exceed 32767 or are less than -32768.
+* Values greater than .5 are rounded up; .5 or lower are rounded down. 
+* CLNG can return normal [[INTEGER]] values under 32768 too.
+* Use it when a number could exceed normal [[INTEGER]] number limits.
 
 
 {{PageExamples}}
-''Example 1:''
-{{CodeStart}}A~%% = 0 '{{Cl|_UNSIGNED}} {{Cl|_BYTE}}
-{{Cl|PRINT}} A~%%
-A~%% = {{Cl|_TOGGLEBIT}}(A~%%,4) 'toggle the fourth bit of A~%%
-{{Cl|PRINT}} A~%%
-A~%% = {{Cl|_TOGGLEBIT}}(A~%%,4) 'toggle the fourth bit of A~%%
-{{Cl|PRINT}} A~%%
+{{CodeStart}}
+ a& = {{Cl|CLNG}}(2345678.51)
+ {{Cl|PRINT}}
 {{CodeEnd}}
+
 {{OutputStart}}
- 0
- 16
- 0
+ 2345679 
 {{OutputEnd}}
 
 
-
 {{PageSeeAlso}}
-* [[_SHL]], [[_SHR]], [[INTEGER]], [[LONG]]
-* [[_SETBIT]], [[_BYTE]], [[_INTEGER64]]
-* [[_RESETBIT]], [[_READBIT]]
+* [[CINT]], [[INT]] 
+* [[CSNG]], [[CDBL]]
+* [[_ROUND]]
+
 
 {{PageNavigation}}

@@ -1,43 +1,30 @@
-{{DISPLAYTITLE:_LASTWHEEL}}
-The [[_LASTWHEEL]] function returns the number of wheels a specified number INPUT device on your computer has.
+The [[$NOPREFIX]] metacommand allows all QB64 functions and statements to be used without the leading underscore (_).
 
 
 {{PageSyntax}}
-: {{Parameter|wheelCount%}} = [[_LASTWHEEL]]({{Parameter|deviceNumber}})
+:[[$NOPREFIX]]
 
 
-* Returns the number of wheels that can be used on a specified device number within the number of [[_DEVICES]] found.
-* A valid number can be sent to the [[_WHEEL]] function to find any relative positive or negative wheel movements. 
-* The devices are listed in a numerical order determined by the OS and can be read by the [[_DEVICE$]] function.
-* '''The [[_DEVICES]] function must be read before using _LASTWHEEL or an [[ERROR Codes|"Illegal Function Call" error]] may occur.'''
-* Devices include keyboard (reported as 1), mouse (reported as 2), joysticks, game pads and multiple stick game controllers.
+{{PageDescription}}
+* QB64-specific keywords are by default prefixed with an underscore, in order to differentiate them from legacy keywords inherited from QBasic/QuickBASIC 4.5.
+* The convention exists in order to allow older code to be loaded and compiled in QB64 without naming conflicts with existing variables or constants.
+* If you are writing new code with QB64, and not importing code from QBasic/QuickBASIC 4.5, [[$NOPREFIX]] allows you to reduce typing by not having to use underscores in modern keywords.
+* '''SUB _GL''' still must be prefixed.
+* When [[$NOPREFIX]] is used, QB64 keywords can be used both with or without the leading underscore, so that both [[_DISPLAY]] and [[_DISPLAY|DISPLAY]] are valid in the same program, for example.
+* [[$NOPREFIX]] must be the first non-comment and non-whitespace line in a program.
+** Since QB64 2.0 respectively QBPE 0.5 [[$NOPREFIX]] can be placed anywhere in a program.
 
 
-{{PageExamples}}
-''Example:'' Checking for the system's input devices and number of wheels available.
-{{CodeStart}} '' ''
-devices = {{Cl|_DEVICES}}  'MUST be read in order for other 2 device functions to work!
-PRINT "Number of input devices found ="; devices
-FOR i = 1 TO devices
-  PRINT {{Cl|_DEVICE$}}(i)
-  IF {{Cl|INSTR}}({{Cl|_DEVICE$}}(i), "[WHEEL]") THEN PRINT "Wheels:"; {{Cl|_LASTWHEEL}}(i)
-NEXT '' ''
-{{CodeEnd}}
-{{OutputStart}}Number of input devices found = 2
-[KEYBOARD][BUTTON]
-[MOUSE][BUTTON][AXIS][WHEEL]
-Wheels: 3
-{{OutputEnd}}
-: ''Note:'' A mouse may have 3 wheels listed when there is only one scroll wheel.
+{{PageAvailability}}
+* '''QB64 1.4 and up''' (QB64 Team)
+* '''QBPE 0.5 and up''' (QB64 Phoenix Edition)
 
 
 {{PageSeeAlso}}
-* [[_LASTBUTTON]], [[_LASTAXIS]]
-* [[_AXIS]], [[_BUTTON]], [[_WHEEL]]
-* [[_DEVICE$]], [[_DEVICES]]
-* [[_MOUSEBUTTON]]
-* [[STRIG]], [[STICK]]
-* [[ON STRIG(n)]], [[STRIG(n)]]
+* [[Keyword Reference - Alphabetical]]
+* [[Metacommand]]
 
 
 {{PageNavigation}}
+
+[[Category:Latest]]
