@@ -1,0 +1,1 @@
+<a href="{{{1}}}.html" title="{{{2|{{{1}}}}}}"><span style="color:#87cefa;">{{{2|{{{1}}}}}}</span></a>

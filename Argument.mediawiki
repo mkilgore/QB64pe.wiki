@@ -1,0 +1,53 @@
+'''Concatenation''' is a process where literal or variable [[STRING]] values are combined using the [[+]] operator.
+
+
+''Usage:'' value$ = "Literal text" + string_variable$ + "more text."
+
+
+* The [[STRING]] values added can be literal or string variable values or a string [[FUNCTION]] value.
+* When combining string values in a variable definition, concatenation MUST be used!
+* Literal or variable numerical values cannot be used in string concatenation. 
+* A numerical value can be changed to a string value using the [[STR$]](number), [[CHR$]](code), [[HEX$]], [[OCT$]], [[MKI$]], [[MKS$]], [[MKD$]], [[MKL$]], [[_MK$]] or [[VARPTR$]] functions.
+* [[PRINT]] does not require any concatenation, but it can be used instead of using [[semicolon]]s where strings are combined ONLY.
+* String values CANNOT be subtracted from a value! Use [[LEFT$]], [[RIGHT$]] or [[MID$]] to get portions of a string value.
+
+
+''Example 1:'' Adding quotation marks to a string value using concatenation. Variables cannot be defined using semicolons! 
+{{CodeStart}}
+quote$ = {{Cl|CHR$}}(34) + "Hello World!" + {{Cl|CHR$}}(34)
+
+{{Cl|PRINT}} "Bill Gates never said "; quote$; " when he answered the telephone!"
+{{CodeEnd}}
+{{OutputStart}}
+Bill Gates never said "Hello World!" when he answered the telephone!
+{{OutputEnd}}
+
+
+''Example 2:'' Inserting numerical values in a PRINT string with semicolons, PRINT USING and PRINT with concatenation.
+{{CodeStart}} '' ''
+name$ = "Billy"
+boxes% = 102
+sales! = 306.00
+template$ = "& sold ### boxes for $$####,.##."
+
+{{Cl|PRINT}} name$; " sold"; boxes%; "boxes for $"; sales!; "."
+{{Cl|PRINT USING}} template$; name$; boxes%; sales!
+{{Cl|PRINT}} name$ + " sold" + {{Cl|STR$}}(boxes%) + " boxes for $" + {{Cl|LTRIM$}}({{Cl|STR$}}(sales!)) + "." 
+{{CodeEnd}} '' ''
+{{OutputStart}}
+Billy sold 102 boxes for $ 306 .
+Billy sold 102 boxes for $306.00.
+Billy sold 102 boxes for $306.
+{{OutputEnd}}
+:''Explanation:'' Printed numerical values using semicolons have a space on each side. [[PRINT USING]] properly formats the string and displays the cent values when they are zero. [[STR$]] converts the number to a string and excludes the right number space, but leaves the sign space. [[LTRIM$]] eliminates the leading sign space between the string number and the $ dollar sign.
+
+
+
+''See also:''
+
+* [[PRINT]], [[PRINT USING]]
+* [[CHR$]], [[STR$]], [[VARPTR$]]
+* [[Semicolon]], [[Comma]]
+
+
+{{PageNavigation}}

@@ -1,0 +1,60 @@
+<center><b>Template is a literal or variable <a href="STRING.html" title="STRING">string</a> using the following formatting characters:</b>
+<p><br />
+</p>
+<table border="1&#93;&#93;">
+
+<tbody><tr>
+<td>&#160;&#160;<b>&amp;</b></td>
+<td>Prints an entire string value. <a href="STRING.html" title="STRING">STRING</a> length should be limited as template width will vary.
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>\ &#160;\</b></td>
+<td>Denotes the start and end point of a fixed string area with spaces between(<a href="LEN.html" title="LEN">LEN</a> = spaces + 2).
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>!</b></td>
+<td>Prints only the leading character of a string value. Exclamation points require underscore prefix.
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>#</b></td>
+<td>Denotes a numerical digit. An appropriate number of digits should be used for values received.
+</td></tr>
+<tr>
+<td><b>^^^^</b></td>
+<td>After # digits prints numerical value in exponential E+xx format. Use  <b>^^^^^</b> for E+xxx values.<span style="color:red">*</span>
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>.</b></td>
+<td>Period sets a number's decimal point position. Digits following determine <a href="CINT.html" title="CINT">rounded</a> value accuracy.
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>,.</b></td>
+<td><a href="Comma.html" title="Comma">Comma</a> to left of decimal point, prints a comma every 3 used # digit places left of the decimal point.
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>+</b></td>
+<td>Plus sign denotes the position of the number's sign. + or - will be displayed.
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>-</b></td>
+<td>Minus sign (dash) placed after the number, displays only a negative value's sign.
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>$$</b></td>
+<td>Prints a dollar sign immediately before the highest non-zero # digit position of the numerical value.
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>**</b></td>
+<td>Prints an asterisk in any leading empty spaces of a numerical value. Adds 2 extra digit positions.
+</td></tr>
+<tr>
+<td>&#160;<b>**$</b></td>
+<td>Combines ** and $$. Negative values will display minus sign to left of $.
+</td></tr>
+<tr>
+<td>&#160;&#160;<b>_</b></td>
+<td><a href="Underscore.html" title="Underscore">Underscore</a> preceding a format symbol prints those symbols as literal string characters.
+</td></tr></tbody></table>
+<p><b>Note: Any string character not listed above will be printed as a literal text character.</b>
+</p>
+<span style="color:red">*</span> Any # decimal point position may be specified. The exponent is adjusted with significant digits left-justified. </center>
