@@ -1,0 +1,42 @@
+The [[UCASE$]] function outputs an all-uppercase version of a [[STRING]].
+
+
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+:''result$'' = [[UCASE$]](''text$'')
+
+
+== Description ==
+* Used to guarantee that all alphabetical characters in a [[STRING]] are capitalized.
+* Does not affect non-alphabetical characters.
+
+
+== Examples ==
+''Example:'' The following code guarantees that all letter key entries are capitalized:
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">PRINT "Do you want to continue? (y/n)"
+
+DO...LOOP
+    K$ = UCASE$(INKEY$)
+DO...LOOP DO...LOOP K$ = "Y" OR K$ = "N"
+</pre>
+|}
+
+
+== See also ==
+* [[LCASE$]] <span style="color:#888888;">(lower case)</span>
+* [[INKEY$]]
+* [[INPUT$]]
+
+
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
