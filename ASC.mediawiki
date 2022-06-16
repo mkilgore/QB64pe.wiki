@@ -1,25 +1,30 @@
 The [[ASC]] function returns the [[ASCII]] code number of a certain [[STRING]] text character or a keyboard press.
 
 
-{{PageSyntax}}
-: {{Parameter|code%}} = [[ASC]]({{Parameter|text$}}[, {{Parameter|position%}}])
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''code%'' = [[ASC]](''text$''[, ''position%''])
 
 
-* {{Parameter|text$}} [[STRING|string]] character parameter must have a length of at least 1 byte or an error occurs. 
-* '''In QB64''' the optional byte {{Parameter|position%}} [[INTEGER]] parameter greater than 0 can specify the ASCII code of any character in a string to be returned.
-* If the optional {{Parameter|position%}} parameter is omitted, ASC will return the [[ASCII]] code of the first [[STRING]] character.
+* ''text$'' [[STRING|string]] character parameter must have a length of at least 1 byte or an error occurs. 
+* '''In QB64''' the optional byte ''position%'' [[INTEGER]] parameter greater than 0 can specify the ASCII code of any character in a string to be returned.
+* If the optional ''position%'' parameter is omitted, ASC will return the [[ASCII]] code of the first [[STRING]] character.
 * [[ASCII]] code [[INTEGER]] or [[_UNSIGNED]] [[_BYTE]] values returned range from 0 to 255. 
 * ASC returns 0 when reading [[ASCII]] 2 byte codes returned by [[INKEY$]] when the arrow, function, Home/Page keys are used. 
-** Use QB64's {{Parameter|position%}} parameter to read the second byte if necessary. {{Text|IF ASC(key$) <nowiki>=</nowiki> 0 THEN byte2 <nowiki>=</nowiki> ASC(key$, 2)|green}}
+** Use QB64's ''position%'' parameter to read the second byte if necessary. <span style="color:green;">IF ASC(key$) <nowiki>=</nowiki> 0 THEN byte2 <nowiki>=</nowiki> ASC(key$, 2)</span>
 * In '''QB64''' ASC string byte position reads are about '''5 times faster''' than [[MID$]] when parsing strings. See [[MID$]] ''Example 2''.
 
 
-{{PageErrors}}
+=== Errors ===
 * If the function is used to read an '''empty string value''' an illegal function call [[ERROR Codes|error]] will occur. [[INKEY$]] returns an empty string when a key is not pressed.
-* '''QB64''''s {{Parameter|position%}} parameters must range from 1 to the [[LEN|length]] of the string being read or an illegal function call [[ERROR Codes|error]] will occur.
+* '''QB64''''s ''position%'' parameters must range from 1 to the [[LEN|length]] of the string being read or an illegal function call [[ERROR Codes|error]] will occur.
 
 
-{{WhiteStart}}'                                '''ASCII Keyboard Codes'''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">'                                '''ASCII Keyboard Codes'''
 '
 '''' Esc  F1  F2  F3  F4  F5  F6  F7  F8  F9  F10  F11  F12  Sys ScL Pause'''                  
 '  27 +59 +60 +61 +62 +63 +64 +65 +66 +67 +68  +133 +134   -   -    -
@@ -40,13 +45,16 @@ The [[ASC]] function returns the [[ASCII]] code number of a certain [[STRING]] t
 '                                                                   ''     48        46''
 '
 ' '''    ''Italics'' = LCase/NumLock On  ____________  + = 2 Byte: CHR$(0) + CHR$(code)'''
-'{{small|NOTE: The above commented table can be copied and pasted directly into the QB64 IDE}}
-{{WhiteEnd}} 
+'<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">NOTE: The above commented table can be copied and pasted directly into the QB64 IDE</span></center>
+</pre>
+|} 
 
 
 <center>'''[[ASCII#Two_Byte_Codes|Two Byte Ctrl, Alt and Shift + Function key combinations]]'''</center>
 
-{{WhiteStart}}                    '''Two Byte Characters        Key                 CHR$(0) + "?" '''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">                    '''Two Byte Characters        Key                 CHR$(0) + "?" '''
 
                     CHR$(0) + CHR$(16-50)      [Alt] + letter       
                     CHR$(0) + CHR$(59)         [F1]                 ";"
@@ -84,24 +92,31 @@ The [[ASC]] function returns the [[ASCII]] code number of a certain [[STRING]] t
                     CHR$(0) + CHR$(138)        [Ctrl] + [F12]       "è"
                     CHR$(0) + CHR$(139)        [Alt] + [F11]        "ï"
                     CHR$(0) + CHR$(140)        [Alt] + [F12]        "î"
-{{WhiteEnd}}
+</pre>
+|}
 :In '''QB64''', [[CVI]] can be used to get the [[_KEYDOWN]] 2-byte code value. Example: IF _KEYDOWN([[CVI]]([[CHR$]](0) + "P")) THEN
 
 
-{{PageExamples}}
+== Examples ==
 ''Example 1:'' How ASC can be used to find any ASCII code in a string of characters using QB64.
-{{CodeStart}} '' ''
- {{Cl|PRINT}} ASC("A")
- {{Cl|PRINT}} ASC("Be a rockstar")
- {{Cl|PRINT}} ASC("QB64 is not only COMPATIBLE, it can find any part of the string!", 18) '' ''
-{{CodeEnd}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+ PRINT ASC("A")
+ PRINT ASC("Be a rockstar")
+ PRINT ASC("QB64 is not only COMPATIBLE, it can find any part of the string!", 18) '' ''
+</pre>
+|}
 
 ''Returns:''
-{{OutputStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
  65
  66
  67
-{{OutputEnd}}
+</pre>
+|}
 
 ''Explanation:'' The ASCII code for "A" is 65 and the ASCII code for "B" is 66, ASCII code for "C" is 67 and the "C" is at position 18 in the string.
 
@@ -110,51 +125,57 @@ The [[ASC]] function returns the [[ASCII]] code number of a certain [[STRING]] t
 
 ''Example 2:'' Reading the ASCII and two byte code combinations with ASC in '''QB64'''.
 
-{{CodeStart}} '' ''
-Q$ = {{Cl|CHR$}}(34) ' quote character
-{{Cl|COLOR}} 10: {{Cl|LOCATE}} 5, 22: {{Cl|PRINT}} "Press some keys or combinations!"
-{{Cl|COLOR}} 13: {{Cl|LOCATE}} 23, 30: {{Cl|PRINT}} "Escape key Quits"
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+Q$ = CHR$(34) ' quote character
+COLOR 10: LOCATE 5, 22: PRINT "Press some keys or combinations!"
+COLOR 13: LOCATE 23, 30: PRINT "Escape key Quits"
 DO
-   DO: {{Cl|SLEEP}}: key$ = {{Cl|INKEY$}}: {{Cl|LOOP}} {{Cl|UNTIL}} key$ <> "" ' prevent ASC empty string read error
-   code% = {{Cl|ASC}}(key$): {{Cl|COLOR}} 11: {{Cl|LOCATE}} 10, 10
-   {{Cl|IF...THEN|IF}} code% {{Cl|THEN}}    ' ASC returns any value greater than 0
-    {{Cl|PRINT}} "{{Cl|CHR$}}(" + {{Cl|LTRIM$}}({{Cl|STR$}}(code%)) + ")" + {{Cl|SPACE$}}(13): 
-    {{Cl|IF...THEN|IF}} code% > 8 {{Cl|AND (boolean)|AND}} code% < 14 {{Cl|THEN}} code% = 32    ' unprintable control codes
-    {{Cl|COLOR}} 14: {{Cl|LOCATE}} 10, 50: {{Cl|PRINT}} {{Cl|CHR$}}(code%) + {{Cl|SPACE$}}(13)        
-   {{Cl|ELSE}}: {{Cl|PRINT}} "{{Cl|CHR$}}(0) + {{Cl|CHR$}}(" + {{Cl|LTRIM$}}({{Cl|STR$}}({{Cl|ASC}}(key$, 2))) + ")"
-    {{Cl|COLOR}} 14: {{Cl|LOCATE}} 10, 50: {{Cl|PRINT}} "{{Cl|CHR$}}(0) + " + Q$ + {{Cl|CHR$}}({{Cl|ASC}}(key$, 2)) + Q$
-   {{Cl|END IF}}
-{{Cl|LOOP}} {{Cl|UNTIL}} code% = 27 '' '
+   DO: SLEEP: key$ = INKEY$: LOOP UNTIL key$ <> "" ' prevent ASC empty string read error
+   code% = ASC(key$): COLOR 11: LOCATE 10, 10
+   IF...THEN code% THEN    ' ASC returns any value greater than 0
+    PRINT "CHR$(" + LTRIM$(STR$(code%)) + ")" + SPACE$(13): 
+    IF...THEN code% > 8 AND (boolean) code% < 14 THEN code% = 32    ' unprintable control codes
+    COLOR 14: LOCATE 10, 50: PRINT CHR$(code%) + SPACE$(13)        
+   ELSE: PRINT "CHR$(0) + CHR$(" + LTRIM$(STR$(ASC(key$, 2))) + ")"
+    COLOR 14: LOCATE 10, 50: PRINT "CHR$(0) + " + Q$ + CHR$(ASC(key$, 2)) + Q$
+   END IF
+LOOP UNTIL code% = 27 '' '
 
-{{CodeEnd}}
-{{small|Code by Ted Weissgerber}}
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Ted Weissgerber</span></center>
 ''Explanation:'' The keypress read loop checks that ASC will not read an empty string. That would create a program error. [[SLEEP]] reduces CPU memory usage between keypresses. Normal byte codes returned are indicated by the IF statement when ASC returns a value. Otherwise the routine will return the two byte ASCII code. The extended keyboard keys(Home pad, Arrow pad and Number pad), Function keys or Ctrl, Alt or Shift key combinations will return two byte codes. Ctrl + letter combinations will return control character codes 1 to 26.
 
 
 ''Example 3:'' Reading only numerical values input by a program user.
-{{CodeStart}}
- DO: {{Cl|SLEEP}} ' requires a keypress to run loop once
-   K$ = {{Cl|{{Cl|INKEY$}}}}
-   code = {{Cl|ASC}}(K$)
-   {{Cl|IF...THEN|IF}} code >= 48 {{Cl|AND (boolean)|AND}} code <= 57 {{Cl|THEN}} entry$ = entry$ + {{Cl|{{Cl|CHR$}}}}(code) ' numbers only
-   {{Cl|IF...THEN|IF}} code = 46 {{Cl|AND (boolean)|AND}} flag = 0 {{Cl|THEN}} 
-      entry$ = entry$ + K$: flag = 1: mark = {{Cl|LEN}}(entry$) ' decimal point
-   {{Cl|END IF}}
-   L = {{Cl|{{Cl|LEN}}}}(entry$) ' check entry length for possible backspace
-   {{Cl|IF...THEN|IF}} code = 8 {{Cl|AND (boolean)|AND}} L > 0 {{Cl|THEN}} ' backspace pressed and entry has a length
-     entry$ = {{Cl|{{Cl|MID$}}}}(entry$, 1, L - 1) ' remove one character from entry$
-     {{Cl|IF...THEN|IF}} L - 1 < mark {{Cl|THEN}} flag = 0 ' allow another decimal point if removed.
-     {{Cl|LOCATE}} 10, {{Cl|POS}}(0) - 1: {{Cl|PRINT}} {{Cl|{{Cl|SPACE$}}}}(1); ' remove character from screen
-   {{Cl|END IF}}
-   {{Cl|LOCATE}} 10, 10: {{Cl|PRINT}} entry$; 
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+ DO: SLEEP ' requires a keypress to run loop once
+   K$ = [[INKEY$|<span style="color:#87cefa;">INKEY$</span>]]
+   code = ASC(K$)
+   IF...THEN code >= 48 AND (boolean) code <= 57 THEN entry$ = entry$ + [[CHR$|<span style="color:#87cefa;">CHR$</span>]](code) ' numbers only
+   IF...THEN code = 46 AND (boolean) flag = 0 THEN 
+      entry$ = entry$ + K$: flag = 1: mark = LEN(entry$) ' decimal point
+   END IF
+   L = [[LEN|<span style="color:#87cefa;">LEN</span>]](entry$) ' check entry length for possible backspace
+   IF...THEN code = 8 AND (boolean) L > 0 THEN ' backspace pressed and entry has a length
+     entry$ = [[MID$|<span style="color:#87cefa;">MID$</span>]](entry$, 1, L - 1) ' remove one character from entry$
+     IF...THEN L - 1 < mark THEN flag = 0 ' allow another decimal point if removed.
+     LOCATE 10, POS(0) - 1: PRINT [[SPACE$|<span style="color:#87cefa;">SPACE$</span>]](1); ' remove character from screen
+   END IF
+   LOCATE 10, 10: PRINT entry$; 
    ' display present entry to user(semicolon required for correct POS return)
- {{Cl|LOOP}} {{Cl|UNTIL}} code = 13 {{Cl|AND}} L '' ''
-{{CodeEnd}}
+ LOOP UNTIL code = 13 AND L '' ''
+</pre>
+|}
 
 ''Explanation:'' [[SLEEP]] waits for a keypress allowing background programs to use the processor time. It also keeps the press in the keyboard buffer for [[INKEY$]] to read and guarantees that ASC will not read an empty string value to create an error. Filtered codes 48 to 57 are only number characters. One decimal point is allowed by using the flag. Code 8 is a backspace request which is ignored if the entry has no characters. If it is allowed it removes the last character from the entry and the screen. The loop exits when the user presses the [Enter] key and the entry has a length.
 
 
-{{Parameter|See also:'' }}
+''See also:'' ''
 * [[ASC (statement)]]
 * [[_KEYHIT]], [[_KEYDOWN]]
 * [[MID$]], [[CHR$]], [[INKEY$]]
@@ -163,4 +184,11 @@ DO
 * [[Scancodes]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

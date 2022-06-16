@@ -2,62 +2,122 @@ The [[AND (boolean)|AND]] conditonal operator is used to include another evaluat
 
 
 
-{{PageSyntax}}
-: IF {{Parameter|condition}} [[AND (boolean)|AND]] {{Parameter|condition2}}
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: IF ''condition'' [[AND (boolean)|AND]] ''condition2''
 
 
-{{PageDescription}}
-* If {{Parameter|condition}} [[AND (boolean)|AND]] {{Parameter|condition2}} are true then the evaluation returns true (-1).
-* {{Parameter|condition}} and {{Parameter|condition2}} can also contain their own AND evaluations.
+== Description ==
+* If ''condition'' [[AND (boolean)|AND]] ''condition2'' are true then the evaluation returns true (-1).
+* ''condition'' and ''condition2'' can also contain their own AND evaluations.
 * Both the IF evaluation and the AND evaluation must be true for the statement to be true.
 * Statements can use parenthesis to clarify an evaluation.
 * [[AND (boolean)]] and [[OR (boolean)]] cannot be used to combine command line operations.
 * Not to be confused with the [[AND]] and [[OR]] numerical operations.
 
 
-{{RelationalTable}}
+<center><b>Relational Operators:</b></center>
+<table align="center" border="1">
+<tr>
+<th>Symbol
+</th>
+<th>Condition
+</th>
+<th>Example Usage
+</th></tr>
+<tr>
+<td align="center">&lt;</td>
+<td>&#160;Less than</td>
+<td>&#160;IF a &lt; b THEN
+</td></tr>
+<tr>
+<td align="center">&gt;</td>
+<td>&#160;Greater than</td>
+<td>&#160;IF a &gt; b THEN
+</td></tr>
+<tr>
+<td align="center">=</td>
+<td>&#160;Equal</td>
+<td>&#160;IF a = b THEN
+</td></tr>
+<tr>
+<td align="center">&lt;=</td>
+<td>&#160;Less than or equal</td>
+<td>&#160;IF a &lt;= b THEN
+</td></tr>
+<tr>
+<td align="center">&gt;=</td>
+<td>&#160;Greater than or equal</td>
+<td>&#160;IF a &gt;= b THEN
+</td></tr>
+<tr>
+<td align="center">&lt;&gt;</td>
+<td>&#160;[[NOT]] equal</td>
+<td>&#160;IF a &lt;&gt; b THEN
+</td></tr></table>
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' Using AND in an IF statement.
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 
 a% = 100
 b% = 50
 
-{{Cl|IF...THEN|IF}} a% > b% {{Cl|AND (boolean)|AND}} a% < 200 {{Cl|THEN}} {{Cl|PRINT}} "True"
+IF...THEN a% > b% AND (boolean) a% < 200 THEN PRINT "True"
 
-{{CodeEnd}}
-{{OutputStart}}
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
 True
-{{OutputEnd}}
+</pre>
+|}
 ''Explanation:'' Both condition evaluations must be true for the code to be executed.
 
 
 ''Example:'' Using a AND a more complex way.
-{{CodeStart}} '' ''
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
 a% = 100
 b% = 50
 c% = 25
 d% = 50
 e% = 100
 
-{{Cl|IF...THEN|IF}} (a% > b% {{Cl|AND (boolean)|AND}} b% > c%) {{Cl|AND (boolean)|AND}} (c% < d% {{Cl|AND (boolean)|AND}} d% < e%) {{Cl|THEN}}
-{{Cl|PRINT}} "True"
-{{Cl|ELSE}}
-{{Cl|PRINT}} "False"
-{{Cl|END IF}} '' ''
-{{CodeEnd}}
-{{OutputStart}}
+IF...THEN (a% > b% AND (boolean) b% > c%) AND (boolean) (c% < d% AND (boolean) d% < e%) THEN
+PRINT "True"
+ELSE
+PRINT "False"
+END IF '' ''
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
 True
-{{OutputEnd}}
+</pre>
+|}
 ''Explanation:'' The evaluations in the paranteses are evaluated first then the evaluation ''of'' the paranteses takes place, since all evaluations return True the IF...THEN evaluation returns True. If any of the evaluations returned False then the IF...THEN evaluation would also return False.
 
 
-{{PageSeeAlso}}
-* [[AND]], [[OR]] {{text|(logical operators)}}
+== See also ==
+* [[AND]], [[OR]] <span style="color:#888888;">(logical operators)</span>
 * [[OR (boolean)]], [[XOR (boolean)]]
 * [[IF...THEN]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

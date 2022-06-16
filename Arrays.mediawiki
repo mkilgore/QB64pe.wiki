@@ -56,102 +56,126 @@ How good are you at counting from zero? This might seem like a simple question, 
 Arrays in QuickBASIC 4.5 and QBasic are limited to 32767 elements, while arrays in '''QB64''' are limited to 2147483647 elements (over 2 billion). When the 64-bit version of QB64 is implemented 9223372036854775807 elements will be the limit (but only on 64-bit systems).
 
 
-{{KW|DIM}} reserves the array's name, variable type and number of elements in memory before the array is used. DIM reserves a {{KW|STATIC}} (unchangeable) array unless the {{KW|$DYNAMIC}} (changeable) metacommand is used at the program's start or {{KW|REDIM}} was used to dimension the array originally.
+[[DIM]] reserves the array's name, variable type and number of elements in memory before the array is used. DIM reserves a [[STATIC]] (unchangeable) array unless the [[$DYNAMIC]] (changeable) metacommand is used at the program's start or [[REDIM]] was used to dimension the array originally.
 
 
 ''Example 1:'' Dimensions an array named 'Array' that is capable of holding 101 integer values including element 0.
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 
-{{Cl|DIM}} Array(100) AS {{Cl|INTEGER}}
+DIM Array(100) AS INTEGER
 
-{{CodeEnd}}
+</pre>
+|}
 
-An array starts at element 0 unless changed by {{KW|OPTION BASE}} 1 (which can set the start at 1), you can also define the start and end area by [[DIM]]ensioning within a range.
+An array starts at element 0 unless changed by [[OPTION BASE]] 1 (which can set the start at 1), you can also define the start and end area by [[DIM]]ensioning within a range.
 
 
 [[DIM]]ensioning with a range is possible also by using TO between the minimum and  highest elements. Arrays can start and end at any element(index) value up to 32767. '''QB64''' allows larger array sizes! 
 
 ''Example 2:'' dimensions an Integer array that can hold 100 values in indices 1 to 100.
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 
- {{Cl|DIM}} Array%(1 TO 100)
+ DIM Array%(1 TO 100)
 
-{{CodeEnd}}
+</pre>
+|}
 
 ''Note:'' The array type can also be designated by variable suffixes as % designates Integers above.
 
 
-{{KW|REDIM}} can be used to redimension a dynamic array. Any information contained in the array before the REDIM will be lost...however. In order to use {{KW|REDIM}}, the variable must have originally been dimensioned using {{KW|REDIM}}, or a {{KW|$DYNAMIC}} metacommand must be placed at the top of the program.
+[[REDIM]] can be used to redimension a dynamic array. Any information contained in the array before the REDIM will be lost...however. In order to use [[REDIM]], the variable must have originally been dimensioned using [[REDIM]], or a [[$DYNAMIC]] metacommand must be placed at the top of the program.
 
 ''Example 3:''
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
  
-{{Cl|OPTION BASE}} 1          ' placed before any arrays are dimensioned 
-{{Cl|REDIM}} Array$(1000)      ' REDIM creates a dynamic array
+OPTION BASE 1          ' placed before any arrays are dimensioned 
+REDIM Array$(1000)      ' REDIM creates a dynamic array
 
-{{CodeEnd}}
+</pre>
+|}
 
 
-'''QB64''' has a REDIM {{KW|_PRESERVE}} action which can be used in a REDIM statement in order to preserve the data information in the array. 
+'''QB64''' has a REDIM [[_PRESERVE]] action which can be used in a REDIM statement in order to preserve the data information in the array. 
 
 
 ''Example 4:'' REDIM without the _PRESERVE action erases the array contents
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 
- {{Cl|REM}} {{Cl|$DYNAMIC}}
- {{Cl|DIM}} array(20)
+ REM $DYNAMIC
+ DIM array(20)
  array(10) = 24
- {{Cl|PRINT}} array(10)
- {{Cl|REDIM}} {{Cl|_PRESERVE}} array(30)
- {{Cl|PRINT}} array(10)
- {{Cl|REDIM}} array(10)
- {{Cl|PRINT}} array(10)
+ PRINT array(10)
+ REDIM _PRESERVE array(30)
+ PRINT array(10)
+ REDIM array(10)
+ PRINT array(10)
 
-{{CodeEnd}}
+</pre>
+|}
 
-{{OutputStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
 24
 24
 0
-{{OutputEnd}}
+</pre>
+|}
 
 
-{{KW|_PRESERVE}} also allows the lowest index to be changed. The old starting index data value will always be in the lowest new index when the index range limits are changed.
+[[_PRESERVE]] also allows the lowest index to be changed. The old starting index data value will always be in the lowest new index when the index range limits are changed.
 
 
-''Example 5:'' Changing the starting index number using the {{KW|_PRESERVE}} action moves the data. 
+''Example 5:'' Changing the starting index number using the [[_PRESERVE]] action moves the data. 
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 
- {{Cl|REDIM}} Array$(1 TO 50)
+ REDIM Array$(1 TO 50)
  Array$(1) = "I'm number one!"
  Array$(50) = "I'm 50..."
- {{Cl|REDIM}} {{Cl|_PRESERVE}} Array$(51 TO 100)
+ REDIM _PRESERVE Array$(51 TO 100)
  PRINT Array$(51)              ' display new start index data
  PRINT Array$(100)             ' display new end data
 
-{{CodeEnd}}
+</pre>
+|}
 
-{{OutputStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
 I'm number one!
 I'm 50...
-{{OutputEnd}}
+</pre>
+|}
 
 
 
-''Example 6:'' The memory segment address of the array is defined in {{KW|DEF SEG}}.
+''Example 6:'' The memory segment address of the array is defined in [[DEF SEG]].
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 
- {{Cl|DEF SEG}} = {{Cl|VARSEG}}(array(0))
- offset = {{Cl|VARPTR}}(array(0)) 'program designated offset element 
-{{CodeEnd}}
+ DEF SEG = VARSEG(array(0))
+ offset = VARPTR(array(0)) 'program designated offset element 
+</pre>
+|}
 
-NOTE: If {{KW|OPTION BASE}} 1 is used change the 0 to 1. The array start index can be changed when some other data is indexed in the array.
+NOTE: If [[OPTION BASE]] 1 is used change the 0 to 1. The array start index can be changed when some other data is indexed in the array.
 
 
 <center>[[#toc|Return to Top]]</center>
@@ -162,7 +186,9 @@ Multiple dimensions are possible to create tables of values. QuickBASIC can use 
 
 <center>'''Otherwise the data is lost when a program closes.'''</center>
 
-{{TextStart}}
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputtext">
                              ''' TWO DIMENSIONAL ARRAY TABLES'''
 
     Setting up a car sales Database: The sales for each month as represented in an array.
@@ -190,26 +216,33 @@ Multiple dimensions are possible to create tables of values. QuickBASIC can use 
                 NEXT
 
 
-{{TextEnd}}
+</pre>
+|}
 
 
 ''Example 7:'' Creating a two-dimensional array. A comma separates each dimension size.
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 
-  {{Cl|DIM}} Array(12, 10)           ' 2 dimensions can hold 143 data values 
+  DIM Array(12, 10)           ' 2 dimensions can hold 143 data values 
 
-{{CodeEnd}}
+</pre>
+|}
 
 One dimension could hold the month number and the other the number of items sold in 10 categories.
 
 ''Example 8:'' Dimensioning using index ranges.
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 
-  {{Cl|DIM}} Array(1 TO 12, 1 TO 10) ' 2 dimensions can hold 120 data values
+  DIM Array(1 TO 12, 1 TO 10) ' 2 dimensions can hold 120 data values
 
-{{CodeEnd}}
+</pre>
+|}
 
 
 <center>[[#toc|Return to Top]]</center>
@@ -219,11 +252,13 @@ One dimension could hold the month number and the other the number of items sold
 Once an array is created, you have to put something in it. As you may have noticed, each element or index has an integer value associated with it. Array(number%) refers to just one element of the array no matter what type it is. '''Arrays CAN have negative numbered elements!'''
 
 You can place data into an array using several methods. The slowest method is directly placing data from the user. You can even use the array as the [[INPUT]] variable. It is recommended that ANY program user entries be limited to text as INPUT will give Redo from start errors if a user enters a string value when a numerical input was desired. Numerical string data can be converted from strings simply by using [[VAL]]. This creates less user errors! NOTE: '''QB64''' does not return a "Redo from start" error as [[INPUT]] monitors entries.
-{{CodeStart}} 
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> 
 
 DO
-{{Cl|INPUT}} "Enter your age: ", howold$ 
-age% = {{cl|VAL}}(howold$)
+INPUT "Enter your age: ", howold$ 
+age% = VAL(howold$)
 LOOP UNTIL age% > 0
 
 Playerage%(user%) = age%   'saves the players age to an indexed player number
@@ -232,7 +267,8 @@ PRINT Playerage%(user%)    'print array element to screen to verify entry
 
 user% = user% + 1          'increment user number when all data has been entered
 
-{{CodeEnd}}
+</pre>
+|}
 
 You could use several arrays to hold the player's name, high scores, etc. Once the data is in the array, it can be used until the program ends. Then the data is lost, but you can store the data to a file before closing the program simply by using a loop. See next section.
 
@@ -269,17 +305,20 @@ The next time a program is used, it can [[OPEN]] that file and quickly restore a
 
 The [[INTEGER]] array size can be estimated by multiplying the height by the width of the image area. To find the actual size needed you can use the following routine to count backwards until something is found in the array. The example below returns the array size required to create a 20 by 20 image:
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 wide& = 20: deep& = 20  'change the sizes for any image area
-{{Cl|DIM}} array(wide& * deep&) AS {{Cl|INTEGER}}
-{{Cl|LINE}} (0, 0)-(wide& - 1, deep& - 1), 12, B 'the box border is all that you need to color.
-{{Cl|GET (graphics statement)|GET}} (0, 0)-(wide& - 1, deep& - 1), array(0)
-{{Cl|FOR...NEXT|FOR}} s& = wide& * deep& {{Cl|TO}} 0 {{Cl|STEP}} -1
-  {{Cl|IF...THEN|IF}} array(s&) {{Cl|THEN}} arraysize& = s&: {{Cl|EXIT}} {{Cl|FOR...NEXT|FOR}}
-{{Cl|NEXT}}
-{{Cl|PRINT}} arraysize&
-{{Cl|END}} '' ''
-{{CodeEnd}}
+DIM array(wide& * deep&) AS INTEGER
+LINE (0, 0)-(wide& - 1, deep& - 1), 12, B 'the box border is all that you need to color.
+GET (graphics statement) (0, 0)-(wide& - 1, deep& - 1), array(0)
+FOR...NEXT s& = wide& * deep& TO 0 STEP -1
+  IF...THEN array(s&) THEN arraysize& = s&: EXIT FOR...NEXT
+NEXT
+PRINT arraysize&
+END '' ''
+</pre>
+|}
 <center>'''Note: QB64 can [[GET (graphics statement)|GET]] the entire SCREEN 12 area into one array!'''</center>
 
 
@@ -290,7 +329,7 @@ See also: [[Creating Sprite Masks]]
 
 ===SHARED Arrays===
 
-When array data is used with [[SUB]] or [[FUNCTION]] procedures they can be passed as parameters. When passed as parameters, a specific index or the entire array can be used. To specify an index, the array is passed with the element number. If the entire array is passed, the element brackets should be empty. Example: '''{{text|SUB SubName (ArrayName() AS INTEGER)|green}}'''
+When array data is used with [[SUB]] or [[FUNCTION]] procedures they can be passed as parameters. When passed as parameters, a specific index or the entire array can be used. To specify an index, the array is passed with the element number. If the entire array is passed, the element brackets should be empty. Example: '''<span style="color:green;">SUB SubName (ArrayName() AS INTEGER)</span>'''
 
 
 Arrays can also be [[SHARED]] by all procedures by using [[DIM]] [[SHARED]] when the array is created. This allows the array data to be used in the main procedure and all sub-procedures. 
@@ -308,18 +347,21 @@ Arrays can be created inside of [[SUB]] or [[FUNCTION]] procedures by using [[DI
 Arrays can be set as [[STATIC]] to retain the values when a sub-procedure is exited. The values will be retained until changed inside of the procedure. If the procedure creates it's own array, you can use a STATIC True or False variable to determine when to [[DIM]] or [[REDIM]] a STATIC array so that values are not lost every call. The ''Ready%'' variable below DIMs the array when the function is first used:
 
 
-{{CodeStart}} '' ''
-{{Cl|FUNCTION}} ScanKey% (scancode%)
-{{Cl|STATIC}} Ready%, keyflags%()
-{{Cl|IF}} {{Cl|NOT}} Ready% {{Cl|THEN}} {{Cl|REDIM}} keyflags%(0 {{Cl|TO}} 127): Ready% = -1 
-i% = {{Cl|INP}}({{Cl|&H}}60)  'read keyboard states
-{{Cl|IF}} (i% {{Cl|AND (boolean)|AND}} 128) {{Cl|THEN}} keyflags%(i% {{Cl|XOR (boolean)|XOR}} 128) = 0
-{{Cl|IF}} (i% {{Cl|AND (boolean)|AND}} 128) = 0 {{Cl|THEN}} keyflags%(i%) = -1
-K$ = {{Cl|INKEY$}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+FUNCTION ScanKey% (scancode%)
+STATIC Ready%, keyflags%()
+IF NOT Ready% THEN REDIM keyflags%(0 TO 127): Ready% = -1 
+i% = INP(&H60)  'read keyboard states
+IF (i% AND (boolean) 128) THEN keyflags%(i% XOR (boolean) 128) = 0
+IF (i% AND (boolean) 128) = 0 THEN keyflags%(i%) = -1
+K$ = INKEY$
 ScanKey% = keyflags%(scancode%)
-{{Cl|IF}} scancode% = 0 {{Cl|THEN}} Ready% = 0  'allows program to reset all values to 0 with a REDIM
-{{Cl|END FUNCTION}} '' ''
-{{CodeEnd}}
+IF scancode% = 0 THEN Ready% = 0  'allows program to reset all values to 0 with a REDIM
+END FUNCTION '' ''
+</pre>
+|}
 :''Explanation:'' The STATIC ''Ready%'' value is always 0 when a procedure is first run. [[NOT]] zero makes the IF statement True so the array is created. The ''Ready%'' value is then changed to anything but zero to make NOT ''Ready%'' False when the procedure is called again. The FUNCTION is referenced just like an array would be. The value it returns is either 0 or -1 to verify that a certain key was released or pressed respectively. The keyboard status is also updated in the array each call. If the ''scancode%'' sent is 0(a key scan code that does not exist), the array is reset(re-dimensioned) on the next call as ''Ready%'' is reset to zero.
 
 
@@ -331,11 +373,18 @@ ScanKey% = keyflags%(scancode%)
 [[_PRESERVE]] can preserve data when [[REDIM]] or [[$DYNAMIC]] is used to create dynamic arrays. The current array data can be preserved while changing the array element size. Increasing the size will preserve data inside of existing indices in the resized array. If the size is decreased, only the existing indices values will be preserved. '''The array [[TYPE]] and number of array dimensions cannot be changed!'''
 
 
-<center>'''{{text|REDIM _PRESERVE ArrayName(1 TO 100)|green}}'''</center>
+<center>'''<span style="color:green;">REDIM _PRESERVE ArrayName(1 TO 100)</span>'''</center>
 
 
 <center>[[#toc|Return to Top]]</center>
 
 ===See Also=== 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

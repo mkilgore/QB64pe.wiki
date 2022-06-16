@@ -156,13 +156,15 @@ __NOEDITSECTION__
 ==Control Characters==
 
 * [[INKEY$]] will return Control + letter key press combinations as the equivalent control characters or bold '''function keys''' listed below:
-{{WhiteStart}} CTRL + A = CHR$(1)   ?  StartHeader (SOH)    CTRL + B = CHR$(2)   ?  StartText         (STX)
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite"> CTRL + A = CHR$(1)   ?  StartHeader (SOH)    CTRL + B = CHR$(2)   ?  StartText         (STX)
  CTRL + C = CHR$(3)   ?  EndText     (ETX)    CTRL + D = CHR$(4)   ?  EndOfTransmit     (EOT)
  CTRL + E = CHR$(5)   ?  Enquiry     (ENQ)    CTRL + F = CHR$(6)   ?  Acknowledge       (ACK)
- CTRL + G = CHR$(7)   {{text|•|red}}  [[BEEP|Bell]]        (BEL)    CTRL + H = CHR$(8)   ?  '''[Backspace]'''       (BSP)
- CTRL + I = CHR$(9)   {{text|?|red}}  Horiz.Tab   '''[Tab]'''    CTRL + J = CHR$(10)  {{text|?|red}}  LineFeed(printer) (LF)
- CTRL + K = CHR$(11)  {{text|?|red}}  Vert. Tab   (VT)     CTRL + L = CHR$(12)  {{text|?|red}}  FormFeed(printer) (FF)
- CTRL + M = CHR$(13)  {{text|?|red}}  '''[Enter]'''     (CR)     CTRL + N = CHR$(14)  ?  ShiftOut          (SO)
+ CTRL + G = CHR$(7)   <span style="color:red;">•</span>  [[BEEP|Bell]]        (BEL)    CTRL + H = CHR$(8)   ?  '''[Backspace]'''       (BSP)
+ CTRL + I = CHR$(9)   <span style="color:red;">?</span>  Horiz.Tab   '''[Tab]'''    CTRL + J = CHR$(10)  <span style="color:red;">?</span>  LineFeed(printer) (LF)
+ CTRL + K = CHR$(11)  <span style="color:red;">?</span>  Vert. Tab   (VT)     CTRL + L = CHR$(12)  <span style="color:red;">?</span>  FormFeed(printer) (FF)
+ CTRL + M = CHR$(13)  <span style="color:red;">?</span>  '''[Enter]'''     (CR)     CTRL + N = CHR$(14)  ?  ShiftOut          (SO)
  CTRL + O = CHR$(15)  ¤  ShiftIn     (SI)     CTRL + P = CHR$(16)  ?  DataLinkEscape    (DLE)
  CTRL + Q = CHR$(17)  ?  DevControl1 (DC1)    CTRL + R = CHR$(18)  ?  DeviceControl2    (DC2)
  CTRL + S = CHR$(19)  ?  DevControl3 (DC3)    CTRL + T = CHR$(20)  ¶  DeviceControl4    (DC4)
@@ -170,8 +172,9 @@ __NOEDITSECTION__
  CTRL + W = CHR$(23)  ?  EndTXBlock  (ETB)    CTRL + X = CHR$(24)  ?  Cancel            (CAN)
  CTRL + Y = CHR$(25)  ?  EndMedium   (EM)     CTRL + Z = CHR$(26)  ?  End Of File(SUB)  (EOF)
 
-   '''{{text|Red symbols will format text and not [[PRINT]] the symbol.|red}} [[_PRINTSTRING]] can print in QB64'''
-{{WhiteEnd}}
+   '''<span style="color:red;">Red symbols will format text and not [[PRINT]] the symbol.</span> [[_PRINTSTRING]] can print in QB64'''
+</pre>
+|}
 * Control characters '''1 to 26''' can be used to simulate ''Ctrl + letter'' key shortcuts in Windows programs using [[_SCREENPRINT]].
 * [[_CONTROLCHR]] OFF can also be used in QB64 to allow control characters to be printed without formatting the text.
 
@@ -198,24 +201,27 @@ __NOEDITSECTION__
 * Character '''17''', Device Control 1, is used with [[OPEN COM|COM ports]] to mark the start of a transmission as "XON". The character is read.
 * Character '''19''', Device Control 3, is used with [[OPEN COM|COM ports]] to mark the end of a transmission as "XOFF". The character is NOT read.
 * Character '''26''' can be used to designate the end of a file. See [[EOF]].
-* Character '''27''' '''{{text|?|green}}''' is returned when the '''Escape''' key is pressed.
+* Character '''27''' '''<span style="color:green;">?</span>''' is returned when the '''Escape''' key is pressed.
 
 <center>'''Control character [[PRINT]] actions can be controlled using [[_CONTROLCHR]] OFF or ON in QB64.'''</center>
 
 
-{{CodeStart}} '' ''
-{{Cl|SCREEN}} 12
-{{Cl|COLOR}} 14: {{Cl|PRINT}} "Press Control + letter key combinations."
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SCREEN 12
+COLOR 14: PRINT "Press Control + letter key combinations."
 DO
-  K$ = {{Cl|INKEY$}}
-  {{Cl|IF...THEN|IF}} {{Cl|LEN}}(K$) {{Cl|THEN}}
-    code = {{Cl|ASC}}(K$)
-    {{Cl|IF...THEN|IF}} code < 32 {{Cl|THEN}} {{Cl|_PRINTSTRING}} (220, 100), "Ctrl + " + {{Cl|CHR$}}(code + 64) + " = " + K$ + " "
-  {{Cl|END IF}}
-{{Cl|LOOP}} {{Cl|UNTIL}} K$ = {{Cl|CHR$}}(27)
+  K$ = INKEY$
+  IF...THEN LEN(K$) THEN
+    code = ASC(K$)
+    IF...THEN code < 32 THEN _PRINTSTRING (220, 100), "Ctrl + " + CHR$(code + 64) + " = " + K$ + " "
+  END IF
+LOOP UNTIL K$ = CHR$(27)
 
-{{Cl|END}} '' ''
-{{CodeEnd}}
+END '' ''
+</pre>
+|}
 
 
 <center>'''ASCII Character Usage'''</center>
@@ -233,7 +239,9 @@ DO
 
 ==[[ASC]] Codes==
 <center>'''[[ASC]] cannot read empty [[INKEY$]] = "" loop reads! Check for them before reading [[ASC]] key press codes!'''</center>
-{{WhiteStart}}'                                '''ASCII Keyboard Codes'''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">'                                '''ASCII Keyboard Codes'''
 '
 '''' Esc  F1  F2  F3  F4  F5  F6  F7  F8  F9  F10  F11  F12  Sys ScL Pause'''
 '  27 +59 +60 +61 +62 +63 +64 +65 +66 +67 +68  +133 +134   -   -    -
@@ -254,23 +262,27 @@ DO
 '                                                                   ''     48        46''
 '
 ' '''    ''Italics'' = LCase/NumLock On  ____________  + = 2 Byte: CHR$(0) + CHR$(code)'''
-'{{small|NOTE: The above commented table can be copied and pasted directly into the QB64 IDE}}
-{{WhiteEnd}}
+'<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">NOTE: The above commented table can be copied and pasted directly into the QB64 IDE</span></center>
+</pre>
+|}
 
 
-<center>Use '''{{text|ASC(RIGHT$(key$, 1))|green}}''' or '''{{text|ASC(key$, 2)|green}}''' in QB64 to read a two byte code when '''{{text|ASC(key$) <nowiki>=</nowiki> 0|green}}'''</center>
+<center>Use '''<span style="color:green;">ASC(RIGHT$(key$, 1))</span>''' or '''<span style="color:green;">ASC(key$, 2)</span>''' in QB64 to read a two byte code when '''<span style="color:green;">ASC(key$) <nowiki>=</nowiki> 0</span>'''</center>
 
 <center>'''* See the Two Byte Ctrl, Alt and Shift + Function key combinations below'''</center>
-{{CodeStart}}'             Demo displays all ASCII codes and 2 byte code combinations
-{{Cl|DO...LOOP|DO}}: K$ = {{Cl|INKEY$}}
-  {{Cl|IF...THEN|IF}} K$ <> "" {{Cl|THEN}}      'ASC will return an error if an empty string is read!
-    {{Cl|IF...THEN|IF}} {{Cl|ASC}}(K$) > 0 {{Cl|THEN}}
-      {{Cl|PRINT}} "{{Cl|CHR$}}(" + {{Cl|LTRIM$}}({{Cl|STR$}}({{Cl|ASC}}(K$))) + ")"  'display normal keypress codes
-    {{Cl|ELSE}} {{Cl|PRINT}} "{{Cl|CHR$}}(0) + {{Cl|CHR$}}(" + {{Cl|LTRIM$}}({{Cl|STR$}}({{Cl|ASC}}(K$, 2))) + ")"  'display 2 byte codes
-    {{Cl|END IF}}
-  {{Cl|END IF}}
-{{Cl|LOOP}} {{Cl|UNTIL}} K$ = {{Cl|CHR$}}(27) 'escape key press exits '' ''
-{{CodeEnd}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">'             Demo displays all ASCII codes and 2 byte code combinations
+DO...LOOP: K$ = INKEY$
+  IF...THEN K$ <> "" THEN      'ASC will return an error if an empty string is read!
+    IF...THEN ASC(K$) > 0 THEN
+      PRINT "CHR$(" + LTRIM$(STR$(ASC(K$))) + ")"  'display normal keypress codes
+    ELSE PRINT "CHR$(0) + CHR$(" + LTRIM$(STR$(ASC(K$, 2))) + ")"  'display 2 byte codes
+    END IF
+  END IF
+LOOP UNTIL K$ = CHR$(27) 'escape key press exits '' ''
+</pre>
+|}
 : ''Note:'' In QB64 [[ASC]](K$, 2) can read the second byte of the 2 byte code when [[ASC]](K$) reads the first byte as 0.
 
 <p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
@@ -285,7 +297,9 @@ DO
 
 :IF INKEY$ = CHR$(0) + CHR$(80) THEN row = row + 1 '''or''' IF INKEY$ = CHR$(0) + "P" THEN row = row + 1
 
-{{WhiteStart}}                 '''Two Byte Character Codes       Key                 CHR$(0) + "?" '''
+{|width="100%" cellpadding="5px"
+|-
+|<pre class="outputwhite">                 '''Two Byte Character Codes       Key                 CHR$(0) + "?" '''
 
                     CHR$(0) + CHR$(16-50)      [Alt] + letter
                     CHR$(0) + CHR$(59)         [F1]                 ";"
@@ -323,37 +337,43 @@ DO
                     CHR$(0) + CHR$(138)        [Ctrl] + [F12]       "è"
                     CHR$(0) + CHR$(139)        [Alt] + [F11]        "ï"
                     CHR$(0) + CHR$(140)        [Alt] + [F12]        "î"
-{{WhiteEnd}}
-:In '''QB64''', [[CVI]] can be used to get the [[_KEYDOWN]] 2-byte code value. Example: '''{{text|status <nowiki>=</nowiki> _KEYDOWN(CVI(CHR$(0) + "P"))|green}}'''
+</pre>
+|}
+:In '''QB64''', [[CVI]] can be used to get the [[_KEYDOWN]] 2-byte code value. Example: '''<span style="color:green;">status <nowiki>=</nowiki> _KEYDOWN(CVI(CHR$(0) + "P"))</span>'''
 
 <center>'''See [[Scancodes]] for other keyboard function keys.'''</center>
 <p style="text-align: center">([[#toc|Return to Table of Contents]])</p>
 
 ==Code Examples==
 ''Example 1:'' Using arrow keys to move a text character. A change from a previous position tells program when to PRINT:
-{{CodeStart}}movey = 1: movex = 1 'text coordinates can never be 0
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">movey = 1: movex = 1 'text coordinates can never be 0
 at$ = "@"  'text sprite could be almost any ASCII character
-{{Cl|LOCATE}} movey, movex: {{Cl|PRINT}} at$;
+LOCATE movey, movex: PRINT at$;
 DO
     px = movex: py = movey 'previous positions
-    B$ = {{Cl|INKEY$}}
-    {{Cl|IF...THEN|IF}} B$ = {{Cl|CHR$}}(0) + {{Cl|CHR$}}(72) {{Cl|AND (boolean)|AND}} movey > 1 {{Cl|THEN}} movey = movey - 1 'rows 1 to 23 only
-    {{Cl|IF...THEN|IF}} B$ = {{Cl|CHR$}}(0) + {{Cl|CHR$}}(80) {{Cl|AND (boolean)|AND}} movey < 23 {{Cl|THEN}} movey = movey + 1
-    {{Cl|IF...THEN|IF}} B$ = {{Cl|CHR$}}(0) + {{Cl|CHR$}}(75) {{Cl|AND (boolean)|AND}} movex > 1 {{Cl|THEN}} movex = movex - 1 'columns 1 to 80 only
-    {{Cl|IF...THEN|IF}} B$ = {{Cl|CHR$}}(0) + {{Cl|CHR$}}(77) {{Cl|AND (boolean)|AND}} movex < 80 {{Cl|THEN}} movex = movex + 1
+    B$ = INKEY$
+    IF...THEN B$ = CHR$(0) + CHR$(72) AND (boolean) movey > 1 THEN movey = movey - 1 'rows 1 to 23 only
+    IF...THEN B$ = CHR$(0) + CHR$(80) AND (boolean) movey < 23 THEN movey = movey + 1
+    IF...THEN B$ = CHR$(0) + CHR$(75) AND (boolean) movex > 1 THEN movex = movex - 1 'columns 1 to 80 only
+    IF...THEN B$ = CHR$(0) + CHR$(77) AND (boolean) movex < 80 THEN movex = movex + 1
 
-    {{Cl|IF...THEN|IF}} px <> movex {{Cl|OR (boolean)|OR}} py <> movey {{Cl|THEN}} 'only changes when needed
-        {{Cl|LOCATE}} py, px: {{Cl|PRINT}} {{Cl|SPACE$}}(1); 'erase old sprite
-        {{Cl|LOCATE}} movey, movex: {{Cl|PRINT}} at$; 'show new position
-    {{Cl|END IF}}
-{{Cl|LOOP}} {{Cl|UNTIL}} B$ = {{Cl|CHR$}}(27) 'ESCape key exit
-{{Cl|END}}
-{{CodeEnd}}
+    IF...THEN px <> movex OR (boolean) py <> movey THEN 'only changes when needed
+        LOCATE py, px: PRINT SPACE$(1); 'erase old sprite
+        LOCATE movey, movex: PRINT at$; 'show new position
+    END IF
+LOOP UNTIL B$ = CHR$(27) 'ESCape key exit
+END
+</pre>
+|}
 
 
 ''Example 2:'' Routine displays all keypress codes including Ctrl, Alt and Shift combinations. Ctrl + letter = control codes 1 to 26.
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
  '' ''
  SCREEN 13
  tmp$ = "   CHR$(###),\\,\          \       "
@@ -374,8 +394,8 @@ DO
 
  COLOR 9
  DO
-     DO: {{Cl|SLEEP}}: A$ = {{Cl|INKEY$}}: LOOP UNTIL A$ <> ""  'legal ASC read keys
-     IF {{Cl|ASC}}(A$) > 0 THEN  ' normal key codes
+     DO: SLEEP: A$ = INKEY$: LOOP UNTIL A$ <> ""  'legal ASC read keys
+     IF ASC(A$) > 0 THEN  ' normal key codes
          code% = ASC(A$)
          SELECT CASE code%
            CASE 7: Key$ = "Beep"
@@ -395,10 +415,10 @@ DO
            CASE 10 TO 13: Kcode% = 32
            CASE ELSE: Kcode% = code%
          END SELECT
-         COLOR 9: LOCATE 10, 5: {{Cl|PRINT USING}} tmp$; code%; {{Cl|CHR$}}(Kcode%); Key$;
+         COLOR 9: LOCATE 10, 5: PRINT USING tmp$; code%; CHR$(Kcode%); Key$;
      END IF
-     IF {{Cl|ASC}}(A$) = 0 THEN  'two byte key codes
-         code% = ASC({{Cl|RIGHT$}}(A$, 1)) 'QBasic code
+     IF ASC(A$) = 0 THEN  'two byte key codes
+         code% = ASC(RIGHT$(A$, 1)) 'QBasic code
          'code% = ASC(A$, 2)        'QB64 code alternative
          SELECT CASE code%
             CASE 16 TO 50: Key$ = "Alt+ letter"
@@ -439,15 +459,16 @@ DO
             CASE 140: Key$ = "Alt+ F12"
             CASE ELSE: Key$ = ""
          END SELECT
-         LOCATE 10, 5: {{Cl|PRINT USING}} tmp2$; code%; Key$
+         LOCATE 10, 5: PRINT USING tmp2$; code%; Key$
      END IF
  LOOP UNTIL A$ = CHR$(9)
  SOUND 400, 4
  SLEEP 3
  SYSTEM '' ''
 
-{{CodeEnd}}
-{{small|Code by Ted Weissgerber}}
+</pre>
+|}
+<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Ted Weissgerber</span></center>
 ''Explanation:'' The routine checks for a keypress and [[SLEEP]] guarantees that [[ASC]] will never read an empty string from INKEY$. When the keypress is determined to be two bytes ([[ASC]](A$) = 0) the second SELECT CASE routine is used. You can even display non-keyboard extended characters. Just press Alt + numberpad code, release and press enter.
 
 :::Note: Ctrl + letter keys will list the contol keys as normal codes. EX: Ctrl + G will BEEP (CHR$(7)).
@@ -459,20 +480,27 @@ DO
 ''Printable ASCII Table:'' [[_PRINTIMAGE]] (see Example 2 on page)
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[_KEYHIT]], [[_KEYDOWN]]
 * [[_MAPUNICODE]], [[_MAPUNICODE (function)]]
-* [[Code Pages]] {{text|(Various Unicode Languages)}}
-* [[ASC (statement)]] {{text|(QB64 only)}}
+* [[Code Pages]] <span style="color:#888888;">(Various Unicode Languages)</span>
+* [[ASC (statement)]] <span style="color:#888888;">(QB64 only)</span>
 * [[ASC]], [[INSTR]]
 * [[CHR$]], [[INKEY$]]
 * [[LEFT$]], [[MID$]], [[RIGHT$]]
 * [[PRINT]], [[SCREEN]]
 * [[MKI$]], [[MKL$]], [[MKS$]], [[MKD$]], [[_MK$]]
 * [[_PRINTSTRING]], [[_SCREENPRINT]]
-* [[_CONTROLCHR]] {{text|(turns control PRINT actions OFF/ON)}}
+* [[_CONTROLCHR]] <span style="color:#888888;">(turns control PRINT actions OFF/ON)</span>
 * [[Scancodes]](keyboard), [[Unicode]](character table)
 * [[Text Using Graphics]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

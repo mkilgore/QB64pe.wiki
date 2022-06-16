@@ -1,29 +1,32 @@
 The [[OPEN]] statement is used to open a file or [[OPEN_COM|COM]] serial communications port for program input or output.
 
 
-{{PageSyntax}}
-: [[OPEN]] {{Parameter|fileName$}} ['''FOR''' {{Parameter|mode}}] [{{{KW|ACCESS}}|{{{KW|LOCK}}|SHARED}} [{READ|WRITE}] [[AS]] [#]{{Parameter|fileNumber&}} [LEN = {{Parameter|recordLength}}]
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[OPEN]] ''fileName$'' ['''FOR''' ''mode''] [{[[ACCESS]]|{[[LOCK]]|SHARED}} [{READ|WRITE}] [[AS]] [#]''fileNumber&'' [LEN = ''recordLength'']
 
 
 ===Legacy ''GW-BASIC'' syntax===
-: [[OPEN]] {{Parameter|modeLetter$}}, [#]{{Parameter|fileNumber&}}, {{Parameter|fileName$}}[, {{Parameter|recordLength}}]
+: [[OPEN]] ''modeLetter$'', [#]''fileNumber&'', ''fileName$''[, ''recordLength'']
 
 
-{{Parameters}}
-* The {{Parameter|fileName$}} is a [[STRING]] variable or literal file name (path optional) in quotes. 
+== Parameters ==
+* The ''fileName$'' is a [[STRING]] variable or literal file name (path optional) in quotes. 
 * FOR mode can be: [[APPEND]] (write to end), [[BINARY]] (read/write), [[INPUT (file mode)|INPUT]] (read), [[OUTPUT]] (write new) or [[RANDOM]] (read/write).
-* GW-BASIC's {{Parameter|modeLetter$}} is a [[STRING]] variable or the letter "A", "B", "I", "O" or "R" designating the OPEN modes above.
-* {{Parameter|fileNumber&}} can be any '''positive''' [[INTEGER]] or [[LONG]] whole number value or an unused value determined by the [[FREEFILE]] function.
-* [[LEN]] = or {{Parameter|recordLength}} is optional to denote the RANDOM file record byte length (default = 128) or sequential (default = 512) load buffer.
+* GW-BASIC's ''modeLetter$'' is a [[STRING]] variable or the letter "A", "B", "I", "O" or "R" designating the OPEN modes above.
+* ''fileNumber&'' can be any '''positive''' [[INTEGER]] or [[LONG]] whole number value or an unused value determined by the [[FREEFILE]] function.
+* [[LEN]] = or ''recordLength'' is optional to denote the RANDOM file record byte length (default = 128) or sequential (default = 512) load buffer.
 
 
-{{PageDescription}}
+== Description ==
 * '''QB64''' can open as many files as your computer memory can handle. QBasic could only open about 15 at a time.
 * '''QB64 will allocate 4 bytes of memory for every possible file number up to the highest number used in a program.'''
-* {{Parameter|mode}} defaults to RANDOM if the {{Parameter|mode}} or FOR access statement is omitted. (see open modes described below)
-* '''Only the {{Parameter|fileName$}}, {{Parameter|fileNumber&}} and LEN = {{Parameter|recordLength}} values can use variable values in the QBasic syntax.'''
+* ''mode'' defaults to RANDOM if the ''mode'' or FOR access statement is omitted. (see open modes described below)
+* '''Only the ''fileName$'', ''fileNumber&'' and LEN = ''recordLength'' values can use variable values in the QBasic syntax.'''
 * If [[LEN]] = is ommitted, sequential file record sizes default to 512 and [[RANDOM]] to 128 bytes in Qbasic.
-* {{Parameter|fileName$}} can be up to 255 characters with no limit on file name extension length in '''QB64'''. 
+* ''fileName$'' can be up to 255 characters with no limit on file name extension length in '''QB64'''. 
 * Once a file or port is opened, it can be used in any program procedure using the assigned file number. 
 * The '''"SCRN:"''' device is supported in '''version 1.000 and up''' (see Example 3).
 * '''Devices such as "KYBD:", "CONS:", "COMn" and "LPTn:" are [[Keywords currently not supported by QB64|not supported in QB64.]]'''. 
@@ -31,7 +34,7 @@ The [[OPEN]] statement is used to open a file or [[OPEN_COM|COM]] serial communi
 * [[OPEN COM]] can also be used for serial port access in '''QB64'''.
 
 
-{{PageErrors}}
+=== Errors ===
 * Illegal '''QB64''' Windows filename characters are ''' " * / \ | ? : < > '''. Multiple dots (periods) are allowed.
 * Possible OPEN [[ERROR Codes|errors]] include "Bad file name or number", "Bad File Mode", "File Not Found" or "Path Not Found".
 ** An OPEN file not found error may occur if [[CHR$]](0) to (31) are used in a Windows file name.
@@ -64,88 +67,103 @@ The [[OPEN]] statement is used to open a file or [[OPEN_COM|COM]] serial communi
 ** "R" = '''RANDOM'''.
 
 
-{{PageExamples}}
+== Examples ==
 ''Example 1:'' Function that displays errors and the number of errors in QBasic filenames. Returns 0 when filename is OK.
 
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
  file$ = "Hello,~1.mp3"      'example call below
- {{Cl|LOCATE}} 20, 30: errors% = CheckName%(file$): {{Cl|COLOR}} 14: {{Cl|PRINT}} "  Total Errors ="; errors% 
+ LOCATE 20, 30: errors% = CheckName%(file$): COLOR 14: PRINT "  Total Errors ="; errors% 
 
-{{Cl|FUNCTION}} CheckName% (Filename$)
-  '{{Cl|NOT}}E: Function also displays filename errors so {{Cl|LOCATE}} on screen before call!
-  {{Cl|DIM}} L {{Cl|AS}} {{Cl|INTEGER}}, DP {{Cl|AS}} {{Cl|INTEGER}}, XL {{Cl|AS}} {{Cl|INTEGER}}
-  L = {{Cl|LEN}}(Filename$): DP = {{Cl|INSTR}}(Filename$, "."): {{Cl|IF...THEN|IF}} DP {{Cl|THEN}} XL = L - DP 'extension
-  {{Cl|IF...THEN|IF}} L = 0 {{Cl|OR (boolean)|OR}} L > 12 {{Cl|OR (boolean)|OR}} DP > 9 {{Cl|OR (boolean)|OR}} XL > 3 {{Cl|THEN}} 
-    CheckName% = -1: {{Cl|COLOR}} 12: {{Cl|PRINT}} "Illegal format!"; : {{Cl|EXIT FUNCTION}}
-  {{Cl|END IF}}
-  {{Cl|FOR...NEXT|FOR}} i% = 1 {{Cl|TO}} L      'check each filename character"
-     code% = {{Cl|ASC}}({{Cl|MID$}}(Filename$, i%, 1)): {{Cl|COLOR}} 10      ' see ASCII codes
-     {{Cl|SELECT CASE}} code%       'check for errors and highlight in red
-	'{{Cl|CASE}} 34, 42 {{Cl|TO}} 44, 47, 58 {{Cl|TO}} 63, 91 {{Cl|TO}} 93, 124: E% = E% + 1: {{Cl|COLOR}} 12 ' '''QBasic errors'''
-        {{Cl|CASE}} 34, 42, 47, 58, 60, 62, 92, 124: E% = E% + 1: {{Cl|COLOR}} 12 ' '''QB64 errors'''
-        {{Cl|CASE}} 46: dot% = dot% + 1: {{Cl|IF...THEN|IF}} dot% > 1 {{Cl|THEN}} E% = E% + 1: {{Cl|COLOR}} 12
-     {{Cl|END SELECT}}     
-     {{Cl|PRINT}} {{Cl|CHR$}}(code%);  'use {{Cl|LOCATE}} before {{Cl|FUNCTION}} call to place print
-  {{Cl|NEXT}}  
+FUNCTION CheckName% (Filename$)
+  'NOTE: Function also displays filename errors so LOCATE on screen before call!
+  DIM L AS INTEGER, DP AS INTEGER, XL AS INTEGER
+  L = LEN(Filename$): DP = INSTR(Filename$, "."): IF...THEN DP THEN XL = L - DP 'extension
+  IF...THEN L = 0 OR (boolean) L > 12 OR (boolean) DP > 9 OR (boolean) XL > 3 THEN 
+    CheckName% = -1: COLOR 12: PRINT "Illegal format!"; : EXIT FUNCTION
+  END IF
+  FOR...NEXT i% = 1 TO L      'check each filename character"
+     code% = ASC(MID$(Filename$, i%, 1)): COLOR 10      ' see ASCII codes
+     SELECT CASE code%       'check for errors and highlight in red
+	'CASE 34, 42 TO 44, 47, 58 TO 63, 91 TO 93, 124: E% = E% + 1: COLOR 12 ' '''QBasic errors'''
+        CASE 34, 42, 47, 58, 60, 62, 92, 124: E% = E% + 1: COLOR 12 ' '''QB64 errors'''
+        CASE 46: dot% = dot% + 1: IF...THEN dot% > 1 THEN E% = E% + 1: COLOR 12
+     END SELECT     
+     PRINT CHR$(code%);  'use LOCATE before FUNCTION call to place print
+  NEXT  
   CheckName% = E%
-{{Cl|END FUNCTION}} '' ''
-{{CodeEnd}}
+END FUNCTION '' ''
+</pre>
+|}
 ''Note: The QBasic character error list is commented out and the function will return invalid filenames under QB64.
 
-{{OutputStart}}
-                         {{text|Hello|#54FC54}}{{text|,|red}}{{text|~1.mp3|#54FC54}}  {{text|Total Errors|yellow}}<nowiki> = </nowiki>{{text|1|yellow}}
-{{OutputEnd}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
+                         <span style="color:#54FC54;">Hello</span><span style="color:red;">,</span><span style="color:#54FC54;">~1.mp3</span>  <span style="color:yellow;">Total Errors</span><nowiki> = </nowiki><span style="color:yellow;">1</span>
+</pre>
+|}
 :''Note:'' The screen output displays filename characters in green except for red comma QBasic error.
 
 
 ''Example 2:'' When '''OPEN "SCRN:" FOR OUTPUT AS #f''' is used, '''PRINT #f''' will print the text to the screen instead of to a file:
-{{CodeStart}} '' ''
-f% = {{Cl|FREEFILE}} 'should always be 1 at program start
-{{Cl|OPEN}} "SCRN:" {{Cl|FOR...NEXT|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} #f%
-g% = {{Cl|FREEFILE}} 'should always be 2 after 1
-{{Cl|OPEN}} "temp.txt" {{Cl|FOR...NEXT|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} #g%
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+f% = FREEFILE 'should always be 1 at program start
+OPEN "SCRN:" FOR...NEXT OUTPUT AS #f%
+g% = FREEFILE 'should always be 2 after 1
+OPEN "temp.txt" FOR...NEXT OUTPUT AS #g%
 
-{{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} 2
-    {{Cl|PRINT (file statement)|PRINT}} #i, "Hello World, Screen and File version"
+FOR...NEXT i = 1 TO 2
+    PRINT (file statement) #i, "Hello World, Screen and File version"
 NEXT '' ''
-{{CodeEnd}}{{small|code by Steve McNeill}}
+</pre>
+|}<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">code by Steve McNeill</span></center>
 : ''Note:'' Linux or Mac file names can use a path destination such as ".\SCRN:" to use SCRN: as an actual file name. 
 
 
 ''Example 3:'' Showcasing different file modes.
-{{CodeStart}}
-{{Cl|CLS}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+CLS
 
-{{Cl|OPEN}} "test.tst" {{Cl|FOR (file statement)|FOR}} {{Cl|OUTPUT}} {{Cl|AS}} #1
-{{Cl|PRINT (file statement)|PRINT}} #1, "If test.tst didn't exist:"
-{{Cl|PRINT (file statement)|PRINT}} #1, "A new file was created named test.tst and then deleted."
-{{Cl|PRINT (file statement)|PRINT}} #1, "If test.tst did exist:"
-{{Cl|PRINT (file statement)|PRINT}} #1, "It was overwritten with this and deleted."
-{{Cl|CLOSE}} #1
+OPEN "test.tst" FOR (file statement) OUTPUT AS #1
+PRINT (file statement) #1, "If test.tst didn't exist:"
+PRINT (file statement) #1, "A new file was created named test.tst and then deleted."
+PRINT (file statement) #1, "If test.tst did exist:"
+PRINT (file statement) #1, "It was overwritten with this and deleted."
+CLOSE #1
 
-{{Cl|OPEN}} "test.tst" {{Cl|FOR (file statement)|FOR}} {{Cl|INPUT (file mode)|INPUT}} {{Cl|AS}} #1
-{{Cl|DO}} {{Cl|UNTIL}} {{Cl|EOF}}(1)
-{{Cl|INPUT (file statement)|INPUT}} #1, a$
-{{Cl|PRINT}} a$
-{{Cl|LOOP}}
-{{Cl|CLOSE}} #1
+OPEN "test.tst" FOR (file statement) INPUT (file mode) AS #1
+DO UNTIL EOF(1)
+INPUT (file statement) #1, a$
+PRINT a$
+LOOP
+CLOSE #1
 
-{{Cl|KILL}} "test.tst"
+KILL "test.tst"
 
-{{Cl|END}}
+END
 
-{{CodeEnd}}
+</pre>
+|}
 
-{{OutputStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
 If test.tst didn't exist:
 A new file was created named test.tst and then deleted.
 If test.tst did exist:
 It was overwritten with this and deleted.
-{{OutputEnd}}
+</pre>
+|}
 :'''Warning:''' Make sure you don't have a file named test.tst before you run this or it will be overwritten.
 
 
-{{PageSeeAlso}} 
+== See also == 
 * [[PRINT (file statement)]], [[INPUT (file statement)]]
 * [[GET]], [[PUT]], [[WRITE (file statement)]] 
 * [[INPUT$]], [[LINE INPUT (file statement)]]
@@ -154,8 +172,15 @@ It was overwritten with this and deleted.
 * [[OPEN COM]], [[LEN]], [[RESET]] 
 * [[FIELD]], [[TYPE]]
 * [[_FILEEXISTS]], [[_DIREXISTS]]
-* [[_OPENCLIENT]], [[_OPENHOST]], [[_OPENCONNECTION]] {{text|(TCP/IP)}}
+* [[_OPENCLIENT]], [[_OPENHOST]], [[_OPENCONNECTION]] <span style="color:#888888;">(TCP/IP)</span>
 * [[_SNDOPEN]], [[_LOADIMAGE]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

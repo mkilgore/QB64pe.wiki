@@ -1,15 +1,18 @@
-{{DISPLAYTITLE:_BLEND}}
+
 The [[_BLEND]] statement turns on 32 bit alpha blending for an image or screen mode and is on by default.
 
 
-{{PageSyntax}}
-: [[_BLEND]] [{{Parameter|imageHandle&}}]
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[_BLEND]] [''imageHandle&'']
 
 ===Parameters===
-* {{Parameter|imageHandle&}} refers to an image in memory. If not specified, the current destination page (See [[_DEST]]) is affected.
+* ''imageHandle&'' refers to an image in memory. If not specified, the current destination page (See [[_DEST]]) is affected.
 
 
-{{PageDescription}}
+== Description ==
 * Alpha blending is on by default when loading a .PNG image to a 32-bit surface.
 * Normally it is used to turn blending on after a previous [[_DONTBLEND]] call.
 * [[_BLEND]] can only be used on 32-bit surfaces, otherwise it will produce the error [[ERROR Codes|Illegal Function Call]].
@@ -17,40 +20,50 @@ The [[_BLEND]] statement turns on 32 bit alpha blending for an image or screen m
 * '''32 bit screen surface backgrounds (black) have zero [[_ALPHA]] so that they are transparent when placed over other surfaces.'''
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:''
-{{CodeStart}}
-{{Cl|SCREEN (statement)|SCREEN}} {{Cl|_NEWIMAGE}}(640, 480, 32)
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+SCREEN (statement) _NEWIMAGE(640, 480, 32)
 
-'{{Cl|CLS}} , {{Cl|_RGB}}(128, 128, 128) 'change background color for other results
+'CLS , _RGB(128, 128, 128) 'change background color for other results
 
-{{Cl|_DONTBLEND}}
+_DONTBLEND
 
-bg& = {{Cl|POINT}}(0, 0)
-{{Cl|PRINT}} {{Cl|_RED}}(bg&), {{Cl|_GREEN}}(bg&), {{Cl|_BLUE}}(bg&), {{Cl|_ALPHA}}(bg&)
+bg& = POINT(0, 0)
+PRINT _RED(bg&), _GREEN(bg&), _BLUE(bg&), _ALPHA(bg&)
 
-{{Cl|LINE}} (100, 100)-(200, 200), {{Cl|_RGBA32}}(255, 128, 0, 128), BF
+LINE (100, 100)-(200, 200), _RGBA32(255, 128, 0, 128), BF
 
-{{Cl|LINE}} (440, 100)-(540, 200), {{Cl|_RGBA32}}(0, 0, 255, 64), BF
+LINE (440, 100)-(540, 200), _RGBA32(0, 0, 255, 64), BF
 
-K$ = {{Cl|INPUT$}}(1)
+K$ = INPUT$(1)
 
-{{Cl|_BLEND}}
+_BLEND
 
-{{Cl|LINE}} (270, 300)-(370, 400), {{Cl|_RGBA32}}(255, 128, 0, 128), BF
-m& = {{Cl|POINT}}(303, 302)
-{{Cl|PRINT}} {{Cl|_RED}}(m&), {{Cl|_GREEN}}(m&), {{Cl|_BLUE}}(m&), {{Cl|_ALPHA}}(m&)
-K$ = {{Cl|INPUT$}}(1)
+LINE (270, 300)-(370, 400), _RGBA32(255, 128, 0, 128), BF
+m& = POINT(303, 302)
+PRINT _RED(m&), _GREEN(m&), _BLUE(m&), _ALPHA(m&)
+K$ = INPUT$(1)
 
-{{Cl|LINE}} (270, 300)-(370, 400), {{Cl|_RGBA32}}(0, 0, 255, 64), BF
-m& = {{Cl|POINT}}(303, 302)
-{{Cl|PRINT}} {{Cl|_RED}}(m&), {{Cl|_GREEN}}(m&), {{Cl|_BLUE}}(m&), {{Cl|_ALPHA}}(m&)
-{{CodeEnd}}
+LINE (270, 300)-(370, 400), _RGBA32(0, 0, 255, 64), BF
+m& = POINT(303, 302)
+PRINT _RED(m&), _GREEN(m&), _BLUE(m&), _ALPHA(m&)
+</pre>
+|}
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[_DONTBLEND]], [[_BLEND (function)]]
 * [[Images]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

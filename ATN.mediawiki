@@ -1,88 +1,107 @@
 The [[ATN]] or arctangent function returns the angle in radians of a numerical [[TAN|tangent]] value.
 
 
-{{PageSyntax}}
-: {{Parameter|radianAngle}} = [[ATN]]({{Parameter|tangent!}})
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''radianAngle'' = [[ATN]](''tangent!'')
 
 
-{{Parameters}}
-* The return is the {{Parameter|tangent!}}'s angle in '''radians'''.
-* {{Parameter|tangent!}} [[SINGLE]] or [[DOUBLE]] values are used by the function. EX:'''{{text|Pi <nowiki>=</nowiki> 4 * ATN(1)|green}}'''
+== Parameters ==
+* The return is the ''tangent!'''s angle in '''radians'''.
+* ''tangent!'' [[SINGLE]] or [[DOUBLE]] values are used by the function. EX:'''<span style="color:green;">Pi <nowiki>=</nowiki> 4 * ATN(1)</span>'''
 
 
-{{PageDescription}}
+== Description ==
 * To convert from radians to degrees, multiply radians * (180 / &pi;).
-* The ''tangent'' value would be equal to the tangent value of an angle. Ex: '''{{text|[[TAN]](ATN(1)) <nowiki>=</nowiki> 1|green}}'''
+* The ''tangent'' value would be equal to the tangent value of an angle. Ex: '''<span style="color:green;">[[TAN]](ATN(1)) <nowiki>=</nowiki> 1</span>'''
 * The function return value is between -&pi; / 2 and &pi; / 2.
 
 
-{{PageExamples}}
+== Examples ==
 ''Example 1:'' When the [[TAN]]gent value equals 1, the line is drawn at a 45 degree angle (.7853982 radians) where [[SIN]] / [[COS]] = 1.
-{{CodeStart}} '' ''
-{{Cl|SCREEN}} 12
-x = 100 * {{Cl|COS}}({{Cl|ATN}}(1))
-y = 100 * {{Cl|SIN}}({{Cl|ATN}}(1))
-{{Cl|LINE}} (200, 200)-(200 + x, 200 + y) '' ''
-{{CodeEnd}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SCREEN 12
+x = 100 * COS(ATN(1))
+y = 100 * SIN(ATN(1))
+LINE (200, 200)-(200 + x, 200 + y) '' ''
+</pre>
+|}
 
 
 ''Example 2:'' [[ATN]] can be used to define &pi; in [[SINGLE]] or [[DOUBLE]] precision. The calculation cannot be used as a [[CONST]]ant.
-{{CodeStart}} '' ''
-Pi = 4 * {{Cl|ATN}}(1)   '{{Cl|SINGLE}} precision
-Pi# = 4 * {{Cl|ATN}}(1#) '{{Cl|DOUBLE}} precision
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+Pi = 4 * ATN(1)   'SINGLE precision
+Pi# = 4 * ATN(1#) 'DOUBLE precision
 PRINT Pi, Pi# '' ''
-{{CodeEnd}}
+</pre>
+|}
 :''Note:'' You can use QB64's native [[_PI]] function.
 
 
 ''Example 3:'' Finds the angle from the center point to the mouse pointer. 
-{{CodeStart}} '' ''
-{{Cl|SCREEN}} {{Cl|_NEWIMAGE}}(640, 480, 32)
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+SCREEN _NEWIMAGE(640, 480, 32)
 x1! = 320
 y1! = 240
 
 DO
-  {{Cl|PRESET}} (x1!, y1!), {{Cl|_RGB}}(255, 255, 255)
-  dummy% = {{Cl|_MOUSEINPUT}}
-  x2! = {{Cl|_MOUSEX}}
-  y2! = {{Cl|_MOUSEY}}
-  {{Cl|LINE}} (x1, y1)-(x2, y2), {{Cl|_RGB}}(255, 0, 0)
-  {{Cl|LOCATE}} 1, 1: {{Cl|PRINT}} getangle(x1!, y1!, x2!, y2!)
-  {{Cl|_DISPLAY}}
-  {{Cl|_LIMIT}} 200
-  {{Cl|CLS}}
-{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|INKEY$}} <> ""
-{{Cl|END}}
+  PRESET (x1!, y1!), _RGB(255, 255, 255)
+  dummy% = _MOUSEINPUT
+  x2! = _MOUSEX
+  y2! = _MOUSEY
+  LINE (x1, y1)-(x2, y2), _RGB(255, 0, 0)
+  LOCATE 1, 1: PRINT getangle(x1!, y1!, x2!, y2!)
+  _DISPLAY
+  _LIMIT 200
+  CLS
+LOOP UNTIL INKEY$ <> ""
+END
 
-{{Cl|FUNCTION}} getangle# (x1#, y1#, x2#, y2#) 'returns 0-359.99...
-{{Cl|IF...THEN|IF}} y2# = y1# {{Cl|THEN}}
-  {{Cl|IF...THEN|IF}} x1# = x2# {{Cl|THEN}} {{Cl|EXIT FUNCTION}}
-  {{Cl|IF...THEN|IF}} x2# > x1# {{Cl|THEN}} getangle# = 90 {{Cl|ELSE}} getangle# = 270
-  {{Cl|EXIT FUNCTION}}
-{{Cl|END IF}}
-{{Cl|IF...THEN|IF}} x2# = x1# {{Cl|THEN}}
-  {{Cl|IF...THEN|IF}} y2# > y1# {{Cl|THEN}} getangle# = 180
-  {{Cl|EXIT FUNCTION}}
-{{Cl|END IF}}
-{{Cl|IF...THEN|IF}} y2# < y1# {{Cl|THEN}}
-  {{Cl|IF...THEN|IF}} x2# > x1# {{Cl|THEN}}
-    getangle# = {{Cl|ATN}}((x2# - x1#) / (y2# - y1#)) * -57.2957795131
-  {{Cl|ELSE}}
-    getangle# = {{Cl|ATN}}((x2# - x1#) / (y2# - y1#)) * -57.2957795131 + 360
-  {{Cl|END IF}}
-{{Cl|ELSE}}
-  getangle# = {{Cl|ATN}}((x2# - x1#) / (y2# - y1#)) * -57.2957795131 + 180
-{{Cl|END IF}}
-{{Cl|END FUNCTION}} '' ''
-{{CodeEnd}}{{small|Function by Galleon}}
+FUNCTION getangle# (x1#, y1#, x2#, y2#) 'returns 0-359.99...
+IF...THEN y2# = y1# THEN
+  IF...THEN x1# = x2# THEN EXIT FUNCTION
+  IF...THEN x2# > x1# THEN getangle# = 90 ELSE getangle# = 270
+  EXIT FUNCTION
+END IF
+IF...THEN x2# = x1# THEN
+  IF...THEN y2# > y1# THEN getangle# = 180
+  EXIT FUNCTION
+END IF
+IF...THEN y2# < y1# THEN
+  IF...THEN x2# > x1# THEN
+    getangle# = ATN((x2# - x1#) / (y2# - y1#)) * -57.2957795131
+  ELSE
+    getangle# = ATN((x2# - x1#) / (y2# - y1#)) * -57.2957795131 + 360
+  END IF
+ELSE
+  getangle# = ATN((x2# - x1#) / (y2# - y1#)) * -57.2957795131 + 180
+END IF
+END FUNCTION '' ''
+</pre>
+|}<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Function by Galleon</span></center>
 
 
-{{PageSeeAlso}}
-* [[_PI]] {{text|(QB64 function)}}
-* [[TAN]] {{text|(tangent function)}}
+== See also ==
+* [[_PI]] <span style="color:#888888;">(QB64 function)</span>
+* [[TAN]] <span style="color:#888888;">(tangent function)</span>
 * [[SIN]], [[COS]]
 * [[Mathematical Operations]]
 * [[Mathematical_Operations#Derived_Mathematical_Functions|Derived Mathematical Functions]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

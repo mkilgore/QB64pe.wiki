@@ -1,21 +1,24 @@
 [[BSAVE]] saves the contents of an image array to a [[BINARY]] file.
 
 
-{{PageSyntax}}
-: [[BSAVE]] {{Parameter|saveFile$}}, [[VARPTR]]({{Parameter|array(index)}}), {{Parameter|fileSize&}}
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: [[BSAVE]] ''saveFile$'', [[VARPTR]](''array(index)''), ''fileSize&''
 
 
-{{PageLegacySupport}}
+=== Legacy support ===
 * '''QB64''' can save larger arrays directly to binary files using [[PUT]] # and [[GET]] # without '''BSAVE'''. For that reason, '''BSAVE''' isn't recommended practice anymore and is supported to maintain compatibility with legacy code.
 
 
-{{Parameters}}
-* {{Parameter|saveFile$}} is the STRING file name of the file designated to be created.
-* {{Parameter|array(index)}} is the image [[arrays|array]] that already holds the [[GET (graphics statement)|GET]] image data.
-* {{Parameter|fileSize&}} must be a bit over twice the size of the elements used in an [[INTEGER]] [[Arrays|array]].
+== Parameters ==
+* ''saveFile$'' is the STRING file name of the file designated to be created.
+* ''array(index)'' is the image [[arrays|array]] that already holds the [[GET (graphics statement)|GET]] image data.
+* ''fileSize&'' must be a bit over twice the size of the elements used in an [[INTEGER]] [[Arrays|array]].
 
 
-{{PageDescription}}
+== Description ==
 * To place image data into the array, use [[GET (graphics statement)|GET]] to store a box area image of the screen.
 * [[SCREEN]] 12 can only GET 1/3 of the screen image at one time using a 26K array. 
 * Image arrays are [[DIM]]ensioned as [[INTEGER]]. Use [[DEFINT]] when working with large graphic arrays.
@@ -25,80 +28,96 @@
 * [[BSAVE]] files can later be opened with [[BLOAD]].
 
 
-{{PageExamples}}
+== Examples ==
 ''Example 1:'' Saving array data to a file quickly.
-{{CodeStart}} '' ''
- LB% = {{Cl|LBOUND}}(Array)
- bytes% = {{Cl|LEN}}(Array(LB%))
- filesize& = (({{Cl|UBOUND}}(Array) - LB%) + 1) * bytes% 
- {{Cl|DEF SEG}} = {{Cl|VARSEG}}(Array(0))
-  {{Cl|BSAVE}} filename$, {{Cl|VARPTR}}(Array(LB%)), filesize&  ' changeable index
- {{Cl|DEF SEG}} '' ''
-{{CodeEnd}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+ LB% = LBOUND(Array)
+ bytes% = LEN(Array(LB%))
+ filesize& = ((UBOUND(Array) - LB%) + 1) * bytes% 
+ DEF SEG = VARSEG(Array(0))
+  BSAVE filename$, VARPTR(Array(LB%)), filesize&  ' changeable index
+ DEF SEG '' ''
+</pre>
+|}
 : ''Explanation:'' Procedure determines the filesize from the array size automatically. [[LBOUND]] is used with [[UBOUND]] to determine array size and byte size. Works with any type of array except variable-length strings. Used for saving program data fast.
 
 
 ''Example 2:'' [[BSAVE]]ing a bitmap and calculating the file size
-{{CodeStart}} '' ''
- {{Cl|DEF SEG}} = {{Cl|VARSEG}}(Image(0))
- {{Cl|PSET}}(BMPHead.PWidth - 1, BMPHead.PDepth - 1)  'color lower right corner if black
- {{Cl|GET (graphics statement)|GET}} (0, 0)-(BMPHead.PWidth - 1, BMPHead.PDepth - 1), Image(NColors * 3) ' for 16 or 256 colors
- {{Cl|FOR...NEXT|FOR}} a& = 26000 {{Cl|TO}} 0 {{Cl|STEP}} -1
-   {{Cl|IF...THEN|IF}} Image(a&) {{Cl|THEN}} ArraySize& = a&: {{Cl|EXIT FOR}}
- {{Cl|NEXT}}
- {{Cl|BSAVE}} SaveName$, {{Cl|VARPTR}}(Image(0)), (2 * ArraySize&) + 200 'file size
- {{Cl|DEF SEG}} '' ''
-{{CodeEnd}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide"> '' ''
+ DEF SEG = VARSEG(Image(0))
+ PSET(BMPHead.PWidth - 1, BMPHead.PDepth - 1)  'color lower right corner if black
+ GET (graphics statement) (0, 0)-(BMPHead.PWidth - 1, BMPHead.PDepth - 1), Image(NColors * 3) ' for 16 or 256 colors
+ FOR...NEXT a& = 26000 TO 0 STEP -1
+   IF...THEN Image(a&) THEN ArraySize& = a&: EXIT FOR
+ NEXT
+ BSAVE SaveName$, VARPTR(Image(0)), (2 * ArraySize&) + 200 'file size
+ DEF SEG '' ''
+</pre>
+|}
 
-: ''Explanation:'' The [[FOR...NEXT|FOR]] loop reads backwards through the image array until it finds a value not 0. The [[LONG]] {{Parameter|ArraySize&}} value is doubled and 200 is added. {{Parameter|BMPhead.PWidth}} and {{Parameter|BMPhead.PDepth}} are found by reading the bitmap's information header using a [[TYPE]] definition. See [[Bitmaps]].
+: ''Explanation:'' The [[FOR...NEXT|FOR]] loop reads backwards through the image array until it finds a value not 0. The [[LONG]] ''ArraySize&'' value is doubled and 200 is added. ''BMPhead.PWidth'' and ''BMPhead.PDepth'' are found by reading the bitmap's information header using a [[TYPE]] definition. See [[Bitmaps]].
 
 
 ''Example 3:'' Using [[PUT]] and [[GET]] to write and read array data from a file without using BSAVE or [[BLOAD]]:
-{{CodeStart}}
-{{Cl|KILL}} "example2.BIN" 'removes old image file!
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+KILL "example2.BIN" 'removes old image file!
 
-{{Cl|SCREEN}} 13
-{{Cl|OPTION BASE}} 0
-{{Cl|REDIM}} Graphic%(1001) 'REDIM makes array resize-able later
+SCREEN 13
+OPTION BASE 0
+REDIM Graphic%(1001) 'REDIM makes array resize-able later
 
-{{Cl|LINE}} (0, 0)-(10, 10), 12, B 'create image
-{{Cl|GET (graphics statement)|GET}}(0, 0)-{{Cl|STEP}}(10, 10), Graphic%() 'get image to array
+LINE (0, 0)-(10, 10), 12, B 'create image
+GET (graphics statement)(0, 0)-STEP(10, 10), Graphic%() 'get image to array
 
-{{Cl|FOR...NEXT|FOR}} i% = 1000 {{Cl|TO}} 0 {{Cl|STEP}} -1 'reverse read array for size needed
-    {{Cl|IF...THEN|IF}} Graphic%(i%) <> 0 {{Cl|THEN}} {{Cl|EXIT}} {{Cl|FOR...NEXT|FOR}} 'find image color not black
-{{Cl|NEXT}}
+FOR...NEXT i% = 1000 TO 0 STEP -1 'reverse read array for size needed
+    IF...THEN Graphic%(i%) <> 0 THEN EXIT FOR...NEXT 'find image color not black
+NEXT
 size% = i% + 4 'size plus 2 integers(4  bytes) for dimensions 
-{{Cl|REDIM}} {{Cl|_PRESERVE}} Graphic%(size%) 'resize existing array in QB64 only!
+REDIM _PRESERVE Graphic%(size%) 'resize existing array in QB64 only!
 
-{{Cl|OPEN}} "example2.BIN" {{Cl|FOR...NEXT|FOR}} {{Cl|BINARY}} {{Cl|AS}} #1 ' {{Cl|PUT}} to a file
-{{Cl|PUT}} #1, , Graphic%()
-{{Cl|CLOSE}}
+OPEN "example2.BIN" FOR...NEXT BINARY AS #1 ' PUT to a file
+PUT #1, , Graphic%()
+CLOSE
 
-{{Cl|OPEN}} "example2.BIN" {{Cl|FOR...NEXT|FOR}} {{Cl|BINARY}} {{Cl|AS}} #2 'GET array and {{Cl|PUT}} to screen
-{{Cl|DIM}} CopyBin%({{Cl|LOF}}(2) \ 2) 'create new array sized by half of file size
-{{Cl|GET}} #2, , CopyBin%()
-{{Cl|PUT (graphics statement)|PUT}}(100, 100), CopyBin%(), {{Cl|PSET}}
-fsize% = {{Cl|LOF}}(2)
-{{Cl|CLOSE}}
+OPEN "example2.BIN" FOR...NEXT BINARY AS #2 'GET array and PUT to screen
+DIM CopyBin%(LOF(2) \ 2) 'create new array sized by half of file size
+GET #2, , CopyBin%()
+PUT (graphics statement)(100, 100), CopyBin%(), PSET
+fsize% = LOF(2)
+CLOSE
 
-K$ = {{Cl|INPUT$}}(1) 'Press any key 
-{{Cl|FOR...NEXT|FOR}} i = 0 {{Cl|TO}} 20 'read all 3 arrays
-    {{Cl|PRINT}} Graphic%(i); CopyBin%(i)
-{{Cl|NEXT}}
-{{Cl|PRINT}} "Array:"; size%, "File:"; fsize%
-{{CodeEnd}}{{small|Code by Ted Weissgerber}}
+K$ = INPUT$(1) 'Press any key 
+FOR...NEXT i = 0 TO 20 'read all 3 arrays
+    PRINT Graphic%(i); CopyBin%(i)
+NEXT
+PRINT "Array:"; size%, "File:"; fsize%
+</pre>
+|}<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by Ted Weissgerber</span></center>
 : ''Explanation:'' A 10 by 10 pixel box is saved to an array using the [[GET (graphics statement)]] and written to a BINARY file using [[PUT]] #1. Then [[GET]] #1 places the file contents into another INTEGER array and places it on the screen with the [[PUT (graphics statement)]].
 
-: The array contents: 88 is the width in the GET array for [[SCREEN]] 13 which needs divided by 8 in that mode only. The area is actually 11 X 11. The array size needed can be found by looping backwards through the array until a color value is found. '''{{text|IF array(i) <> 0 THEN EXIT FOR|green}}''' (66 integers) or by dividing the created BINARY file size in half (134 bytes) when known to be array sized already.
+: The array contents: 88 is the width in the GET array for [[SCREEN]] 13 which needs divided by 8 in that mode only. The area is actually 11 X 11. The array size needed can be found by looping backwards through the array until a color value is found. '''<span style="color:green;">IF array(i) <> 0 THEN EXIT FOR</span>''' (66 integers) or by dividing the created BINARY file size in half (134 bytes) when known to be array sized already.
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[GET (graphics statement)]], [[PUT (graphics statement)]]
 * [[BLOAD]], [[OPEN]], [[BINARY]]
-* [[GET]], [[PUT]] {{text|(file statements)}}
+* [[GET]], [[PUT]] <span style="color:#888888;">(file statements)</span>
 * [[VARSEG]], [[VARPTR]]
 * [[DEF SEG]], [[TYPE]]
 * [[Text Using Graphics]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

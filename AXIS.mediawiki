@@ -1,9 +1,12 @@
-{{DISPLAYTITLE:_AXIS}}
+
 The [[_AXIS]] function returns the relative position of a specified axis number on a controller device.
 
 
-{{PageSyntax}}
-: {{Parameter|move!}} = [[_AXIS]]({{Parameter|axis_number%}})
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''move!'' = [[_AXIS]](''axis_number%'')
 
 
 * [[SINGLE]] values returned range between -1 and 1 as maximums and 0 indicating minimum or axis center.
@@ -12,43 +15,53 @@ The [[_AXIS]] function returns the relative position of a specified axis number 
 * '''The number of [[_DEVICES]] must be read before using [[_DEVICE$]], [[_DEVICEINPUT]] or [[_LASTAXIS]].'''
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' Reading multiple controller device buttons, axis and wheels.
-{{CodeStart}}
-{{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} {{Cl|_DEVICES}}
-  {{Cl|PRINT}} {{Cl|STR$}}(i) + ") " + {{Cl|_DEVICE$}}(i) + " Buttons:"; {{Cl|_LASTBUTTON}}(i); ",Axis:"; {{Cl|_LASTAXIS}}(i); ",Wheel:"; {{Cl|_LASTWHEEL}}(i)
-{{Cl|NEXT}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+FOR...NEXT i = 1 TO _DEVICES
+  PRINT STR$(i) + ") " + _DEVICE$(i) + " Buttons:"; _LASTBUTTON(i); ",Axis:"; _LASTAXIS(i); ",Wheel:"; _LASTWHEEL(i)
+NEXT
 
-{{Cl|DO...LOOP|DO}}
-  d& = {{Cl|_DEVICEINPUT}}
-  {{Cl|IF...THEN|IF}} d& {{Cl|THEN}} '             the device number cannot be zero!
-    {{Cl|PRINT}} "Found"; d&;
-    {{Cl|FOR...NEXT|FOR}} b = 1 {{Cl|TO}} {{Cl|_LASTBUTTON}}(d&)
-      {{Cl|PRINT}} {{Cl|_BUTTONCHANGE}}(b); {{Cl|_BUTTON}}(b);
-    {{Cl|NEXT}}
-    {{Cl|FOR...NEXT|FOR}} a = 1 {{Cl|TO}} {{Cl|_LASTAXIS}}(d&)
-      {{Cl|PRINT}} {{Cl|_AXIS}}(a);
-    {{Cl|NEXT}}
-    {{Cl|FOR...NEXT|FOR}} w = 1 {{Cl|TO}} {{Cl|_LASTWHEEL}}(d&)
-      {{Cl|PRINT}} {{Cl|_WHEEL}}(w);
-    {{Cl|NEXT}}
-    {{Cl|PRINT}}
-  {{Cl|END IF}}
-{{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|INKEY$}} = {{Cl|CHR$}}(27) 'escape key exit
+DO...LOOP
+  d& = _DEVICEINPUT
+  IF...THEN d& THEN '             the device number cannot be zero!
+    PRINT "Found"; d&;
+    FOR...NEXT b = 1 TO _LASTBUTTON(d&)
+      PRINT _BUTTONCHANGE(b); _BUTTON(b);
+    NEXT
+    FOR...NEXT a = 1 TO _LASTAXIS(d&)
+      PRINT _AXIS(a);
+    NEXT
+    FOR...NEXT w = 1 TO _LASTWHEEL(d&)
+      PRINT _WHEEL(w);
+    NEXT
+    PRINT
+  END IF
+LOOP UNTIL INKEY$ = CHR$(27) 'escape key exit
 
-{{Cl|END}} 
-{{CodeEnd}}
+END 
+</pre>
+|}
 : ''Note:'' When there is no device control to read, a [[FOR...NEXT|FOR]] n = 1 TO 0 loop will not run thus avoiding a control function read error.
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[_LASTWHEEL]], [[_LASTBUTTON]], [[_LASTAXIS]]
 * [[_WHEEL]], [[_BUTTON]], [[_BUTTONCHANGE]]
 * [[_DEVICE$]], [[_DEVICES]]
-* [[_MOUSEMOVEMENTX]], [[_MOUSEMOVEMENTY]] {{text|(relative movement)}}
+* [[_MOUSEMOVEMENTX]], [[_MOUSEMOVEMENTY]] <span style="color:#888888;">(relative movement)</span>
 * [[Controller Devices]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
 
 [[Category:Latest]]

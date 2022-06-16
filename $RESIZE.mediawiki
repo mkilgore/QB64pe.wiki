@@ -1,56 +1,61 @@
 The [[$RESIZE]] [[Metacommand|metacommand]] determines if a program window can be resized by the user.
 
 
-{{PageSyntax}}
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
 : [[$RESIZE]]:{ON|OFF|STRETCH|SMOOTH}
 
 
-{{PageDescription}}
+== Description ==
 * $RESIZE:ON is used to allow the program window to be resized by a program user. Otherwise it cannot be changed.
 * $RESIZE:OFF ('''default''') is used when the program's window size cannot be changed by the user.
 * $RESIZE:STRETCH the screen will be stretched to fit the new window size with a 1 to 1 ratio of width and height.
 * $RESIZE:SMOOTH the screen will be stretched also, but with linear filtering applied to the pixels.
 
 
-{{PageAvailability}}
+== Availability ==
 * '''QB64 1.0 and up''' (QB64 Team)
 * '''QBPE 0.5 and up''' (QB64 Phoenix Edition)
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' Resizing a program screen when the user changes it without clearing the entire screen image:
-{{CodeStart}}
-{{Cl|$RESIZE}}:ON
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+$RESIZE:ON
 
-{{Cl|SCREEN}} {{Cl|_NEWIMAGE}}(160, 140, 32)
-{{Cl|_DELAY}} 0.1
-{{Cl|_SCREENMOVE}} 20, 20
-{{Cl|_DISPLAY}}
+SCREEN _NEWIMAGE(160, 140, 32)
+_DELAY 0.1
+_SCREENMOVE 20, 20
+_DISPLAY
 
 ' CLEAR _RESIZE FLAG BY READING IT ONCE
-temp& = {{Cl|_RESIZE (function)|_RESIZE}}
+temp& = _RESIZE (function)
 
 DO
 
-    {{Cl|_LIMIT}} 60
+    _LIMIT 60
 
-    {{Cl|IF...THEN|IF}} CheckResize({{Cl|_SOURCE}}) = -1 {{Cl|THEN}}
-        {{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} 10
-            {{Cl|CIRCLE}} ({{Cl|RND}} * {{Cl|_WIDTH (function)|_WIDTH}}(0) - 1, {{Cl|RND}} * {{Cl|_HEIGHT}}(0) - 1), {{Cl|RND}} * 100 + 5, {{Cl|_RGB32}}({{Cl|RND}} * 255, {{Cl|RND}} * 255, {{Cl|RND}} * 255)
-        {{Cl|NEXT}}
-    {{Cl|ELSE}}
-        {{Cl|FOR...NEXT|FOR}} i = 1 {{Cl|TO}} 200
-            {{Cl|PSET}} ({{Cl|RND}} * {{Cl|_WIDTH (function)|_WIDTH}}(0) - 1, {{Cl|RND}} * {{Cl|_HEIGHT}}(0) - 1), {{Cl|_RGB32}}({{Cl|RND}} * 255, {{Cl|RND}} * 255, {{Cl|RND}} * 255)
-        {{Cl|NEXT}}
-    {{Cl|END IF}}
+    IF...THEN CheckResize(_SOURCE) = -1 THEN
+        FOR...NEXT i = 1 TO 10
+            CIRCLE (RND * _WIDTH (function)(0) - 1, RND * _HEIGHT(0) - 1), RND * 100 + 5, _RGB32(RND * 255, RND * 255, RND * 255)
+        NEXT
+    ELSE
+        FOR...NEXT i = 1 TO 200
+            PSET (RND * _WIDTH (function)(0) - 1, RND * _HEIGHT(0) - 1), _RGB32(RND * 255, RND * 255, RND * 255)
+        NEXT
+    END IF
 
-    {{Cl|_DISPLAY}}
+    _DISPLAY
 
-    k& = {{Cl|_KEYHIT}}
+    k& = _KEYHIT
 
-{{Cl|LOOP}} {{Cl|UNTIL}} k& = 27 {{Cl|OR (boolean)|OR}} k& = 32
+LOOP UNTIL k& = 27 OR (boolean) k& = 32
 
-{{Cl|SYSTEM}}
+SYSTEM
 
 
 
@@ -64,54 +69,62 @@ DO
 ' *                               This FUNCTION only works in QB64 version 1.000 and up.          *
 ' *                                                                                               *
 ' *************************************************************************************************
-{{Cl|FUNCTION}} CheckResize (CurrentScreen {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}})
+FUNCTION CheckResize (CurrentScreen AS _UNSIGNED LONG)
 
     ' *** Define local variable for temporary screen
-    {{Cl|DIM}} TempScreen {{Cl|AS}} {{Cl|_UNSIGNED}} {{Cl|LONG}}
+    DIM TempScreen AS _UNSIGNED LONG
 
     CheckResize = 0
 
     ' *** Check to see if the user resized the window. If so, change the SCREEN image to the correct size.
-    {{Cl|IF...THEN|IF}} {{Cl|_RESIZE (function)|_RESIZE}} {{Cl|THEN}}
+    IF...THEN _RESIZE (function) THEN
 
-        ' *** First, create a copy of the current {{Cl|SCREEN}} image.
-        TempScreen = {{Cl|_COPYIMAGE}}(CurrentScreen, 32)
+        ' *** First, create a copy of the current SCREEN image.
+        TempScreen = _COPYIMAGE(CurrentScreen, 32)
 
-        ' *** Set the {{Cl|SCREEN}} to the copied image, releasing the current SCREEN image.
-        {{Cl|SCREEN}} TempScreen
+        ' *** Set the SCREEN to the copied image, releasing the current SCREEN image.
+        SCREEN TempScreen
 
-        ' *** Remove ({{Cl|TIMER (statement)|FREE}}) the original {{Cl|SCREEN}} image.
-        {{Cl|_FREEIMAGE}} CurrentScreen
+        ' *** Remove (TIMER (statement)) the original SCREEN image.
+        _FREEIMAGE CurrentScreen
 
-        ' *** Create a new "original" {{Cl|SCREEN}} image.
-        CurrentScreen = {{Cl|_NEWIMAGE}}({{Cl|_RESIZEWIDTH}}, {{Cl|_RESIZEHEIGHT}}, 32)
+        ' *** Create a new "original" SCREEN image.
+        CurrentScreen = _NEWIMAGE(_RESIZEWIDTH, _RESIZEHEIGHT, 32)
 
-        ' *** Set the {{Cl|SCREEN}} to the new "original" image, releasing the copied {{Cl|SCREEN}} image.
-        {{Cl|SCREEN}} CurrentScreen
+        ' *** Set the SCREEN to the new "original" image, releasing the copied SCREEN image.
+        SCREEN CurrentScreen
 
-        '  {{Cl|DRAW}} PREVIOUS {{Cl|SCREEN}} ON THE NEW ONE
-        {{Cl|_PUTIMAGE}} (0, 0), TempScreen, CurrentScreen
+        '  DRAW PREVIOUS SCREEN ON THE NEW ONE
+        _PUTIMAGE (0, 0), TempScreen, CurrentScreen
 
-        {{Cl|_DISPLAY}}
+        _DISPLAY
 
-        ' *** Remove ({{Cl|TIMER (statement)|FREE}}) the copied {{Cl|SCREEN}} image.
-        {{Cl|_FREEIMAGE}} TempScreen
+        ' *** Remove (TIMER (statement)) the copied SCREEN image.
+        _FREEIMAGE TempScreen
 
         ' *** Tell the caller there was a resize
         CheckResize = -1
 
-    {{Cl|END IF}}
+    END IF
 
 
-{{Cl|END FUNCTION}}
-{{CodeEnd}}{{small|Code by waltersmind}}
+END FUNCTION
+</pre>
+|}<center><span style="font-family: Courier New, Courier, monospace; font-size: 0.80em; line-height: 50%;">Code by waltersmind</span></center>
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[_RESIZE]], [[_RESIZE (function)]]
-* [[_RESIZEWIDTH]], [[_RESIZEHEIGHT]] {{text|(functions return the requested dimensions)}}
+* [[_RESIZEWIDTH]], [[_RESIZEHEIGHT]] <span style="color:#888888;">(functions return the requested dimensions)</span>
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
 
 [[Category:Latest]]

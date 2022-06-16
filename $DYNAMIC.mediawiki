@@ -1,11 +1,14 @@
 The [[$DYNAMIC]] [[Metacommand|metacommand]] allows the creation of dynamic (resizable) arrays.
 
 
-{{PageSyntax}} 
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax == 
 :{[[REM]] | [[apostrophe|']] } [[$DYNAMIC]]
 
 
-{{PageDescription}}
+== Description ==
 * QBasic [[Metacommand|metacommands]] require [[REM]] or [[Apostrophe|apostrophe]] (') before them and are normally placed at the start of the main module.
 * Dynamic arrays can be resized using [[REDIM]]. The array's type cannot be changed.
 * All data in the array will be lost when [[REDIM]]ensioned except when [[_PRESERVE]] is used.
@@ -14,28 +17,34 @@ The [[$DYNAMIC]] [[Metacommand|metacommand]] allows the creation of dynamic (res
 * [[$DYNAMIC]] arrays must be [[REDIM]]ensioned if [[ERASE]] or [[CLEAR]] are used as the arrays are removed completely.
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' [[REDIM]]ing a $DYNAMIC array using [[_PRESERVE]] to retain previous array values.
-{{CodeStart}}
-{{Cl|REM}} {{Cl|$DYNAMIC}}             'create dynamic arrays only
-{{Cl|DIM}} array(10)            'create array with 11 elements
-{{Cl|FOR...NEXT|FOR}} i = 0 {{Cl|TO}} 10
-  array(i) = i: {{Cl|PRINT}} array(i); 'set and display element values
-{{Cl|NEXT}}
-{{Cl|PRINT}}
-{{Cl|REDIM}} {{Cl|_PRESERVE}} array(10 {{Cl|TO}} 20)
-{{Cl|FOR...NEXT|FOR}} i = 10 {{Cl|TO}} 20
-  {{Cl|PRINT}} array(i);
-{{Cl|NEXT}}
-{{Cl|END}} 
-{{CodeEnd}}
-{{OutputStart}}0  1  2  3  4  5  6  7  8  9  10
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+REM $DYNAMIC             'create dynamic arrays only
+DIM array(10)            'create array with 11 elements
+FOR...NEXT i = 0 TO 10
+  array(i) = i: PRINT array(i); 'set and display element values
+NEXT
+PRINT
+REDIM _PRESERVE array(10 TO 20)
+FOR...NEXT i = 10 TO 20
+  PRINT array(i);
+NEXT
+END 
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">0  1  2  3  4  5  6  7  8  9  10
 
 0  1  2  3  4  5  6  7  8  9  10
-{{OutputEnd}}
+</pre>
+|}
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[$STATIC]], [[$INCLUDE]]
 * [[DIM]], [[REDIM]], [[_DEFINE]]
 * [[STATIC]]
@@ -43,6 +52,13 @@ The [[$DYNAMIC]] [[Metacommand|metacommand]] allows the creation of dynamic (res
 * [[Arrays]], [[Metacommand]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
 
 [[Category:Latest]]

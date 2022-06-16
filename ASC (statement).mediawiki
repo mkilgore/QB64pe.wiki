@@ -1,45 +1,61 @@
 The [[ASC (statement)|ASC]] statement allows a '''QB64''' program to change a character at any position of a [[STRING]] variable.
 
 
-{{PageSyntax}} 
-: [[ASC (statement)|ASC]]({{Parameter|stringExpression$}}[, {{Parameter|position%}}]) = {{Parameter|code%}}
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax == 
+: [[ASC (statement)|ASC]](''stringExpression$''[, ''position%'']) = ''code%''
 
 
-{{PageDescription}}
-* The {{Parameter|stringExpression$}} variable's value must have been previously defined and cannot be an empty string ("").
-* {{Parameter|position%}} is optional. If no position is used, the leftmost character at position 1 is assumed.
-* {{Parameter|position%}} cannot be zero or greater than the string's [[LEN|length]] or an [[ERROR Codes|Illegal function error]] will occur.
-* The [[ASCII]] replacement {{Parameter|code%}} value can be any [[INTEGER]] value from 0 to 255.
+== Description ==
+* The ''stringExpression$'' variable's value must have been previously defined and cannot be an empty string ("").
+* ''position%'' is optional. If no position is used, the leftmost character at position 1 is assumed.
+* ''position%'' cannot be zero or greater than the string's [[LEN|length]] or an [[ERROR Codes|Illegal function error]] will occur.
+* The [[ASCII]] replacement ''code%'' value can be any [[INTEGER]] value from 0 to 255.
 * Some [[ASCII]] control characters will not [[PRINT]] a character or may format the [[SCREEN]]. [[_PRINTSTRING]] can print them graphically.
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' Demonstrates how to change existing text characters one letter at a time.
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
  a$ = "YZC"
- {{Cl|ASC (statement)|ASC}}(a$) = 65                 ' CHR$(65) = "A"
- {{Cl|ASC (statement)|ASC}}(a$, 2) = 66              ' CHR$(66) = "B"
- {{Cl|PRINT}} a$ 'ABC
+ ASC (statement)(a$) = 65                 ' CHR$(65) = "A"
+ ASC (statement)(a$, 2) = 66              ' CHR$(66) = "B"
+ PRINT a$ 'ABC
 
- {{Cl|ASC (statement)|ASC}}(a$, 2) = 0               ' CHR$(0) = " " 
- {{Cl|PRINT}} a$
+ ASC (statement)(a$, 2) = 0               ' CHR$(0) = " " 
+ PRINT a$
 
- {{Cl|ASC (statement)|ASC}}(a$, 2) = {{Cl|ASC}}("S")        ' get code value from ASC function
- {{Cl|PRINT}} a$
-{{CodeEnd}}
+ ASC (statement)(a$, 2) = ASC("S")        ' get code value from ASC function
+ PRINT a$
+</pre>
+|}
 
-{{OutputStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
  ABC
  A C
  ASC
-{{OutputEnd}}
+</pre>
+|}
 
 
-{{PageSeeAlso}}
-* [[ASC]] {{text|(function)}}
+== See also ==
+* [[ASC]] <span style="color:#888888;">(function)</span>
 * [[MID$ (statement)]]
 * [[_PRINTSTRING]]
 * [[INKEY$]], [[ASCII]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

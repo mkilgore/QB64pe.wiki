@@ -1,29 +1,42 @@
-The ({{Text|now deprecated|red}}) [[$VIRTUALKEYBOARD]] [[metacommand]] did turn the virtual keyboard ON or OFF.
+The (<span style="color:red;">now deprecated</span>) [[$VIRTUALKEYBOARD]] [[metacommand]] did turn the virtual keyboard ON or OFF.
 
 
-{{PageSyntax}}
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
 : [[$VIRTUALKEYBOARD]]''':ON'''
 : [[$VIRTUALKEYBOARD]]''':OFF'''
 
 
-{{PageDescription}}
+== Description ==
 * This metacommand does not require a comment or [[REM]] before it. There is no space between the [[metacommand]] name, the colon and the ON/OFF parameter.
 * Placed a virtual keyboard on screen, which could be used in touch-enabled devices like Windows tablets.
-* {{Text|Deprecated|red}}, does just generate a warning now, but has no other effect anymore.
+* <span style="color:red;">Deprecated</span>, does just generate a warning now, but has no other effect anymore.
 
 
-{{PageExamples}}
-{{CodeStart}}
-{{Cl|$VIRTUALKEYBOARD}}:ON
+== Examples ==
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+$VIRTUALKEYBOARD:ON
 
-{{Cl|DO}}: {{Cl|LOOP}} {{Cl|UNTIL}} {{Cl|INKEY$}} = {{Cl|CHR$}}(27) 
-{{CodeEnd}}
+DO: LOOP UNTIL INKEY$ = CHR$(27) 
+</pre>
+|}
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[Metacommand]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
 
 [[Category:Final]]

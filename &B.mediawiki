@@ -1,11 +1,14 @@
 The [[&B]] prefix denotes that an integer value is expressed in a Binary base 2 format. Every 8 digits represent a [[_BYTE]].
 
 
-{{PageSyntax}}
-: {{Parameter|a&}} = [[&B]]10010110
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
+: ''a&'' = [[&B]]10010110
 
 
-{{PageDescription}}
+== Description ==
 * The base 2 numbering system uses binary digit values of 0 and 1 only.
 * Leading zero values can be omitted just like in decimal values as they add nothing to the return value.
 * Decimal values returned can be any '''signed''' [[INTEGER]], [[LONG]] integer, or [[_INTEGER64]] value so use those type of variables when converting directly as shown above in the Syntax. The program [[ERROR Codes|"overflow"]] error limits are listed as:
@@ -16,42 +19,55 @@ The [[&B]] prefix denotes that an integer value is expressed in a Binary base 2 
 :* [[_UNSIGNED]] [[_INTEGER64]]: 0 to 18446744073709551615.
 * The maximum binary value for each numerical type is the maximum number of digits listed above, each valued at '''1'''.
 * Convert binary to [[LONG]] values by appending the values with the suffix '''&'''. Example: [[&B]]1000000000000000 = -32768: [[&B]]1000000000000000'''&''' = 32768
-* To convert binary strings returned from [[_BIN$]] with [[VAL]] you need to prefix the string with [[&B]] (for example, if the string is "1101" you should do {{InlineCode}}{{Cl|VAL}}("&B1101"){{InlineCodeEnd}} or {{InlineCode}}{{Cl|VAL}}("&B" + binvalue$){{InlineCodeEnd}}.
+* To convert binary strings returned from _BIN$]] with [[VAL]] you need to prefix the string with [[&B]] (for example, if the string is "1101" you should do <span style="border: 2px solid #87cefa; border-radius: 4px; padding: 4px; font-family: Courier New, monospace, Courier; font-size: 16px; white-space: nowrap; background: #082080; color: #c8c8c8;">[[VAL("&B1101")</span> or <span style="border: 2px solid #87cefa; border-radius: 4px; padding: 4px; font-family: Courier New, monospace, Courier; font-size: 16px; white-space: nowrap; background: #082080; color: #c8c8c8;">VAL("&B" + binvalue$)</span>.
 
 
-{{PageExamples}}
+== Examples ==
 ;Example 1:The maximum binary values of decimal value -1 in each numerical type are:
-{{CodeStart}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 c&& = -1: d& = -1: e% = -1: f%% = -1
-bi$ = {{Cl|_BIN$}}(f%%)
-{{Cl|PRINT}} "Max binary {{Cl|_BYTE}} = "; bi$; " with"; {{Cl|LEN}}(bi$); "digits ="; {{Cl|VAL}}("{{Cl|&B}}" + bi$)
-bi$ = {{Cl|_BIN$}}(e%)
-{{Cl|PRINT}} "Max binary {{Cl|INTEGER}} = "; bi$; " with"; {{Cl|LEN}}(bi$); "digits ="; {{Cl|VAL}}("{{Cl|&B}}" + bi$)
-bi$ = {{Cl|_BIN$}}(d&)
-{{Cl|PRINT}} "Max binary {{Cl|LONG}} = "; bi$; " with"; {{Cl|LEN}}(bi$); "digits ="; {{Cl|VAL}}("{{Cl|&B}}" + bi$)
-bi$ = {{Cl|_BIN$}}(c&&)
-{{Cl|PRINT}} "Max binary {{Cl|_INTEGER64}} = "; bi$; " with"; {{Cl|LEN}}(bi$); "digits ="; {{Cl|VAL}}("{{Cl|&B}}" + bi$)
-bi$ = {{Cl|_BIN$}}(9223372036854775807)
-{{Cl|PRINT}} "Max {{Cl|_INTEGER64}} value = "; bi$; " with"; {{Cl|LEN}}(bi$); "digits"
-bi$ = {{Cl|_BIN$}}(-9223372036854775808)
-{{Cl|PRINT}} "Min {{Cl|_INTEGER64}} value = "; bi$; " with"; {{Cl|LEN}}(bi$); "digits"
-{{CodeEnd}}
-{{OutputStart}}
+bi$ = _BIN$(f%%)
+PRINT "Max binary _BYTE = "; bi$; " with"; LEN(bi$); "digits ="; VAL("&B" + bi$)
+bi$ = _BIN$(e%)
+PRINT "Max binary INTEGER = "; bi$; " with"; LEN(bi$); "digits ="; VAL("&B" + bi$)
+bi$ = _BIN$(d&)
+PRINT "Max binary LONG = "; bi$; " with"; LEN(bi$); "digits ="; VAL("&B" + bi$)
+bi$ = _BIN$(c&&)
+PRINT "Max binary _INTEGER64 = "; bi$; " with"; LEN(bi$); "digits ="; VAL("&B" + bi$)
+bi$ = _BIN$(9223372036854775807)
+PRINT "Max _INTEGER64 value = "; bi$; " with"; LEN(bi$); "digits"
+bi$ = _BIN$(-9223372036854775808)
+PRINT "Min _INTEGER64 value = "; bi$; " with"; LEN(bi$); "digits"
+</pre>
+|}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
 Max binary _BYTE = 11111111 with 8 digits = 255
 Max binary INTEGER = 1111111111111111 with 16 digits = 65535
 Max binary LONG = 11111111111111111111111111111111 with 32 digits = 4294967295
 Max binary _INTEGER64 = 1111111111111111111111111111111111111111111111111111111111111111 with 64 digits =-1
 Max _INTEGER64 value = 111111111111111111111111111111111111111111111111111111111111111 with 63 digits
 Min _INTEGER64 value = 1000000000000000000000000000000000000000000000000000000000000000 with 64 digits
-{{OutputEnd}}
+</pre>
+|}
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[_BIN$]], [[HEX$]], [[OCT$]], [[STR$]]
 * [[&H]] (hexadecimal), [[&O]] (octal), [[VAL]]
 * [[Base Comparisons]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
 
 [[Category:Final]]

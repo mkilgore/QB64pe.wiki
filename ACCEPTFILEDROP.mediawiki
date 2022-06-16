@@ -1,12 +1,15 @@
-{{DISPLAYTITLE:_ACCEPTFILEDROP}}
+
 The [[_ACCEPTFILEDROP]] statement prepares a program window to receive files dropped from Windows Explorer in a drag/drop operation.
 
 
-{{PageSyntax}}
+{| align="right" style="max-width:25%;"
+__NOTOC__
+|}
+== Syntax ==
 : [[_ACCEPTFILEDROP]] [{ON|OFF}]
 
 
-{{PageDescription}}
+== Description ==
 * Calling the statement with no parameters turns drag/dropping ON.
 * To know when files have been dropped into your program's window, check that [[_TOTALDROPPEDFILES]] is greater than 0.
 * Use [[_DROPPEDFILE]] to read the list, either sequentially or by index.
@@ -18,42 +21,52 @@ The [[_ACCEPTFILEDROP]] statement prepares a program window to receive files dro
 * '''Version 1.3 and up'''.
 
 
-{{PageExamples}}
+== Examples ==
 ''Example:'' Accepting files dragged from a folder and processing the list received sequentially. 
-{{CodeStart}}
-{{Cl|SCREEN}} {{Cl|_NEWIMAGE}}(128, 25, 0)
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
+SCREEN _NEWIMAGE(128, 25, 0)
 
-{{Cl|_ACCEPTFILEDROP}} 'enables drag/drop functionality
-{{Cl|PRINT}} "Drag files from a folder and drop them in this window..."
+_ACCEPTFILEDROP 'enables drag/drop functionality
+PRINT "Drag files from a folder and drop them in this window..."
 
-{{Cl|DO}}
-    {{Cl|IF}} {{Cl|_TOTALDROPPEDFILES}} {{Cl|THEN}}
-        {{Cl|FOR}} i = 1 {{Cl|TO}} {{Cl|_TOTALDROPPEDFILES}}
-            a$ = {{Cl|_DROPPEDFILE}} 'reads the list sequentially; when the result is empty ("") it means the list is over
-            {{Cl|COLOR}} 15
-            {{Cl|PRINT}} i,
-            {{Cl|IF}} {{Cl|_FILEEXISTS}}(a$) {{Cl|THEN}}
-                {{Cl|COLOR}} 2: {{Cl|PRINT}} "file",
-            {{Cl|ELSE}}
-                {{Cl|IF}} {{Cl|_DIREXISTS}}(a$) {{Cl|THEN}}
-                    {{Cl|COLOR}} 3: {{Cl|PRINT}} "folder",
-                {{Cl|ELSE}}
-                    {{Cl|COLOR}} 4: {{Cl|PRINT}} "not found", 'highly unlikely, but who knows?
-                {{Cl|END IF}}
-            {{Cl|END IF}}
-            {{Cl|COLOR}} 15
-            {{Cl|PRINT}} a$
-        {{Cl|NEXT}}
-    {{Cl|END IF}}
+DO
+    IF _TOTALDROPPEDFILES THEN
+        FOR i = 1 TO _TOTALDROPPEDFILES
+            a$ = _DROPPEDFILE 'reads the list sequentially; when the result is empty ("") it means the list is over
+            COLOR 15
+            PRINT i,
+            IF _FILEEXISTS(a$) THEN
+                COLOR 2: PRINT "file",
+            ELSE
+                IF _DIREXISTS(a$) THEN
+                    COLOR 3: PRINT "folder",
+                ELSE
+                    COLOR 4: PRINT "not found", 'highly unlikely, but who knows?
+                END IF
+            END IF
+            COLOR 15
+            PRINT a$
+        NEXT
+    END IF
 
-    {{Cl|_LIMIT}} 30
-{{Cl|LOOP}}
-{{CodeEnd}}
+    _LIMIT 30
+LOOP
+</pre>
+|}
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[_TOTALDROPPEDFILES]], [[_DROPPEDFILE]], [[_FINISHDROP]]
 * [[_FILEEXISTS]], [[_DIREXISTS]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>

@@ -1,25 +1,38 @@
 The '''apostrophe''' is used to tell the compiler to ignore a statement or programmer comment.
 
-{{PageDescription}}
+== Description ==
 * Allows programmer comments or temporary code removal.
 * [[REM]] can also be used to "comment out" a line.
 * QBasic [[Metacommand|metacommand]]s must be commented either with an apostrophe or [[REM]].
 * [[$INCLUDE]] requires an apostrophe before and after the included file name.
 
 
-{{PageExamples}}
-{{CodeStart}}
+== Examples ==
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="codeide">
 COLOR 11: PRINT "Print this...." ' PRINT "Don't print this program comment!"
-{{CodeEnd}}
+</pre>
+|}
 
-{{OutputStart}}
-{{text|Print this....|aqua}}
-{{OutputEnd}}
+{|width="100%" cellpadding="15px"
+|-
+|<pre class="outputcrt0">
+<span style="color:aqua;">Print this....</span>
+</pre>
+|}
 
 
-{{PageSeeAlso}}
+== See also ==
 * [[Comma]], [[Semicolon]]
 * [[REM]]
 
 
-{{PageNavigation}}
+<center>
+<center>
+----
+''Navigation:''<br />
+[[Keyword Reference - Alphabetical|Go to Keyword Reference - Alphabetical]]<br />
+[[Keyword Reference - By usage|Go to Keyword Reference - By usage]]<br />
+[[Main Page|Go to Main WIKI Page]]<br />
+</center>
