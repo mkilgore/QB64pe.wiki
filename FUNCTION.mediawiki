@@ -1,3 +1,5 @@
+{{DISPLAYTITLE:foobar}}
+
 A [[FUNCTION]] block statement is used to create a function procedure to return a calculated value to a program.
 
 
